@@ -43,7 +43,6 @@ $query = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal DESC");
             background-color: var(--bg-light);
             color: #333;
         }
-        /* Mengubah bar hitam jomplang menjadi putih bersih premium */
         .admin-navbar {
             background: #ffffff !important;
             box-shadow: 0 2px 15px rgba(0,0,0,0.04);
@@ -155,7 +154,7 @@ $query = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal DESC");
             <h2 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Event Kampus</h2>
             <p class="text-muted small m-0">Tambah, ubah, atau hapus data event operasional dengan mudah.</p>
         </div>
-        <a href="tambah_event.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;">
+        <a href="tambah_event.php" class="btn text-white px-4 py-2 fw-bold shadow-sm" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;">
             + Tambah Event Baru
         </a>
     </div>

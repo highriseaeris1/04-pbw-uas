@@ -13,6 +13,7 @@
 | **v0.2-alpha** | **2026-06-01** | Novellea: Menghapus integrasi Midtrans (diganti manual upload) dan notifikasi email (sebelumnya v1.1) |
 | **v0.3-alpha** | **2026-06-01** | Novellea: Perbaikan logika UML & Sinkronisasi alur validasi manual antara Registrasi dan Pembayaran |
 | **v0.4-alpha** | **2026-06-01** | Novellea: Manajemen folder uploads (pemisahan events dan payments) |
+| **v0.5-alpha** | **2026-06-01** | Novellea: Update Task List berdasarkan hasil recheck inkonsistensi kode vs dokumen |
 
 ---
 
@@ -172,6 +173,7 @@
 - `[ ]` Fix `header.php`: Ganti `$base_url` hardcoded ke dinamis
 - `[ ]` Fix `login.php`: Hapus bypass password `'123456'` sebelum deploy
 - `[ ]` Fix `detail_event.php`: Sinkronkan nama tabel `pendaftaran` → `registrasi`
+- `[ ]` **Penting (Perbaikan Logika):** Di `detail_event.php`, ubah insert registrasi untuk event berbayar dari status "Pending" menjadi "Menunggu Pembayaran" (sesuai UML terbaru).
 - `[ ]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
 - `[ ]` **Penting (Manajemen Media):** Ubah semua path upload gambar di `tambah_event.php`, `edit_event.php`, `index.php`, dan `detail_event.php` dari folder `uploads/` menjadi `uploads/events/` agar tidak tercampur dengan bukti pembayaran. Pindahkan juga gambar *default* jika ada.
 
@@ -207,7 +209,8 @@
   - `[ ]` `status` → `status_registrasi`
   - `[ ]` `nama_peserta` → `nama` (sesuai tabel peserta)
 - `[ ]` Pastikan query JOIN menggunakan nama kolom yang benar
-- `[ ]` **Penting (Perbaikan Logika):** Modifikasi `kelola_registrasi.php`. Fungsi Approve/Reject sebaiknya dihapus atau dibatasi HANYA untuk event Gratis. Validasi event berbayar WAJIB melalui menu `kelola_pembayaran` oleh admin.
+- `[ ]` **Penting (Perbaikan Logika di Admin):** Modifikasi `kelola_registrasi.php`. Fungsi Approve/Reject sebaiknya dihapus atau dibatasi HANYA untuk event Gratis. Validasi event berbayar WAJIB melalui menu `kelola_pembayaran` oleh admin.
+- `[ ]` **Penting (Perbaikan Logika di Peserta):** Modifikasi `peserta/dashboard-peserta.php`. Sesuaikan logic pengecekan status ("Menunggu Pembayaran", "Menunggu Validasi", "Disetujui"). Tombol "Batalkan" hanya boleh muncul saat status "Menunggu Pembayaran".
 - `[ ]` Tambah link navigasi di sidebar/navbar admin
 
 ### Testing
@@ -328,4 +331,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.5-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.6-alpha.md`).*

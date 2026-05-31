@@ -17,7 +17,7 @@
 | 2 | Atika Sari Ramadhani | 241063117013 | `feat/atika` |
 | 3 | Ibnu Rahman Mulmuflihun | 2410631170075 | `feat/ibnu` |
 | 4 | Deandra Putra Yuriansyah | 2410631170133 | `feat/dean` |
-| 5 | Novellea (k) | — | `feat/novellea` |
+| 5 | Kira/Novellea | — | `feat/novellea` |
 
 ---
 
@@ -278,7 +278,7 @@ peserta (1) ──────< registrasi >────── (1) event
 │
 ├── uploads/                   # Direktori penyimpanan media (gambar)
 │   ├── events/                # [Target] Folder khusus gambar poster event (Tugas Ratu)
-│   └── payments/              # [Target] Folder khusus bukti pembayaran (Tugas Novellea)
+│   └── payments/              # [Target] Folder khusus bukti pembayaran (Tugas Kira/Novellea)
 │
 └── references/                # Dokumentasi & referensi
     ├── docs/                  # Dokumen-dokumen master
@@ -312,8 +312,8 @@ Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh 
     -   **Fungsi:** Menyimpan gambar tangkapan layar (screenshot) atau struk bukti pembayaran dari peserta.
     -   **Modul Terkait:** CRUD Pembayaran.
     -   **Aktor:** Peserta (Upload), Admin (View / Review).
-    -   **Penanggung Jawab (Tugas):** **Novellea**.
-    -   **Implementasi Baru:** Saat pembuatan modul pembayaran oleh Novellea, sistem harus menggunakan `move_uploaded_file()` ke folder `uploads/payments/`. Format nama file disarankan menggunakan *prefix* yang jelas seperti `bukti_{id_registrasi}_{timestamp}.jpg` agar unik dan mudah dilacak.
+    -   **Penanggung Jawab (Tugas):** **Kira/Novellea**.
+    -   **Implementasi Baru:** Saat pembuatan modul pembayaran oleh Kira/Novellea, sistem harus menggunakan `move_uploaded_file()` ke folder `uploads/payments/`. Format nama file disarankan menggunakan *prefix* yang jelas seperti `bukti_{id_registrasi}_{timestamp}.jpg` agar unik dan mudah dilacak.
 
 ---
 
@@ -329,7 +329,7 @@ Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh 
 | `feat/dean` | CRUD Registrasi — Dean |
 | `feat/ibnu` | CRUD Admin — Ibnu |
 | `feat/atika` | CRUD Peserta — Atika |
-| `feat/novellea` | CRUD Pembayaran — Novellea |
+| `feat/novellea` | CRUD Pembayaran — Kira/Novellea |
 
 ### 7.2 Workflow
 

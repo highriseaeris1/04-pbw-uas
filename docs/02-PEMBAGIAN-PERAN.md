@@ -13,7 +13,7 @@
 | 2 | **Atika Sari Ramadhani** | CRUD Data Peserta | `feat/atika` | ⚠️ Ada tapi butuh perbaikan |
 | 3 | **Ratu Bilqis Febriyani** | CRUD Data Event | `feat/ratu` | ✅ Selesai |
 | 4 | **Deandra Putra Yuriansyah** | CRUD Data Registrasi | `feat/dean` | ✅ Selesai |
-| 5 | **Novellea** | CRUD Data Pembayaran | `feat/novellea` | ❌ Belum ada kode |
+| 5 | **Kira/Novellea** | CRUD Data Pembayaran | `feat/novellea` | ❌ Belum ada kode |
 
 ---
 
@@ -139,7 +139,7 @@
 
 ---
 
-## 5. Novellea — CRUD Pembayaran
+## 5. Kira/Novellea — CRUD Pembayaran
 
 ### Tanggung Jawab
 
@@ -179,8 +179,8 @@
 | Tugas | Penanggung Jawab |
 |---|---|
 | Skema Database Final | Ratu (lead), diskusi bersama |
-| Login System | Ratu (implementasi awal), Novellea (perbaikan) |
-| Git Repository Management | Novellea (repo owner) |
+| Login System | Ratu (implementasi awal), Kira/Novellea (perbaikan) |
+| Git Repository Management | Kira/Novellea (repo owner) |
 | Dokumentasi & Master Docs | Bersama |
 | Testing & Debugging | Bersama |
 | Deploy ke Public | Bersama |
@@ -221,7 +221,7 @@ Dean (CRUD Registrasi):
 ├── admin/kelola_registrasi.php      [SELESAI ✅]
 └── peserta/dashboard-peserta.php    [SELESAI ✅]
 
-Novellea (CRUD Pembayaran):
+Kira/Novellea (CRUD Pembayaran):
 ├── peserta/pembayaran.php           [BELUM ADA]
 ├── admin/kelola_pembayaran.php      [BELUM ADA]
 ├── admin/detail_pembayaran.php      [BELUM ADA]

@@ -10,11 +10,11 @@
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | **v0.1-alpha** | **2026-06-01** | Rilis awal — task list lengkap berdasarkan analisis kode & referensi (sebelumnya v1.0) |
-| **v0.2-alpha** | **2026-06-01** | Novellea: Menghapus integrasi Midtrans (diganti manual upload) dan notifikasi email (sebelumnya v1.1) |
-| **v0.3-alpha** | **2026-06-01** | Novellea: Perbaikan logika UML & Sinkronisasi alur validasi manual antara Registrasi dan Pembayaran |
-| **v0.4-alpha** | **2026-06-01** | Novellea: Manajemen folder uploads (pemisahan events dan payments) |
-| **v0.5-alpha** | **2026-06-01** | Novellea: Update Task List berdasarkan hasil recheck inkonsistensi kode vs dokumen |
-| **v0.6-alpha** | **2026-06-01** | Novellea: Penyederhanaan layout dan pengelompokan (grouping) pada Use Case Diagram agar lebih mudah dibaca |
+| **v0.2-alpha** | **2026-06-01** | Kira/Novellea: Menghapus integrasi Midtrans (diganti manual upload) dan notifikasi email (sebelumnya v1.1) |
+| **v0.3-alpha** | **2026-06-01** | Kira/Novellea: Perbaikan logika UML & Sinkronisasi alur validasi manual antara Registrasi dan Pembayaran |
+| **v0.4-alpha** | **2026-06-01** | Kira/Novellea: Manajemen folder uploads (pemisahan events dan payments) |
+| **v0.5-alpha** | **2026-06-01** | Kira/Novellea: Update Task List berdasarkan hasil recheck inkonsistensi kode vs dokumen |
+| **v0.6-alpha** | **2026-06-01** | Kira/Novellea: Penyederhanaan layout dan pengelompokan (grouping) pada Use Case Diagram agar lebih mudah dibaca |
 
 ---
 
@@ -54,7 +54,7 @@
 | Fitur | Prioritas |
 |---|---|
 | CRUD Admin (Ibnu) | 🔴 TINGGI |
-| CRUD Pembayaran (Novellea) | 🔴 TINGGI |
+| CRUD Pembayaran (Kira/Novellea) | 🔴 TINGGI |
 | Halaman Pembayaran Ditolak | 🟡 SEDANG |
 | Tiket Masuk (generate + PDF) | 🟡 SEDANG |
 | Filter & Pencarian Event | 🟢 RENDAH |
@@ -224,7 +224,7 @@
 
 ---
 
-## 5. Novellea — CRUD Pembayaran + Tiket
+## 5. Kira/Novellea — CRUD Pembayaran + Tiket
 
 ### CRUD Pembayaran
 
@@ -321,11 +321,11 @@
 | 🔴 P0 | Fix inkonsistensi kode (tabel, variabel) | Semua |
 | 🔴 P0 | CRUD Admin selesai | Ibnu |
 | 🔴 P0 | CRUD Peserta diperbaiki | Atika |
-| 🔴 P0 | CRUD Pembayaran selesai | Novellea |
-| 🔴 P0 | Tiket Masuk selesai | Novellea |
+| 🔴 P0 | CRUD Pembayaran selesai | Kira/Novellea |
+| 🔴 P0 | Tiket Masuk selesai | Kira/Novellea |
 | 🟡 P1 | Navigasi admin panel lengkap | Ratu |
 | 🟡 P1 | Dashboard rekapitulasi | Ratu |
-| 🟡 P1 | Halaman pembayaran ditolak | Novellea + Dean |
+| 🟡 P1 | Halaman pembayaran ditolak | Kira/Novellea + Dean |
 | 🟡 P1 | Deploy ke public | Semua |
 | 🟢 P2 | Export PDF/Excel | Opsional |
 | 🟢 P2 | Filter & pencarian event | Opsional |

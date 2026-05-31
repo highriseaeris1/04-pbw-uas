@@ -84,8 +84,8 @@ Selain membantu peserta, sistem ini juga membantu admin dalam mengelola event, m
 - Sistem hanya digunakan untuk pengelolaan event kampus
 - Sistem memiliki dua hak akses: **Admin** dan **Peserta**
 - Registrasi event dilakukan melalui website
-- Pembayaran belum mendukung pembayaran otomatis (rencana: Midtrans)
-- Pembayaran masih divalidasi secara manual oleh admin
+- Pembayaran dilakukan melalui upload bukti pembayaran secara manual
+- Pembayaran divalidasi secara manual oleh admin
 - Tiket masuk akan diberikan dalam bentuk PDF
 
 ---
@@ -101,13 +101,12 @@ Selain membantu peserta, sistem ini juga membantu admin dalam mengelola event, m
 | FR-P3 | Menampilkan Daftar Event | Menampilkan daftar event kampus tersedia |
 | FR-P4 | Menampilkan Detail Event | Info detail: nama, tanggal, waktu, lokasi, kuota, deskripsi, harga, gambar |
 | FR-P5 | Registrasi Event | Pendaftaran pada event yang dipilih |
-| FR-P6 | Proses Pembayaran Event | Pembayaran melalui integrasi Midtrans (rencana) |
+| FR-P6 | Proses Pembayaran Event | Pembayaran melalui upload bukti pembayaran |
 | FR-P7 | Menampilkan Status Pembayaran | Status pembayaran berdasarkan transaksi |
 | FR-P8 | Pembuatan Tiket Masuk | Tiket otomatis setelah pembayaran berhasil / event gratis |
 | FR-P9 | Menampilkan Tiket Event | Tiket event yang dimiliki peserta |
 | FR-P10 | Logout Peserta | Keluar dari akun |
 | FR-P11 | Pembaruan Profil | Update informasi profil (no HP, password) |
-| FR-P12 | Notifikasi Email | Konfirmasi pendaftaran/status via email (opsional) |
 | FR-P13 | Filter & Pencarian Event | Pencarian berdasarkan kata kunci/kategori |
 | FR-P14 | Riwayat Event | Daftar event yang pernah diikuti |
 
@@ -137,7 +136,6 @@ Selain membantu peserta, sistem ini juga membantu admin dalam mengelola event, m
 | NFR4 | Availability | Tersedia selama server & internet aktif |
 | NFR5 | Compatibility | Chrome, Firefox, Edge |
 | NFR6 | Reliability | Data konsisten tanpa kehilangan |
-| NFR7 | Payment Integration | Integrasi Midtrans (rencana) |
 | NFR8 | Maintainability | Struktur mudah dikembangkan |
 | NFR9 | Scalability | Menangani lebih banyak event & peserta |
 | NFR10 | Sanitasi Input | mysqli_real_escape_string / Prepared Statements |
@@ -247,7 +245,6 @@ peserta (1) ──────< registrasi >────── (1) event
 | Database | MySQL / MariaDB |
 | Server | Apache (XAMPP/Laragon) |
 | Version Control | Git + GitHub |
-| Payment (Rencana) | Midtrans |
 
 ### 6.2 Struktur File Proyek
 
@@ -328,13 +325,11 @@ Login → Cek admin? → Ya → $_SESSION['username_admin'] → admin/dashboard.
 
 1. Setiap modul **harus ada CRUD**
 2. Harus bikin **login**
-3. Pertimbangkan fitur **email**
-4. Perbaiki **Use Case** & database
-5. Buat desain halaman **pembayaran ditolak**
-6. Halaman login peserta: ada **master event** dan **pembayaran**
-7. Pakai **Midtrans** untuk pembayaran
-8. Desain harus fix, code harus jalan, bawa hasil wawancara **real**
-9. Pas UAS harus **sudah deploy ke public**
+3. Perbaiki **Use Case** & database
+4. Buat desain halaman **pembayaran ditolak**
+5. Halaman login peserta: ada **master event** dan **pembayaran**
+6. Desain harus fix, code harus jalan, bawa hasil wawancara **real**
+7. Pas UAS harus **sudah deploy ke public**
 
 ---
 
@@ -342,7 +337,7 @@ Login → Cek admin? → Ya → $_SESSION['username_admin'] → admin/dashboard.
 
 > 📎 **Status implementasi, masalah teknis, dan task list detail per anggota telah dipindahkan ke dokumen terpisah yang di-versioning:**
 >
-> **→ [`references/docs/tasks/TASK-LIST_v1.0_2026-06-01.md`](tasks/TASK-LIST_v1.0_2026-06-01.md)**
+> **→ [`references/docs/tasks/TASK-LIST_v1.1_2026-06-01.md`](tasks/TASK-LIST_v1.1_2026-06-01.md)**
 >
 > Dokumen tersebut berisi: status fitur (selesai/belum/perlu perbaikan), daftar masalah teknis, checklist per anggota, dan prioritas deadline.
 

@@ -10,6 +10,7 @@
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | **v1.0** | **2026-06-01** | Rilis awal — task list lengkap berdasarkan analisis kode & referensi |
+| **v1.1** | **2026-06-01** | Menghapus integrasi Midtrans (diganti manual upload) dan notifikasi email atas permintaan Novellea |
 
 ---
 
@@ -50,10 +51,8 @@
 |---|---|
 | CRUD Admin (Ibnu) | 🔴 TINGGI |
 | CRUD Pembayaran (Novellea) | 🔴 TINGGI |
-| Integrasi Midtrans | 🟡 SEDANG |
 | Halaman Pembayaran Ditolak | 🟡 SEDANG |
 | Tiket Masuk (generate + PDF) | 🟡 SEDANG |
-| Notifikasi Email | 🟢 RENDAH |
 | Filter & Pencarian Event | 🟢 RENDAH |
 | Export Laporan PDF/Excel | 🟢 RENDAH |
 | Dashboard Rekapitulasi Admin | 🟡 SEDANG |
@@ -247,12 +246,6 @@
 - `[ ]` Tampilkan tiket di `peserta/dashboard-peserta.php`
 - `[ ]` Fitur cetak/download tiket PDF (opsional, menggunakan FPDF/TCPDF)
 
-### Integrasi Midtrans (Opsional / Rencana)
-
-- `[ ]` Setup Midtrans Sandbox account
-- `[ ]` Integrasikan Midtrans Snap API
-- `[ ]` Callback URL untuk update status otomatis
-
 ### Infrastruktur & Shared
 
 - `[x]` `koneksi.php` — Koneksi database + sanitize
@@ -324,8 +317,6 @@
 | 🟡 P1 | Dashboard rekapitulasi | Ratu |
 | 🟡 P1 | Halaman pembayaran ditolak | Novellea + Dean |
 | 🟡 P1 | Deploy ke public | Semua |
-| 🟢 P2 | Midtrans integration | Novellea |
-| 🟢 P2 | Email notification | Opsional |
 | 🟢 P2 | Export PDF/Excel | Opsional |
 | 🟢 P2 | Filter & pencarian event | Opsional |
 

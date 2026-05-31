@@ -163,7 +163,7 @@
 - **Tabel DB:** `pembayaran` (id_pembayaran, id_registrasi, jumlah_bayar, bukti_pembayaran, tanggal_bayar, status_pembayaran)
 - **Status:** `Pending`, `Lunas`, `Ditolak`
 - **Upload:** Bukti pembayaran (gambar) ke folder `uploads/`
-- **Rencana:** Integrasi Midtrans
+- **Mekanisme:** Manual upload bukti pembayaran
 - **Halaman pembayaran ditolak** harus didesain (catatan dosen)
 
 ### Modul Terkait: Tiket Masuk

@@ -339,7 +339,7 @@ Login → Cek admin? → Ya → $_SESSION['username_admin'] → admin/dashboard.
 
 > 📎 **Status implementasi, masalah teknis, dan task list detail per anggota telah dipindahkan ke dokumen terpisah yang di-versioning:**
 >
-> **→ [`references/docs/tasks/TASK-LIST_v1.1_2026-06-01.md`](tasks/TASK-LIST_v1.1_2026-06-01.md)**
+> **→ [`references/docs/tasks/TASK-LIST_v0.3-alpha.md`](tasks/TASK-LIST_v0.3-alpha.md)**
 >
 > Dokumen tersebut berisi: status fitur (selesai/belum/perlu perbaikan), daftar masalah teknis, checklist per anggota, dan prioritas deadline.
 

@@ -9,8 +9,9 @@
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| **v1.0** | **2026-06-01** | Rilis awal — task list lengkap berdasarkan analisis kode & referensi |
-| **v1.1** | **2026-06-01** | Menghapus integrasi Midtrans (diganti manual upload) dan notifikasi email atas permintaan Novellea |
+| **v0.1-alpha** | **2026-06-01** | Rilis awal — task list lengkap berdasarkan analisis kode & referensi (sebelumnya v1.0) |
+| **v0.2-alpha** | **2026-06-01** | Novellea: Menghapus integrasi Midtrans (diganti manual upload) dan notifikasi email (sebelumnya v1.1) |
+| **v0.3-alpha** | **2026-06-01** | Novellea: Perbaikan logika UML & Sinkronisasi alur validasi manual antara Registrasi dan Pembayaran |
 
 ---
 
@@ -204,6 +205,7 @@
   - `[ ]` `status` → `status_registrasi`
   - `[ ]` `nama_peserta` → `nama` (sesuai tabel peserta)
 - `[ ]` Pastikan query JOIN menggunakan nama kolom yang benar
+- `[ ]` **Penting (Perbaikan Logika):** Modifikasi `kelola_registrasi.php`. Fungsi Approve/Reject sebaiknya dihapus atau dibatasi HANYA untuk event Gratis. Validasi event berbayar WAJIB melalui menu `kelola_pembayaran` oleh admin.
 - `[ ]` Tambah link navigasi di sidebar/navbar admin
 
 ### Testing
@@ -229,9 +231,9 @@
 
 - `[ ]` Buat `admin/kelola_pembayaran.php`:
   - `[ ]` Tabel semua pembayaran (JOIN registrasi + peserta + event)
-  - `[ ]` Tombol Validasi (status → "Lunas")
+  - `[ ]` Tombol Validasi (status pembayaran → "Lunas", status registrasi → "Disetujui")
   - `[ ]` **Penting:** Saat validasi, simpan `$_SESSION['id_admin']` ke kolom `id_admin` di tabel `pembayaran` sebagai tracking siapa yang memvalidasi
-  - `[ ]` Tombol Tolak (status → "Ditolak")
+  - `[ ]` Tombol Tolak (status pembayaran → "Ditolak", status registrasi → "Pembayaran Ditolak")
   - `[ ]` Tombol Hapus data pembayaran
   - `[ ]` Tampilkan bukti pembayaran (gambar preview)
 
@@ -324,4 +326,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v1.1_2026-06-XX.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.4-alpha.md`).*

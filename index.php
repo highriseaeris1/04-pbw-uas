@@ -13,7 +13,7 @@ $query_event = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal ASC");
 <div class="container my-5 py-5">
     <div class="row align-items-center">
         <div class="col-lg-6">
-            <h1 class="display-5 fw-bold mb-3" style="letter-spacing: -1px;">Temukan & Ikuti <br><span style="color: #E53935;">Event Kampus</span> Terbaik</h1>
+            <h1 class="display-5 fw-bold mb-3" style="letter-spacing: -1px;">Temukan &amp; Ikuti <br><span style="color: #E53935;">Event Kampus</span> Terbaik</h1>
             <p class="text-muted">Daftar, bayar, dan dapatkan tiket event kampus dengan mudah.</p>
         </div>
     </div>
@@ -33,7 +33,7 @@ $query_event = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal ASC");
                             <span class="fw-bold " style="color: #E53935; font-size: 16px;"><?= $row['jenis_event'] == 'Gratis' ? 'Gratis' : 'Rp '.number_format($row['harga'], 0, ',', '.'); ?></span>
                         </div>
                         <div class="card-footer bg-white border-0 p-4 pt-0">
-                            <a href="detail_event.php?id=<?= $row['id_event']; ?>" class="btn btn-outline-danger btn-sm w-100 py-2 fw-semibold" style="border-radius: 8px; border-color: #E53935; color: #E53935;">Lihat Detail & Daftar</a>
+                            <a href="detail_event.php?id=<?= $row['id_event']; ?>" class="btn btn-outline-danger btn-sm w-100 py-2 fw-semibold" style="border-radius: 8px; border-color: #E53935; color: #E53935;">Lihat Detail &amp; Daftar</a>
                         </div>
                     </div>
                 </div>
@@ -46,7 +46,7 @@ $query_event = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal ASC");
     </div>
 </div>
 
-<?php 
+<?php
 // Jalur footer diperbaiki langsung ke root
 include_once __DIR__ . '/footer.php';
 ?>

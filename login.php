@@ -33,7 +33,7 @@ if (isset($_POST['login'])) {
             $_SESSION['id_peserta']   = $data_peserta['id_peserta'];
             $_SESSION['nama_peserta'] = $data_peserta['nama'];
             
-            // SEKARANG DIUBAH: Langsung masuk ke beranda luar (index.php) untuk lihat event
+            // Langsung masuk ke beranda luar (index.php) untuk lihat event
             echo "<script>alert('Login Peserta Berhasil!'); window.location='index.php';</script>";
             exit();
         }

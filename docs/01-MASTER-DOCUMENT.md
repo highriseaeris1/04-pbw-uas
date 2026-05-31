@@ -201,6 +201,7 @@ Selain membantu peserta, sistem ini juga membantu admin dalam mengelola event, m
 |---|---|---|
 | id_pembayaran | INT | PK, AUTO_INCREMENT |
 | id_registrasi | INT | FK → registrasi(id_registrasi), NOT NULL |
+| id_admin | INT | FK → admin(id_admin), NULL (Validator) |
 | jumlah_bayar | INT | NOT NULL |
 | bukti_pembayaran | VARCHAR(255) | — |
 | tanggal_bayar | DATE | — |
@@ -230,6 +231,7 @@ peserta (1) ──────< registrasi >────── (1) event
 - `registrasi.id_peserta` → `peserta.id_peserta`
 - `registrasi.id_event` → `event.id_event`
 - `pembayaran.id_registrasi` → `registrasi.id_registrasi`
+- `pembayaran.id_admin` → `admin.id_admin`
 - `tiket_masuk.id_registrasi` → `registrasi.id_registrasi`
 
 ---

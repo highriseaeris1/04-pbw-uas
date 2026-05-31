@@ -12,6 +12,7 @@
 | **v0.1-alpha** | **2026-06-01** | Rilis awal — task list lengkap berdasarkan analisis kode & referensi (sebelumnya v1.0) |
 | **v0.2-alpha** | **2026-06-01** | Novellea: Menghapus integrasi Midtrans (diganti manual upload) dan notifikasi email (sebelumnya v1.1) |
 | **v0.3-alpha** | **2026-06-01** | Novellea: Perbaikan logika UML & Sinkronisasi alur validasi manual antara Registrasi dan Pembayaran |
+| **v0.4-alpha** | **2026-06-01** | Novellea: Manajemen folder uploads (pemisahan events dan payments) |
 
 ---
 
@@ -172,6 +173,7 @@
 - `[ ]` Fix `login.php`: Hapus bypass password `'123456'` sebelum deploy
 - `[ ]` Fix `detail_event.php`: Sinkronkan nama tabel `pendaftaran` → `registrasi`
 - `[ ]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
+- `[ ]` **Penting (Manajemen Media):** Ubah semua path upload gambar di `tambah_event.php`, `edit_event.php`, `index.php`, dan `detail_event.php` dari folder `uploads/` menjadi `uploads/events/` agar tidak tercampur dengan bukti pembayaran. Pindahkan juga gambar *default* jika ada.
 
 ### Tambahan & Polish
 
@@ -223,9 +225,9 @@
 ### CRUD Pembayaran
 
 - `[ ]` Buat `peserta/pembayaran.php`:
-  - `[ ]` Tampilkan daftar event yang statusnya "Pending" (perlu bayar)
+  - `[ ]` Tampilkan daftar event yang statusnya "Menunggu Pembayaran"
   - `[ ]` Form upload bukti pembayaran (gambar)
-  - `[ ]` `move_uploaded_file()` ke folder `uploads/`
+  - `[ ]` **Penting (Manajemen Media):** Gunakan `move_uploaded_file()` untuk menyimpan gambar ke folder `uploads/payments/` dengan format nama unik seperti `bukti_{id_registrasi}_{timestamp}.jpg`
   - `[ ]` INSERT ke tabel `pembayaran` (status: "Pending")
   - `[ ]` Tampilkan status pembayaran peserta
 
@@ -326,4 +328,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.4-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.5-alpha.md`).*

@@ -1,0 +1,334 @@
+# ✅ Task List per Anggota — Kelompok 5
+
+**Proyek:** Dhikara Nirmala — Sistem Registrasi Event Kampus  
+**Deadline UAS:** Deploy ke public
+
+---
+
+### 📌 Versioning
+
+| Versi | Tanggal | Perubahan |
+|---|---|---|
+| **v1.0** | **2026-06-01** | Rilis awal — task list lengkap berdasarkan analisis kode & referensi |
+
+---
+
+## Legend
+
+- `[ ]` Belum dikerjakan
+- `[/]` Sedang dikerjakan / ada tapi perlu perbaikan
+- `[x]` Selesai
+
+---
+
+## Status Implementasi Keseluruhan
+
+### ✅ Sudah Diimplementasikan
+
+| Fitur | File | Status |
+|---|---|---|
+| Koneksi DB + Sanitize | `koneksi.php` | ✅ Berfungsi |
+| Login Admin & Peserta | `login.php` | ✅ Berfungsi |
+| Signup Peserta | `signup.php` | ✅ Berfungsi |
+| Logout | `logout.php` | ✅ Berfungsi |
+| Header Navbar (session-aware) | `header.php` | ✅ Berfungsi |
+| Daftar Event Publik | `index.php` | ✅ Berfungsi |
+| Detail Event + Daftar | `detail_event.php` | ✅ Berfungsi |
+| Admin Dashboard (CRUD Event) | `admin/dashboard.php` | ✅ Berfungsi |
+| Tambah Event + Upload Gambar | `admin/tambah_event.php` | ✅ Berfungsi |
+| Edit Event | `admin/edit_event.php` | ✅ Berfungsi |
+| Hapus Event | `admin/dashboard.php` (inline) | ✅ Berfungsi |
+| CRUD Peserta (Admin) | `admin/peserta.php` + terkait | ⚠️ Pakai `$koneksi` (perlu perbaikan) |
+| Kelola Registrasi | `admin/kelola_registrasi.php` | ✅ Berfungsi |
+| Dashboard Peserta | `peserta/dashboard.php` | ✅ Berfungsi |
+| Riwayat Tiket Peserta | `peserta/dashboard-peserta.php` | ✅ Berfungsi |
+| Profil Peserta | `peserta/profile.php` | ⚠️ Pakai `$koneksi` (perlu perbaikan) |
+
+### ❌ Belum Diimplementasikan
+
+| Fitur | Prioritas |
+|---|---|
+| CRUD Admin (Ibnu) | 🔴 TINGGI |
+| CRUD Pembayaran (Novellea) | 🔴 TINGGI |
+| Integrasi Midtrans | 🟡 SEDANG |
+| Halaman Pembayaran Ditolak | 🟡 SEDANG |
+| Tiket Masuk (generate + PDF) | 🟡 SEDANG |
+| Notifikasi Email | 🟢 RENDAH |
+| Filter & Pencarian Event | 🟢 RENDAH |
+| Export Laporan PDF/Excel | 🟢 RENDAH |
+| Dashboard Rekapitulasi Admin | 🟡 SEDANG |
+| Deploy ke Public | 🔴 TINGGI |
+
+### ⚠️ Masalah Teknis yang Ditemukan
+
+1. **Inkonsistensi variabel koneksi:** `peserta.php`, `edit_peserta.php`, `tambah_peserta.php`, `hapus_peserta.php`, dan `profile.php` menggunakan `$koneksi` sedangkan file lain menggunakan `$conn`.
+2. **Inkonsistensi nama tabel:** `detail_event.php` dan `kelola_registrasi.php` menggunakan tabel `pendaftaran` sedangkan skema DB resmi menggunakan `registrasi`.
+3. **Inkonsistensi nama kolom:** `peserta.php` menggunakan `id` sedangkan skema DB menggunakan `id_peserta`. Juga menggunakan `nama_peserta` vs `nama`.
+4. **Hardcoded password bypass:** `login.php` mengizinkan password `'123456'` sebagai bypass — **harus dihapus sebelum deploy**.
+5. **SQL Injection vulnerability:** Beberapa file tidak menggunakan prepared statements.
+6. **Base URL hardcoded:** `header.php` menggunakan `$base_url = "http://localhost/PBW_PHP/db_event_kampus/"`.
+
+---
+
+## 1. Ibnu Rahman Mulmuflihun — CRUD Admin
+
+### Kode (Backend + Frontend)
+
+- `[ ]` Buat file `admin/kelola_admin.php` — Halaman daftar admin (tabel + tombol aksi)
+- `[ ]` Buat file `admin/tambah_admin.php` — Form: username, password, nama_admin
+  - `[ ]` Gunakan `password_hash()` untuk enkripsi password
+  - `[ ]` Validasi username unik
+- `[ ]` Buat file `admin/edit_admin.php` — Form edit (pre-filled data lama)
+  - `[ ]` Opsi: bisa ganti password atau biarkan kosong
+- `[ ]` Buat file `admin/hapus_admin.php` — Proses hapus + konfirmasi JS
+- `[ ]` Semua file harus pakai `$conn` (bukan `$koneksi`)
+- `[ ]` Semua file harus punya proteksi `$_SESSION['username_admin']`
+- `[ ]` Styling konsisten dengan Bootstrap 5.3 + Poppins font
+
+### Navigasi & Integrasi
+
+- `[ ]` Tambahkan link "Kelola Admin" di navbar admin (`admin/dashboard.php`)
+- `[ ]` Pastikan semua include pakai `__DIR__ . '/../koneksi.php'`
+
+### Testing
+
+- `[ ]` Test Create: Tambah admin baru, pastikan password ter-hash
+- `[ ]` Test Read: Daftar admin tampil dengan benar
+- `[ ]` Test Update: Edit admin, pastikan data berubah
+- `[ ]` Test Delete: Hapus admin, pastikan terhapus dari DB
+- `[ ]` Test Login: Admin baru bisa login dengan password yang benar
+
+---
+
+## 2. Atika Sari Ramadhani — CRUD Peserta
+
+### Perbaikan Kode yang Sudah Ada
+
+- `[/]` Fix `admin/peserta.php`:
+  - `[ ]` Ganti `$koneksi` → `$conn`
+  - `[ ]` Ganti kolom `$d['id']` → `$d['id_peserta']`
+  - `[ ]` Tambah kolom `jurusan` di tabel tampilan
+  - `[ ]` Tambahkan proteksi session admin
+  - `[ ]` Tambahkan styling Bootstrap + Poppins
+  - `[ ]` Tambahkan link navigasi ke dashboard admin
+
+- `[/]` Fix `admin/tambah_peserta.php`:
+  - `[ ]` Ganti `$koneksi` → `$conn`
+  - `[ ]` Tambah field `jurusan` dan `password`
+  - `[ ]` Gunakan `password_hash()` untuk password
+  - `[ ]` Tambahkan styling & proteksi session
+
+- `[/]` Fix `admin/edit_peserta.php`:
+  - `[ ]` Ganti `$koneksi` → `$conn`
+  - `[ ]` Ganti `id` → `id_peserta` di WHERE clause
+  - `[ ]` Tambah field `jurusan`
+  - `[ ]` Tambahkan opsi ganti password
+  - `[ ]` Tambahkan styling & proteksi session
+
+- `[/]` Fix `admin/hapus_peserta.php`:
+  - `[ ]` Ganti `$koneksi` → `$conn`
+  - `[ ]` Ganti `id` → `id_peserta`
+  - `[ ]` Tambahkan proteksi session
+  - `[ ]` Tambahkan konfirmasi JavaScript sebelum hapus
+
+- `[/]` Fix `peserta/profile.php`:
+  - `[ ]` Ganti `$koneksi` → `$conn`
+  - `[ ]` Ganti `$_SESSION['id']` → `$_SESSION['id_peserta']`
+  - `[ ]` Ganti kolom sesuai skema DB (`nama`, `npm`, `jurusan`, `email`, `no_hp`)
+  - `[ ]` Tambahkan styling Bootstrap + Poppins
+  - `[ ]` Tambahkan fitur edit profil (FR-P11)
+
+### Fitur Tambahan
+
+- `[ ]` Buat fitur update profil peserta (form + proses update)
+- `[ ]` Validasi email/NPM unik saat tambah/edit
+
+### Testing
+
+- `[ ]` Test CRUD peserta dari panel admin
+- `[ ]` Test profil peserta bisa dilihat setelah login
+- `[ ]` Test edit profil peserta dari sisi peserta
+
+---
+
+## 3. Ratu Bilqis Febriyani — CRUD Event
+
+### Kode (Sudah Selesai ✅)
+
+- `[x]` `admin/dashboard.php` — Panel admin dengan tabel event
+- `[x]` `admin/tambah_event.php` — Form tambah event + upload gambar
+- `[x]` `admin/edit_event.php` — Form edit event + ganti gambar
+- `[x]` Hapus event via GET parameter di dashboard
+- `[x]` `index.php` — Tampilan publik event (card view)
+- `[x]` `detail_event.php` — Detail event + daftar + cek kuota
+- `[x]` `header.php` — Navbar session-aware
+- `[x]` `footer.php` — Footer + Bootstrap JS
+- `[x]` `login.php` — Login admin & peserta
+- `[x]` `signup.php` — Registrasi akun peserta
+
+### Perbaikan yang Perlu Dilakukan
+
+- `[ ]` Fix `header.php`: Ganti `$base_url` hardcoded ke dinamis
+- `[ ]` Fix `login.php`: Hapus bypass password `'123456'` sebelum deploy
+- `[ ]` Fix `detail_event.php`: Sinkronkan nama tabel `pendaftaran` → `registrasi`
+- `[ ]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
+
+### Tambahan & Polish
+
+- `[ ]` Dashboard rekapitulasi admin (FR-A8): total peserta, total event, pendapatan
+- `[ ]` Konfirmasi hapus event dengan dialog JavaScript (FR-A7) — sudah ada `onclick confirm`
+- `[ ]` Responsive mobile check semua halaman
+
+### Dokumentasi
+
+- `[x]` Skema database final (ERD via dbdiagram.io)
+- `[x]` Use Case Diagram
+- `[x]` Activity Diagram
+- `[ ]` Perbaiki diagram sesuai catatan dosen
+
+---
+
+## 4. Deandra Putra Yuriansyah (Dean) — CRUD Registrasi
+
+### Kode (Sudah Selesai ✅)
+
+- `[x]` `admin/kelola_registrasi.php` — Admin kelola registrasi (Setujui/Tolak/Hapus)
+- `[x]` `peserta/dashboard-peserta.php` — Peserta lihat riwayat + batalkan
+- `[x]` `detail_event.php` (bagian pendaftaran) — Create registrasi saat klik "Daftar"
+
+### Perbaikan yang Perlu Dilakukan
+
+- `[ ]` Sinkronkan nama tabel & kolom:
+  - `[ ]` `pendaftaran` → `registrasi`
+  - `[ ]` `id` → `id_registrasi`
+  - `[ ]` `tgl_daftar` → `tanggal_daftar`
+  - `[ ]` `status` → `status_registrasi`
+  - `[ ]` `nama_peserta` → `nama` (sesuai tabel peserta)
+- `[ ]` Pastikan query JOIN menggunakan nama kolom yang benar
+- `[ ]` Tambah link navigasi di sidebar/navbar admin
+
+### Testing
+
+- `[ ]` Test daftar event gratis → status langsung "Disetujui"
+- `[ ]` Test daftar event berbayar → status "Pending"
+- `[ ]` Test approve/reject dari admin
+- `[ ]` Test hapus registrasi dari admin
+- `[ ]` Test batalkan dari peserta (hanya status Pending)
+
+---
+
+## 5. Novellea — CRUD Pembayaran + Tiket
+
+### CRUD Pembayaran
+
+- `[ ]` Buat `peserta/pembayaran.php`:
+  - `[ ]` Tampilkan daftar event yang statusnya "Pending" (perlu bayar)
+  - `[ ]` Form upload bukti pembayaran (gambar)
+  - `[ ]` `move_uploaded_file()` ke folder `uploads/`
+  - `[ ]` INSERT ke tabel `pembayaran` (status: "Pending")
+  - `[ ]` Tampilkan status pembayaran peserta
+
+- `[ ]` Buat `admin/kelola_pembayaran.php`:
+  - `[ ]` Tabel semua pembayaran (JOIN registrasi + peserta + event)
+  - `[ ]` Tombol Validasi (status → "Lunas")
+  - `[ ]` Tombol Tolak (status → "Ditolak")
+  - `[ ]` Tombol Hapus data pembayaran
+  - `[ ]` Tampilkan bukti pembayaran (gambar preview)
+
+- `[ ]` Buat halaman pembayaran ditolak (catatan dosen):
+  - `[ ]` Informasi alasan penolakan
+  - `[ ]` Opsi upload ulang bukti pembayaran
+
+### Tiket Masuk
+
+- `[ ]` Auto-generate `kode_tiket` saat pembayaran "Lunas" atau event "Gratis"
+  - `[ ]` Format: `TKT-{id_event}-{id_peserta}-{random}`
+- `[ ]` INSERT ke tabel `tiket_masuk` (status: "Aktif")
+- `[ ]` Tampilkan tiket di `peserta/dashboard-peserta.php`
+- `[ ]` Fitur cetak/download tiket PDF (opsional, menggunakan FPDF/TCPDF)
+
+### Integrasi Midtrans (Opsional / Rencana)
+
+- `[ ]` Setup Midtrans Sandbox account
+- `[ ]` Integrasikan Midtrans Snap API
+- `[ ]` Callback URL untuk update status otomatis
+
+### Infrastruktur & Shared
+
+- `[x]` `koneksi.php` — Koneksi database + sanitize
+- `[x]` `logout.php` — Destroy session
+- `[x]` `peserta/dashboard.php` — Welcome page peserta
+
+### Testing
+
+- `[ ]` Test upload bukti pembayaran
+- `[ ]` Test validasi pembayaran dari admin
+- `[ ]` Test penolakan pembayaran
+- `[ ]` Test generate tiket otomatis
+- `[ ]` Test tampilan tiket di peserta
+
+---
+
+## 6. Tugas Bersama (Semua Anggota)
+
+### Integrasi & Sinkronisasi
+
+- `[ ]` Sinkronkan SEMUA file agar menggunakan variabel `$conn` (bukan `$koneksi`)
+- `[ ]` Sinkronkan nama tabel & kolom sesuai skema DB final:
+  - Tabel: `admin`, `peserta`, `event`, `registrasi`, `pembayaran`, `tiket_masuk`
+  - Kolom PK: `id_admin`, `id_peserta`, `id_event`, `id_registrasi`, `id_pembayaran`, `id_tiket`
+- `[ ]` Fix `$base_url` di `header.php` agar dinamis (bukan hardcoded localhost)
+- `[ ]` Hapus password bypass `'123456'` di `login.php`
+- `[ ]` Pastikan semua file include dengan `__DIR__`
+
+### Navigasi Admin Panel
+
+- `[ ]` Tambahkan sidebar/menu navigasi di panel admin:
+  - Dashboard (Kelola Event)
+  - Data Peserta
+  - Data Admin
+  - Kelola Registrasi
+  - Kelola Pembayaran
+  - Logout
+
+### Deploy
+
+- `[ ]` Pilih hosting (InfinityFree / 000webhost / Heroku / VPS)
+- `[ ]` Export database ke SQL dump
+- `[ ]` Upload semua file
+- `[ ]` Konfigurasi `koneksi.php` sesuai hosting
+- `[ ]` Test semua fitur di server live
+- `[ ]` Catat URL untuk presentasi UAS
+
+### Dokumentasi Final
+
+- `[x]` Master Document
+- `[x]` Pembagian Peran
+- `[x]` Diagram UML (Use Case, Activity, ERD, Class, Sequence)
+- `[ ]` Screenshot UI semua halaman
+- `[ ]` Slide presentasi final
+- `[ ]` Video demo (opsional)
+
+---
+
+## Prioritas Deadline
+
+| Prioritas | Task | Penanggung Jawab |
+|---|---|---|
+| 🔴 P0 | Fix inkonsistensi kode (tabel, variabel) | Semua |
+| 🔴 P0 | CRUD Admin selesai | Ibnu |
+| 🔴 P0 | CRUD Peserta diperbaiki | Atika |
+| 🔴 P0 | CRUD Pembayaran selesai | Novellea |
+| 🔴 P0 | Tiket Masuk selesai | Novellea |
+| 🟡 P1 | Navigasi admin panel lengkap | Ratu |
+| 🟡 P1 | Dashboard rekapitulasi | Ratu |
+| 🟡 P1 | Halaman pembayaran ditolak | Novellea + Dean |
+| 🟡 P1 | Deploy ke public | Semua |
+| 🟢 P2 | Midtrans integration | Novellea |
+| 🟢 P2 | Email notification | Opsional |
+| 🟢 P2 | Export PDF/Excel | Opsional |
+| 🟢 P2 | Filter & pencarian event | Opsional |
+
+---
+
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v1.1_2026-06-XX.md`).*

@@ -14,6 +14,7 @@
 | **v0.3-alpha** | **2026-06-01** | Novellea: Perbaikan logika UML & Sinkronisasi alur validasi manual antara Registrasi dan Pembayaran |
 | **v0.4-alpha** | **2026-06-01** | Novellea: Manajemen folder uploads (pemisahan events dan payments) |
 | **v0.5-alpha** | **2026-06-01** | Novellea: Update Task List berdasarkan hasil recheck inkonsistensi kode vs dokumen |
+| **v0.6-alpha** | **2026-06-01** | Novellea: Penyederhanaan layout dan pengelompokan (grouping) pada Use Case Diagram agar lebih mudah dibaca |
 
 ---
 
@@ -331,4 +332,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.6-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.7-alpha.md`).*

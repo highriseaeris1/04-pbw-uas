@@ -8,56 +8,42 @@
 ## 1. Use Case Diagram
 
 ```mermaid
-graph TB
-    subgraph SISTEM_REGISTRASI_EVENT_KAMPUS["SISTEM REGISTRASI EVENT KAMPUS"]
+graph LR
+    ADMIN((Admin))
+    PESERTA((Peserta))
+
+    subgraph SISTEM["SISTEM REGISTRASI EVENT KAMPUS"]
         direction TB
-
-        subgraph ADMIN_SIDE["Use Case Admin"]
-            UC_A1["Login"]
-            UC_A2["Kelola Event<br/>CRUD Event"]
-            UC_A3["Lihat Data Peserta"]
-            UC_A4["Lihat Registrasi Peserta"]
-            UC_A5["Validasi Pembayaran"]
-            UC_A6["Lihat Tiket Peserta"]
-            UC_A7["Kelola Data Admin<br/>CRUD Admin"]
-            UC_A8["Logout"]
-        end
-
-        subgraph PESERTA_SIDE["Use Case Peserta"]
-            UC_P1["Sign Up"]
-            UC_P2["Login"]
-            UC_P3["Lihat Dashboard Event"]
-            UC_P4["Lihat Detail Event"]
-            UC_P5["Daftar Event"]
-            UC_P6["Melakukan Pembayaran"]
-            UC_P7["Lihat Profil"]
-            UC_P8["Lihat Status Pembayaran"]
-            UC_P9["Mendapatkan Registrasi"]
-            UC_P10["Lihat / Download Tiket"]
-            UC_P11["Logout"]
-        end
+        
+        UC_AUTH["Login / Logout"]
+        
+        UC_A1["Kelola Data Admin"]
+        UC_A2["Kelola Event"]
+        UC_A3["Kelola Data Peserta"]
+        UC_A4["Kelola Registrasi"]
+        UC_A5["Validasi Pembayaran & Tiket"]
+        
+        UC_P1["Sign Up"]
+        UC_P2["Kelola Profil"]
+        UC_P3["Lihat & Daftar Event"]
+        UC_P4["Upload Bukti Pembayaran"]
+        UC_P5["Lihat Riwayat & Tiket"]
     end
 
-    ADMIN((Admin)) --> UC_A1
+    ADMIN --> UC_AUTH
+    PESERTA --> UC_AUTH
+
+    ADMIN --> UC_A1
     ADMIN --> UC_A2
     ADMIN --> UC_A3
     ADMIN --> UC_A4
     ADMIN --> UC_A5
-    ADMIN --> UC_A6
-    ADMIN --> UC_A7
-    ADMIN --> UC_A8
 
-    PESERTA((Peserta)) --> UC_P1
+    PESERTA --> UC_P1
     PESERTA --> UC_P2
     PESERTA --> UC_P3
     PESERTA --> UC_P4
     PESERTA --> UC_P5
-    PESERTA --> UC_P6
-    PESERTA --> UC_P7
-    PESERTA --> UC_P8
-    PESERTA --> UC_P9
-    PESERTA --> UC_P10
-    PESERTA --> UC_P11
 ```
 
 ---

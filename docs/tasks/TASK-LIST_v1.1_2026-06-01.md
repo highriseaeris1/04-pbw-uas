@@ -230,6 +230,7 @@
 - `[ ]` Buat `admin/kelola_pembayaran.php`:
   - `[ ]` Tabel semua pembayaran (JOIN registrasi + peserta + event)
   - `[ ]` Tombol Validasi (status → "Lunas")
+  - `[ ]` **Penting:** Saat validasi, simpan `$_SESSION['id_admin']` ke kolom `id_admin` di tabel `pembayaran` sebagai tracking siapa yang memvalidasi
   - `[ ]` Tombol Tolak (status → "Ditolak")
   - `[ ]` Tombol Hapus data pembayaran
   - `[ ]` Tampilkan bukti pembayaran (gambar preview)
@@ -270,6 +271,7 @@
 - `[ ]` Sinkronkan nama tabel & kolom sesuai skema DB final:
   - Tabel: `admin`, `peserta`, `event`, `registrasi`, `pembayaran`, `tiket_masuk`
   - Kolom PK: `id_admin`, `id_peserta`, `id_event`, `id_registrasi`, `id_pembayaran`, `id_tiket`
+- `[ ]` **Penting:** Fix `login.php` untuk login admin, pastikan menambahkan `$_SESSION['id_admin'] = $data_admin['id_admin'];` agar tracking validator pembayaran berjalan
 - `[ ]` Fix `$base_url` di `header.php` agar dinamis (bukan hardcoded localhost)
 - `[ ]` Hapus password bypass `'123456'` di `login.php`
 - `[ ]` Pastikan semua file include dengan `__DIR__`

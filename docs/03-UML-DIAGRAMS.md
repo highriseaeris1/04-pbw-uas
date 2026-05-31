@@ -204,6 +204,7 @@ erDiagram
     pembayaran {
         int id_pembayaran PK
         int id_registrasi FK
+        int id_admin FK
         int jumlah_bayar
         varchar bukti_pembayaran
         date tanggal_bayar
@@ -220,6 +221,7 @@ erDiagram
     peserta ||--o{ registrasi : "mendaftar"
     event ||--o{ registrasi : "memiliki"
     registrasi ||--o| pembayaran : "memiliki"
+    admin ||--o{ pembayaran : "memvalidasi"
     registrasi ||--o| tiket_masuk : "menghasilkan"
 ```
 
@@ -289,6 +291,7 @@ classDiagram
     class Pembayaran {
         +int id_pembayaran
         +int id_registrasi
+        +int id_admin
         +int jumlah_bayar
         +string bukti_pembayaran
         +date tanggal_bayar

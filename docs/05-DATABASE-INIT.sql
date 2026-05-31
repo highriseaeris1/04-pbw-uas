@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS registrasi (
 CREATE TABLE IF NOT EXISTS pembayaran (
     id_pembayaran INT AUTO_INCREMENT PRIMARY KEY,
     id_registrasi INT NOT NULL,
+    id_admin INT,
     jumlah_bayar INT NOT NULL,
     bukti_pembayaran VARCHAR(255),
     tanggal_bayar DATE,
@@ -68,7 +69,11 @@ CREATE TABLE IF NOT EXISTS pembayaran (
 
     FOREIGN KEY (id_registrasi)
     REFERENCES registrasi(id_registrasi)
-    ON DELETE CASCADE
+    ON DELETE CASCADE,
+
+    FOREIGN KEY (id_admin)
+    REFERENCES admin(id_admin)
+    ON DELETE SET NULL
 );
 
 -- TABEL TIKET MASUK

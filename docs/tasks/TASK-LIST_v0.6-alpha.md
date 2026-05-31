@@ -9,7 +9,12 @@
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| **v1.0** | **2026-06-01** | Rilis awal — task list lengkap berdasarkan analisis kode & referensi |
+| **v0.1-alpha** | **2026-06-01** | Rilis awal — task list lengkap berdasarkan analisis kode & referensi (sebelumnya v1.0) |
+| **v0.2-alpha** | **2026-06-01** | Kira/Novellea: Menghapus integrasi Midtrans (diganti manual upload) dan notifikasi email (sebelumnya v1.1) |
+| **v0.3-alpha** | **2026-06-01** | Kira/Novellea: Perbaikan logika UML & Sinkronisasi alur validasi manual antara Registrasi dan Pembayaran |
+| **v0.4-alpha** | **2026-06-01** | Kira/Novellea: Manajemen folder uploads (pemisahan events dan payments) |
+| **v0.5-alpha** | **2026-06-01** | Kira/Novellea: Update Task List berdasarkan hasil recheck inkonsistensi kode vs dokumen |
+| **v0.6-alpha** | **2026-06-01** | Kira/Novellea: Penyederhanaan layout dan pengelompokan (grouping) pada Use Case Diagram agar lebih mudah dibaca |
 
 ---
 
@@ -49,11 +54,9 @@
 | Fitur | Prioritas |
 |---|---|
 | CRUD Admin (Ibnu) | 🔴 TINGGI |
-| CRUD Pembayaran (Novellea) | 🔴 TINGGI |
-| Integrasi Midtrans | 🟡 SEDANG |
+| CRUD Pembayaran (Kira/Novellea) | 🔴 TINGGI |
 | Halaman Pembayaran Ditolak | 🟡 SEDANG |
 | Tiket Masuk (generate + PDF) | 🟡 SEDANG |
-| Notifikasi Email | 🟢 RENDAH |
 | Filter & Pencarian Event | 🟢 RENDAH |
 | Export Laporan PDF/Excel | 🟢 RENDAH |
 | Dashboard Rekapitulasi Admin | 🟡 SEDANG |
@@ -171,7 +174,9 @@
 - `[ ]` Fix `header.php`: Ganti `$base_url` hardcoded ke dinamis
 - `[ ]` Fix `login.php`: Hapus bypass password `'123456'` sebelum deploy
 - `[ ]` Fix `detail_event.php`: Sinkronkan nama tabel `pendaftaran` → `registrasi`
+- `[ ]` **Penting (Perbaikan Logika):** Di `detail_event.php`, ubah insert registrasi untuk event berbayar dari status "Pending" menjadi "Menunggu Pembayaran" (sesuai UML terbaru).
 - `[ ]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
+- `[ ]` **Penting (Manajemen Media):** Ubah semua path upload gambar di `tambah_event.php`, `edit_event.php`, `index.php`, dan `detail_event.php` dari folder `uploads/` menjadi `uploads/events/` agar tidak tercampur dengan bukti pembayaran. Pindahkan juga gambar *default* jika ada.
 
 ### Tambahan & Polish
 
@@ -205,6 +210,8 @@
   - `[ ]` `status` → `status_registrasi`
   - `[ ]` `nama_peserta` → `nama` (sesuai tabel peserta)
 - `[ ]` Pastikan query JOIN menggunakan nama kolom yang benar
+- `[ ]` **Penting (Perbaikan Logika di Admin):** Modifikasi `kelola_registrasi.php`. Fungsi Approve/Reject sebaiknya dihapus atau dibatasi HANYA untuk event Gratis. Validasi event berbayar WAJIB melalui menu `kelola_pembayaran` oleh admin.
+- `[ ]` **Penting (Perbaikan Logika di Peserta):** Modifikasi `peserta/dashboard-peserta.php`. Sesuaikan logic pengecekan status ("Menunggu Pembayaran", "Menunggu Validasi", "Disetujui"). Tombol "Batalkan" hanya boleh muncul saat status "Menunggu Pembayaran".
 - `[ ]` Tambah link navigasi di sidebar/navbar admin
 
 ### Testing
@@ -217,21 +224,22 @@
 
 ---
 
-## 5. Novellea — CRUD Pembayaran + Tiket
+## 5. Kira/Novellea — CRUD Pembayaran + Tiket
 
 ### CRUD Pembayaran
 
 - `[ ]` Buat `peserta/pembayaran.php`:
-  - `[ ]` Tampilkan daftar event yang statusnya "Pending" (perlu bayar)
+  - `[ ]` Tampilkan daftar event yang statusnya "Menunggu Pembayaran"
   - `[ ]` Form upload bukti pembayaran (gambar)
-  - `[ ]` `move_uploaded_file()` ke folder `uploads/`
+  - `[ ]` **Penting (Manajemen Media):** Gunakan `move_uploaded_file()` untuk menyimpan gambar ke folder `uploads/payments/` dengan format nama unik seperti `bukti_{id_registrasi}_{timestamp}.jpg`
   - `[ ]` INSERT ke tabel `pembayaran` (status: "Pending")
   - `[ ]` Tampilkan status pembayaran peserta
 
 - `[ ]` Buat `admin/kelola_pembayaran.php`:
   - `[ ]` Tabel semua pembayaran (JOIN registrasi + peserta + event)
-  - `[ ]` Tombol Validasi (status → "Lunas")
-  - `[ ]` Tombol Tolak (status → "Ditolak")
+  - `[ ]` Tombol Validasi (status pembayaran → "Lunas", status registrasi → "Disetujui")
+  - `[ ]` **Penting:** Saat validasi, simpan `$_SESSION['id_admin']` ke kolom `id_admin` di tabel `pembayaran` sebagai tracking siapa yang memvalidasi
+  - `[ ]` Tombol Tolak (status pembayaran → "Ditolak", status registrasi → "Pembayaran Ditolak")
   - `[ ]` Tombol Hapus data pembayaran
   - `[ ]` Tampilkan bukti pembayaran (gambar preview)
 
@@ -246,12 +254,6 @@
 - `[ ]` INSERT ke tabel `tiket_masuk` (status: "Aktif")
 - `[ ]` Tampilkan tiket di `peserta/dashboard-peserta.php`
 - `[ ]` Fitur cetak/download tiket PDF (opsional, menggunakan FPDF/TCPDF)
-
-### Integrasi Midtrans (Opsional / Rencana)
-
-- `[ ]` Setup Midtrans Sandbox account
-- `[ ]` Integrasikan Midtrans Snap API
-- `[ ]` Callback URL untuk update status otomatis
 
 ### Infrastruktur & Shared
 
@@ -277,6 +279,7 @@
 - `[ ]` Sinkronkan nama tabel & kolom sesuai skema DB final:
   - Tabel: `admin`, `peserta`, `event`, `registrasi`, `pembayaran`, `tiket_masuk`
   - Kolom PK: `id_admin`, `id_peserta`, `id_event`, `id_registrasi`, `id_pembayaran`, `id_tiket`
+- `[ ]` **Penting:** Fix `login.php` untuk login admin, pastikan menambahkan `$_SESSION['id_admin'] = $data_admin['id_admin'];` agar tracking validator pembayaran berjalan
 - `[ ]` Fix `$base_url` di `header.php` agar dinamis (bukan hardcoded localhost)
 - `[ ]` Hapus password bypass `'123456'` di `login.php`
 - `[ ]` Pastikan semua file include dengan `__DIR__`
@@ -318,17 +321,15 @@
 | 🔴 P0 | Fix inkonsistensi kode (tabel, variabel) | Semua |
 | 🔴 P0 | CRUD Admin selesai | Ibnu |
 | 🔴 P0 | CRUD Peserta diperbaiki | Atika |
-| 🔴 P0 | CRUD Pembayaran selesai | Novellea |
-| 🔴 P0 | Tiket Masuk selesai | Novellea |
+| 🔴 P0 | CRUD Pembayaran selesai | Kira/Novellea |
+| 🔴 P0 | Tiket Masuk selesai | Kira/Novellea |
 | 🟡 P1 | Navigasi admin panel lengkap | Ratu |
 | 🟡 P1 | Dashboard rekapitulasi | Ratu |
-| 🟡 P1 | Halaman pembayaran ditolak | Novellea + Dean |
+| 🟡 P1 | Halaman pembayaran ditolak | Kira/Novellea + Dean |
 | 🟡 P1 | Deploy ke public | Semua |
-| 🟢 P2 | Midtrans integration | Novellea |
-| 🟢 P2 | Email notification | Opsional |
 | 🟢 P2 | Export PDF/Excel | Opsional |
 | 🟢 P2 | Filter & pencarian event | Opsional |
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v1.1_2026-06-XX.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.7-alpha.md`).*

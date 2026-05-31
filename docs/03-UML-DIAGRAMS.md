@@ -8,56 +8,42 @@
 ## 1. Use Case Diagram
 
 ```mermaid
-graph TB
-    subgraph SISTEM_REGISTRASI_EVENT_KAMPUS["SISTEM REGISTRASI EVENT KAMPUS"]
+graph LR
+    ADMIN((Admin))
+    PESERTA((Peserta))
+
+    subgraph SISTEM["SISTEM REGISTRASI EVENT KAMPUS"]
         direction TB
-
-        subgraph ADMIN_SIDE["Use Case Admin"]
-            UC_A1["Login"]
-            UC_A2["Kelola Event<br/>CRUD Event"]
-            UC_A3["Lihat Data Peserta"]
-            UC_A4["Lihat Registrasi Peserta"]
-            UC_A5["Validasi Pembayaran"]
-            UC_A6["Lihat Tiket Peserta"]
-            UC_A7["Kelola Data Admin<br/>CRUD Admin"]
-            UC_A8["Logout"]
-        end
-
-        subgraph PESERTA_SIDE["Use Case Peserta"]
-            UC_P1["Sign Up"]
-            UC_P2["Login"]
-            UC_P3["Lihat Dashboard Event"]
-            UC_P4["Lihat Detail Event"]
-            UC_P5["Daftar Event"]
-            UC_P6["Melakukan Pembayaran"]
-            UC_P7["Lihat Profil"]
-            UC_P8["Lihat Status Pembayaran"]
-            UC_P9["Mendapatkan Registrasi"]
-            UC_P10["Lihat / Download Tiket"]
-            UC_P11["Logout"]
-        end
+        
+        UC_AUTH["Login / Logout"]
+        
+        UC_A1["Kelola Data Admin"]
+        UC_A2["Kelola Event"]
+        UC_A3["Kelola Data Peserta"]
+        UC_A4["Kelola Registrasi"]
+        UC_A5["Validasi Pembayaran & Tiket"]
+        
+        UC_P1["Sign Up"]
+        UC_P2["Kelola Profil"]
+        UC_P3["Lihat & Daftar Event"]
+        UC_P4["Upload Bukti Pembayaran"]
+        UC_P5["Lihat Riwayat & Tiket"]
     end
 
-    ADMIN((Admin)) --> UC_A1
+    ADMIN --> UC_AUTH
+    PESERTA --> UC_AUTH
+
+    ADMIN --> UC_A1
     ADMIN --> UC_A2
     ADMIN --> UC_A3
     ADMIN --> UC_A4
     ADMIN --> UC_A5
-    ADMIN --> UC_A6
-    ADMIN --> UC_A7
-    ADMIN --> UC_A8
 
-    PESERTA((Peserta)) --> UC_P1
+    PESERTA --> UC_P1
     PESERTA --> UC_P2
     PESERTA --> UC_P3
     PESERTA --> UC_P4
     PESERTA --> UC_P5
-    PESERTA --> UC_P6
-    PESERTA --> UC_P7
-    PESERTA --> UC_P8
-    PESERTA --> UC_P9
-    PESERTA --> UC_P10
-    PESERTA --> UC_P11
 ```
 
 ---
@@ -84,9 +70,9 @@ graph TB
 | **Aktor** | Peserta |
 | **Deskripsi** | Peserta mendaftar pada event yang dipilih |
 | **Pre-Condition** | Peserta sudah login, event memiliki sisa kuota |
-| **Main Flow** | 1. Peserta buka detail event → 2. Klik "Daftar" → 3. Sistem cek kuota → 4. INSERT ke pendaftaran → 5. Alert berhasil |
+| **Main Flow** | 1. Peserta buka detail event → 2. Klik "Daftar" → 3. Sistem cek kuota → 4. INSERT ke registrasi → 5. Alert berhasil |
 | **Alt Flow** | Jika kuota habis: tombol disabled. Jika belum login: redirect ke login |
-| **Post-Condition** | Data pendaftaran tersimpan. Status: "Disetujui" (gratis) / "Pending" (berbayar) |
+| **Post-Condition** | Data registrasi tersimpan. Status: "Disetujui" (gratis) / "Menunggu Pembayaran" (berbayar) |
 | **Tabel DB** | `registrasi` (pendaftaran) |
 | **File** | `detail_event.php` |
 
@@ -96,8 +82,8 @@ graph TB
 |---|---|
 | **Aktor** | Peserta |
 | **Deskripsi** | Peserta melakukan pembayaran untuk event berbayar |
-| **Pre-Condition** | Peserta sudah terdaftar di event berbayar, status registrasi "Pending" |
-| **Main Flow** | 1. Peserta upload bukti bayar → 2. Sistem simpan → 3. Status "Pending" → 4. Admin validasi → 5. Status "Lunas" |
+| **Pre-Condition** | Peserta sudah terdaftar di event berbayar, status registrasi "Menunggu Pembayaran" |
+| **Main Flow** | 1. Peserta upload bukti bayar → 2. INSERT ke tabel pembayaran (Pending) → 3. UPDATE status registrasi menjadi "Menunggu Validasi" → 4. Admin validasi → 5. Status Lunas |
 | **Post-Condition** | Data pembayaran tersimpan, menunggu validasi admin |
 | **Tabel DB** | `pembayaran` |
 | **File** | `peserta/pembayaran.php` (belum ada) |
@@ -116,16 +102,16 @@ flowchart TD
     F --> G{Event Berbayar?}
 
     G -->|Tidak| H[Registrasi Berhasil<br/>Status: Disetujui]
-    G -->|Ya| I[Melakukan Pembayaran]
+    G -->|Ya| I[Status: Menunggu Pembayaran]
     I --> J[Upload Bukti Bayar]
-    J --> K[Lihat Status Pembayaran]
-    K --> L{Pembayaran Disetujui?}
+    J --> K[Status: Menunggu Validasi]
+    K --> L{Admin: Validasi Pembayaran?}
 
-    L -->|Ya| M[Registrasi Berhasil]
-    L -->|Tidak / Revisi| N[Status Revisi<br/>Upload Ulang Bukti]
+    L -->|Ya| M[Registrasi Berhasil<br/>Pembayaran Lunas]
+    L -->|Tidak / Revisi| N[Status: Pembayaran Ditolak<br/>Upload Ulang Bukti]
     N --> J
 
-    H --> O[Lihat Profil]
+    H --> O[Generate Tiket Masuk]
     M --> O
     O --> P[Lihat / Download Tiket]
     P --> Q[Logout]
@@ -143,14 +129,14 @@ flowchart TD
     C --> D[Kelola Event<br/>Tambah / Edit / Hapus]
     D --> E[Lihat Data Peserta]
     E --> F[Lihat Registrasi Peserta]
-    F --> G[Validasi Pembayaran]
-    G --> H{Pembayaran Valid?}
+    F --> G[Kelola Pembayaran<br/>Lihat Bukti]
+    G --> H{Validasi: Bukti Valid?}
 
-    H -->|Ya| I[Status Lunas<br/>Pembayaran Valid]
-    H -->|Tidak| J[Status Revisi<br/>Upload Ulang Bukti]
+    H -->|Ya| I[Update Pembayaran: Lunas<br/>Update Registrasi: Disetujui]
+    H -->|Tidak| J[Update Pembayaran: Ditolak<br/>Update Registrasi: Pembayaran Ditolak]
 
-    I --> K[Tiket Peserta Aktif]
-    J --> K
+    I --> K[Generate Tiket Peserta]
+    J --> L[Selesai]
 
     K --> L[Lihat Tiket Peserta]
     L --> M[Logout]
@@ -204,6 +190,7 @@ erDiagram
     pembayaran {
         int id_pembayaran PK
         int id_registrasi FK
+        int id_admin FK
         int jumlah_bayar
         varchar bukti_pembayaran
         date tanggal_bayar
@@ -220,6 +207,7 @@ erDiagram
     peserta ||--o{ registrasi : "mendaftar"
     event ||--o{ registrasi : "memiliki"
     registrasi ||--o| pembayaran : "memiliki"
+    admin ||--o{ pembayaran : "memvalidasi"
     registrasi ||--o| tiket_masuk : "menghasilkan"
 ```
 
@@ -289,6 +277,7 @@ classDiagram
     class Pembayaran {
         +int id_pembayaran
         +int id_registrasi
+        +int id_admin
         +int jumlah_bayar
         +string bukti_pembayaran
         +date tanggal_bayar
@@ -334,9 +323,10 @@ sequenceDiagram
     C->>DB: SELECT kuota FROM event
     DB-->>C: kuota data
     C->>C: Cek sisa kuota > 0
-    C->>DB: INSERT INTO pendaftaran (status='Disetujui')
+    C->>DB: INSERT INTO registrasi (status='Disetujui')
+    C->>DB: INSERT INTO tiket_masuk (status='Aktif')
     DB-->>C: Success
-    C-->>V: Alert "Pendaftaran Berhasil!"
+    C-->>V: Alert "Pendaftaran Berhasil! Tiket Diterbitkan."
     V-->>P: Redirect ke detail event
 ```
 
@@ -354,13 +344,14 @@ sequenceDiagram
 
     P->>V: Klik "Daftar Event"
     V->>C: POST daftar_event
-    C->>DB: INSERT INTO pendaftaran (status='Pending')
+    C->>DB: INSERT INTO registrasi (status='Menunggu Pembayaran')
     DB-->>C: Success
     C-->>V: Alert "Silakan lakukan pembayaran"
 
     P->>V: Upload bukti pembayaran
     V->>C: POST upload bukti
     C->>DB: INSERT INTO pembayaran (status='Pending')
+    C->>DB: UPDATE registrasi SET status='Menunggu Validasi'
     DB-->>C: Success
 
     A->>V: Buka kelola pembayaran
@@ -369,12 +360,13 @@ sequenceDiagram
     DB-->>C: data
     C-->>V: Tampilkan tabel
 
-    A->>V: Klik "Validasi"
+    A->>V: Klik "Validasi Lunas"
     V->>C: GET approve
-    C->>DB: UPDATE status = 'Lunas'
-    C->>DB: INSERT INTO tiket_masuk (kode_tiket)
+    C->>DB: UPDATE pembayaran SET status='Lunas', id_admin=X
+    C->>DB: UPDATE registrasi SET status='Disetujui'
+    C->>DB: INSERT INTO tiket_masuk (kode_tiket, status='Aktif')
     DB-->>C: Success
-    C-->>V: Alert "Pembayaran Divalidasi"
+    C-->>V: Alert "Pembayaran Divalidasi & Tiket Diterbitkan"
 ```
 
 ---

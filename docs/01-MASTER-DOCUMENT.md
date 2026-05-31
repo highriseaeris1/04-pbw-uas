@@ -17,7 +17,7 @@
 | 2 | Atika Sari Ramadhani | 241063117013 | `feat/atika` |
 | 3 | Ibnu Rahman Mulmuflihun | 2410631170075 | `feat/ibnu` |
 | 4 | Deandra Putra Yuriansyah | 2410631170133 | `feat/dean` |
-| 5 | Novellea (k) | — | `feat/novellea` |
+| 5 | Kira/Novellea | — | `feat/novellea` |
 
 ---
 
@@ -84,8 +84,8 @@ Selain membantu peserta, sistem ini juga membantu admin dalam mengelola event, m
 - Sistem hanya digunakan untuk pengelolaan event kampus
 - Sistem memiliki dua hak akses: **Admin** dan **Peserta**
 - Registrasi event dilakukan melalui website
-- Pembayaran belum mendukung pembayaran otomatis (rencana: Midtrans)
-- Pembayaran masih divalidasi secara manual oleh admin
+- Pembayaran dilakukan melalui upload bukti pembayaran secara manual
+- Pembayaran divalidasi secara manual oleh admin
 - Tiket masuk akan diberikan dalam bentuk PDF
 
 ---
@@ -101,13 +101,12 @@ Selain membantu peserta, sistem ini juga membantu admin dalam mengelola event, m
 | FR-P3 | Menampilkan Daftar Event | Menampilkan daftar event kampus tersedia |
 | FR-P4 | Menampilkan Detail Event | Info detail: nama, tanggal, waktu, lokasi, kuota, deskripsi, harga, gambar |
 | FR-P5 | Registrasi Event | Pendaftaran pada event yang dipilih |
-| FR-P6 | Proses Pembayaran Event | Pembayaran melalui integrasi Midtrans (rencana) |
+| FR-P6 | Proses Pembayaran Event | Pembayaran melalui upload bukti pembayaran |
 | FR-P7 | Menampilkan Status Pembayaran | Status pembayaran berdasarkan transaksi |
 | FR-P8 | Pembuatan Tiket Masuk | Tiket otomatis setelah pembayaran berhasil / event gratis |
 | FR-P9 | Menampilkan Tiket Event | Tiket event yang dimiliki peserta |
 | FR-P10 | Logout Peserta | Keluar dari akun |
 | FR-P11 | Pembaruan Profil | Update informasi profil (no HP, password) |
-| FR-P12 | Notifikasi Email | Konfirmasi pendaftaran/status via email (opsional) |
 | FR-P13 | Filter & Pencarian Event | Pencarian berdasarkan kata kunci/kategori |
 | FR-P14 | Riwayat Event | Daftar event yang pernah diikuti |
 
@@ -137,7 +136,6 @@ Selain membantu peserta, sistem ini juga membantu admin dalam mengelola event, m
 | NFR4 | Availability | Tersedia selama server & internet aktif |
 | NFR5 | Compatibility | Chrome, Firefox, Edge |
 | NFR6 | Reliability | Data konsisten tanpa kehilangan |
-| NFR7 | Payment Integration | Integrasi Midtrans (rencana) |
 | NFR8 | Maintainability | Struktur mudah dikembangkan |
 | NFR9 | Scalability | Menangani lebih banyak event & peserta |
 | NFR10 | Sanitasi Input | mysqli_real_escape_string / Prepared Statements |
@@ -203,6 +201,7 @@ Selain membantu peserta, sistem ini juga membantu admin dalam mengelola event, m
 |---|---|---|
 | id_pembayaran | INT | PK, AUTO_INCREMENT |
 | id_registrasi | INT | FK → registrasi(id_registrasi), NOT NULL |
+| id_admin | INT | FK → admin(id_admin), NULL (Validator) |
 | jumlah_bayar | INT | NOT NULL |
 | bukti_pembayaran | VARCHAR(255) | — |
 | tanggal_bayar | DATE | — |
@@ -232,6 +231,7 @@ peserta (1) ──────< registrasi >────── (1) event
 - `registrasi.id_peserta` → `peserta.id_peserta`
 - `registrasi.id_event` → `event.id_event`
 - `pembayaran.id_registrasi` → `registrasi.id_registrasi`
+- `pembayaran.id_admin` → `admin.id_admin`
 - `tiket_masuk.id_registrasi` → `registrasi.id_registrasi`
 
 ---
@@ -247,7 +247,6 @@ peserta (1) ──────< registrasi >────── (1) event
 | Database | MySQL / MariaDB |
 | Server | Apache (XAMPP/Laragon) |
 | Version Control | Git + GitHub |
-| Payment (Rencana) | Midtrans |
 
 ### 6.2 Struktur File Proyek
 
@@ -277,7 +276,9 @@ peserta (1) ──────< registrasi >────── (1) event
 │   ├── dashboard-peserta.php  # Riwayat tiket & event peserta
 │   └── profile.php            # Profil peserta (lihat data)
 │
-├── uploads/                   # Folder upload gambar event
+├── uploads/                   # Direktori penyimpanan media (gambar)
+│   ├── events/                # [Target] Folder khusus gambar poster event (Tugas Ratu)
+│   └── payments/              # [Target] Folder khusus bukti pembayaran (Tugas Kira/Novellea)
 │
 └── references/                # Dokumentasi & referensi
     ├── docs/                  # Dokumen-dokumen master
@@ -293,8 +294,26 @@ Login → Cek admin? → Ya → $_SESSION['username_admin'] → admin/dashboard.
 ```
 
 **Session Variables:**
-- Admin: `$_SESSION['username_admin']`, `$_SESSION['nama_admin']`
+- Admin: `$_SESSION['username_admin']`, `$_SESSION['nama_admin']`, `$_SESSION['id_admin']` (akan ditambahkan)
 - Peserta: `$_SESSION['id_peserta']`, `$_SESSION['nama_peserta']`
+
+### 6.4 Manajemen File Upload (Direktori `/uploads`)
+
+Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh file media (gambar) dalam aplikasi. Untuk mencegah tercampurnya file sistem, direktori ini dipecah menjadi dua peruntukan modul:
+
+1.  **`uploads/events/` (Manajemen Poster Event)**
+    -   **Fungsi:** Menyimpan gambar/poster dari setiap event yang dibuat.
+    -   **Modul Terkait:** CRUD Event.
+    -   **Aktor:** Admin (Upload & Hapus), Peserta (View).
+    -   **Penanggung Jawab (Tugas):** **Ratu**.
+    -   **Perbaikan yang diperlukan:** Kode yang ada saat ini (`admin/tambah_event.php`, `admin/edit_event.php`, `index.php`, `detail_event.php`) masih menggunakan path `/uploads/` secara langsung. Ini harus diubah agar masuk ke dalam subfolder `/uploads/events/`. Gambar *default* juga harus dipindahkan.
+
+2.  **`uploads/payments/` (Manajemen Bukti Transfer)**
+    -   **Fungsi:** Menyimpan gambar tangkapan layar (screenshot) atau struk bukti pembayaran dari peserta.
+    -   **Modul Terkait:** CRUD Pembayaran.
+    -   **Aktor:** Peserta (Upload), Admin (View / Review).
+    -   **Penanggung Jawab (Tugas):** **Kira/Novellea**.
+    -   **Implementasi Baru:** Saat pembuatan modul pembayaran oleh Kira/Novellea, sistem harus menggunakan `move_uploaded_file()` ke folder `uploads/payments/`. Format nama file disarankan menggunakan *prefix* yang jelas seperti `bukti_{id_registrasi}_{timestamp}.jpg` agar unik dan mudah dilacak.
 
 ---
 
@@ -310,7 +329,7 @@ Login → Cek admin? → Ya → $_SESSION['username_admin'] → admin/dashboard.
 | `feat/dean` | CRUD Registrasi — Dean |
 | `feat/ibnu` | CRUD Admin — Ibnu |
 | `feat/atika` | CRUD Peserta — Atika |
-| `feat/novellea` | CRUD Pembayaran — Novellea |
+| `feat/novellea` | CRUD Pembayaran — Kira/Novellea |
 
 ### 7.2 Workflow
 
@@ -328,13 +347,11 @@ Login → Cek admin? → Ya → $_SESSION['username_admin'] → admin/dashboard.
 
 1. Setiap modul **harus ada CRUD**
 2. Harus bikin **login**
-3. Pertimbangkan fitur **email**
-4. Perbaiki **Use Case** & database
-5. Buat desain halaman **pembayaran ditolak**
-6. Halaman login peserta: ada **master event** dan **pembayaran**
-7. Pakai **Midtrans** untuk pembayaran
-8. Desain harus fix, code harus jalan, bawa hasil wawancara **real**
-9. Pas UAS harus **sudah deploy ke public**
+3. Perbaiki **Use Case** & database
+4. Buat desain halaman **pembayaran ditolak**
+5. Halaman login peserta: ada **master event** dan **pembayaran**
+6. Desain harus fix, code harus jalan, bawa hasil wawancara **real**
+7. Pas UAS harus **sudah deploy ke public**
 
 ---
 
@@ -342,7 +359,7 @@ Login → Cek admin? → Ya → $_SESSION['username_admin'] → admin/dashboard.
 
 > 📎 **Status implementasi, masalah teknis, dan task list detail per anggota telah dipindahkan ke dokumen terpisah yang di-versioning:**
 >
-> **→ [`references/docs/tasks/TASK-LIST_v1.0_2026-06-01.md`](tasks/TASK-LIST_v1.0_2026-06-01.md)**
+> **→ [`references/docs/tasks/TASK-LIST_v0.6-alpha.md`](tasks/TASK-LIST_v0.6-alpha.md)**
 >
 > Dokumen tersebut berisi: status fitur (selesai/belum/perlu perbaikan), daftar masalah teknis, checklist per anggota, dan prioritas deadline.
 

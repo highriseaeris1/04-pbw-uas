@@ -276,7 +276,9 @@ peserta (1) ──────< registrasi >────── (1) event
 │   ├── dashboard-peserta.php  # Riwayat tiket & event peserta
 │   └── profile.php            # Profil peserta (lihat data)
 │
-├── uploads/                   # Folder upload gambar event
+├── uploads/                   # Direktori penyimpanan media (gambar)
+│   ├── events/                # [Target] Folder khusus gambar poster event (Tugas Ratu)
+│   └── payments/              # [Target] Folder khusus bukti pembayaran (Tugas Novellea)
 │
 └── references/                # Dokumentasi & referensi
     ├── docs/                  # Dokumen-dokumen master
@@ -292,8 +294,26 @@ Login → Cek admin? → Ya → $_SESSION['username_admin'] → admin/dashboard.
 ```
 
 **Session Variables:**
-- Admin: `$_SESSION['username_admin']`, `$_SESSION['nama_admin']`
+- Admin: `$_SESSION['username_admin']`, `$_SESSION['nama_admin']`, `$_SESSION['id_admin']` (akan ditambahkan)
 - Peserta: `$_SESSION['id_peserta']`, `$_SESSION['nama_peserta']`
+
+### 6.4 Manajemen File Upload (Direktori `/uploads`)
+
+Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh file media (gambar) dalam aplikasi. Untuk mencegah tercampurnya file sistem, direktori ini dipecah menjadi dua peruntukan modul:
+
+1.  **`uploads/events/` (Manajemen Poster Event)**
+    -   **Fungsi:** Menyimpan gambar/poster dari setiap event yang dibuat.
+    -   **Modul Terkait:** CRUD Event.
+    -   **Aktor:** Admin (Upload & Hapus), Peserta (View).
+    -   **Penanggung Jawab (Tugas):** **Ratu**.
+    -   **Perbaikan yang diperlukan:** Kode yang ada saat ini (`admin/tambah_event.php`, `admin/edit_event.php`, `index.php`, `detail_event.php`) masih menggunakan path `/uploads/` secara langsung. Ini harus diubah agar masuk ke dalam subfolder `/uploads/events/`. Gambar *default* juga harus dipindahkan.
+
+2.  **`uploads/payments/` (Manajemen Bukti Transfer)**
+    -   **Fungsi:** Menyimpan gambar tangkapan layar (screenshot) atau struk bukti pembayaran dari peserta.
+    -   **Modul Terkait:** CRUD Pembayaran.
+    -   **Aktor:** Peserta (Upload), Admin (View / Review).
+    -   **Penanggung Jawab (Tugas):** **Novellea**.
+    -   **Implementasi Baru:** Saat pembuatan modul pembayaran oleh Novellea, sistem harus menggunakan `move_uploaded_file()` ke folder `uploads/payments/`. Format nama file disarankan menggunakan *prefix* yang jelas seperti `bukti_{id_registrasi}_{timestamp}.jpg` agar unik dan mudah dilacak.
 
 ---
 
@@ -339,7 +359,7 @@ Login → Cek admin? → Ya → $_SESSION['username_admin'] → admin/dashboard.
 
 > 📎 **Status implementasi, masalah teknis, dan task list detail per anggota telah dipindahkan ke dokumen terpisah yang di-versioning:**
 >
-> **→ [`references/docs/tasks/TASK-LIST_v0.3-alpha.md`](tasks/TASK-LIST_v0.3-alpha.md)**
+> **→ [`references/docs/tasks/TASK-LIST_v0.4-alpha.md`](tasks/TASK-LIST_v0.4-alpha.md)**
 >
 > Dokumen tersebut berisi: status fitur (selesai/belum/perlu perbaikan), daftar masalah teknis, checklist per anggota, dan prioritas deadline.
 

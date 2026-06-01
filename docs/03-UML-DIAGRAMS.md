@@ -1,7 +1,7 @@
 # 📊 Diagram UML & Grafik Pelengkap
 
 **Proyek:** Dhikara Nirmala — Sistem Registrasi Event Kampus  
-**Tanggal:** 1 Juni 2026 (v0.24-alpha)
+**Tanggal:** 1 Juni 2026 (v0.25-alpha)
 
 ---
 

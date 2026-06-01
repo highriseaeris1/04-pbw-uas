@@ -32,7 +32,7 @@ $data = mysqli_query(
     }
 </style>
 
-<div class="container mb-5">
+<div class="container my-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
             <h2 class="fw-bold m-0" style="letter-spacing: -0.5px;">Data Peserta</h2>
@@ -62,7 +62,7 @@ $data = mysqli_query(
                             <th>Jurusan</th>
                             <th>Email</th>
                             <th>No HP</th>
-                            <th>Aksi</th>
+                            <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
         <tbody>
@@ -75,12 +75,12 @@ $data = mysqli_query(
                 <td><?= $d['jurusan'] ?></td><!-- 3. Data jurusan -->
                 <td><?= $d['email'] ?></td>
                 <td><?= $d['no_hp'] ?></td>
-                <td>
+                <td class="text-center">
                     <a href="edit_peserta.php?id=<?= $d['id_peserta'] ?>"
-                       class="btn-action-edit">Edit</a>
+                       class="btn btn-action-edit btn-sm me-1 text-decoration-none">Edit</a>
 
                     <a href="hapus_peserta.php?id=<?= $d['id_peserta'] ?>"
-                       class="btn-action-delete"
+                       class="btn btn-action-delete btn-sm text-decoration-none"
                        onclick="return confirm('Yakin hapus data ini?')">Hapus</a>
                 </td>
             </tr>

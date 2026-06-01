@@ -74,7 +74,7 @@ if (isset($_POST['update'])) {
     }
 </style>
 
-<div class="container mb-5">
+<div class="container my-5">
     <div class="row">
         <div class="col-md-8 offset-md-2">
             <div class="card form-card p-5">

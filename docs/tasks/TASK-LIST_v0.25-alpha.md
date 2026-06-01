@@ -32,6 +32,7 @@
 | **v0.22-alpha**| **2026-06-01** | Bersama: Merge fitur CRUD Admin oleh Ibnu ke struktur v0.21 dengan resolusi anomali *history* |
 | **v0.23-alpha**| **2026-06-01** | Bersama: Bugfix *undefined function sanitize* pada CRUD Admin (edit & tambah admin) |
 | **v0.24-alpha**| **2026-06-01** | Novellea: Restrukturisasi UI navigasi Admin (menghapus Admin Navbar dari header dan memindahkannya menjadi *inline buttons* di tiap modul) |
+| **v0.25-alpha**| **2026-06-01** | Novellea: Refactoring UI form (*tambah/edit*) untuk seluruh entitas agar seragam dengan desain `.form-card` pada *Kelola Admin*, penyelarasan ukuran/warna tombol aksi, dan perbaikan margin kontainer halaman Admin. |
 
 ---
 
@@ -349,4 +350,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.25-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.26-alpha.md`).*

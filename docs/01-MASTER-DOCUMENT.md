@@ -359,7 +359,7 @@ Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh 
 
 > 📎 **Status implementasi, masalah teknis, dan task list detail per anggota telah dipindahkan ke dokumen terpisah yang di-versioning:**
 >
-> **→ [`references/docs/tasks/TASK-LIST_v0.8-alpha.md`](tasks/TASK-LIST_v0.8-alpha.md)**
+> **→ [`references/docs/tasks/TASK-LIST_v0.9-alpha.md`](tasks/TASK-LIST_v0.9-alpha.md)**
 >
 > Dokumen tersebut berisi: status fitur (selesai/belum/perlu perbaikan), daftar masalah teknis, checklist per anggota, dan prioritas deadline.
 

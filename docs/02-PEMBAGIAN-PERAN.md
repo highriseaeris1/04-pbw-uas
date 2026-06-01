@@ -56,29 +56,20 @@
 
 | Operasi | Deskripsi | File | Status |
 |---|---|---|---|
-| **C**reate | Input data peserta baru | `admin/tambah_peserta.php` | ⚠️ Ada, perlu perbaikan |
-| **R**ead | Menampilkan data peserta | `admin/peserta.php` | ⚠️ Ada, perlu perbaikan |
-| **U**pdate | Memperbarui profil peserta | `admin/edit_peserta.php` | ⚠️ Ada, perlu perbaikan |
-| **D**elete | Menghapus akun peserta | `admin/hapus_peserta.php` | ⚠️ Ada, perlu perbaikan |
+| **C**reate | Input data peserta baru | `admin/tambah_peserta.php` | ✅ Selesai |
+| **R**ead | Menampilkan data peserta | `admin/peserta.php` | ✅ Selesai |
+| **U**pdate | Memperbarui profil peserta | `admin/edit_peserta.php` | ✅ Selesai |
+| **D**elete | Menghapus akun peserta | `admin/hapus_peserta.php` | ✅ Selesai |
 
 ### File yang Ada (Dari Branch `feat/atika`)
 
-| File | Masalah |
+| File | Fitur |
 |---|---|
-| `admin/peserta.php` | Menggunakan `$koneksi` bukan `$conn`, kolom `id` bukan `id_peserta` |
-| `admin/tambah_peserta.php` | Menggunakan `$koneksi` bukan `$conn`, tidak ada kolom `jurusan`, `password` |
-| `admin/edit_peserta.php` | Menggunakan `$koneksi` bukan `$conn`, tidak ada kolom `jurusan` |
-| `admin/hapus_peserta.php` | Menggunakan `$koneksi` bukan `$conn`, kolom `id` bukan `id_peserta` |
-| `peserta/profile.php` | Menggunakan `$koneksi` dan `$_SESSION['id']` bukan `$_SESSION['id_peserta']` |
-
-### Perbaikan yang Diperlukan
-
-1. **Ganti `$koneksi` → `$conn`** di semua file
-2. **Ganti `id` → `id_peserta`** sesuai skema DB
-3. **Tambahkan kolom `jurusan` dan `password`** di form tambah/edit peserta
-4. **Tambahkan styling Bootstrap/Poppins** agar konsisten dengan file lain
-5. **Tambahkan proteksi session admin** di setiap halaman
-6. **Profile peserta:** Ganti `$_SESSION['id']` → `$_SESSION['id_peserta']`
+| `admin/peserta.php` | Lihat data peserta admin |
+| `admin/tambah_peserta.php` | Form tambah peserta |
+| `admin/edit_peserta.php` | Form edit peserta |
+| `admin/hapus_peserta.php` | Proses hapus peserta |
+| `peserta/profile.php` | Edit profil dari sisi peserta |
 
 ---
 

@@ -1,0 +1,27 @@
+# Matikan penjelajahan direktori (directory listing)
+Options -Indexes
+
+# Tentukan file default untuk dibuka pertama kali
+DirectoryIndex index.php index.html login.php
+
+# Blokir akses ke file tersembunyi yang diawali dengan titik (seperti .git, .env, .htaccess)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Blokir akses langsung ke komponen file sensitif/internal
+<FilesMatch "^(koneksi\.php|footer\.php|header\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

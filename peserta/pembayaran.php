@@ -31,19 +31,24 @@ if (!$registrasi) {
 if (isset($_POST['upload_bukti'])) {
     $file = $_FILES['bukti_pembayaran'];
     
-    if ($file['error'] == 0) {
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            echo "<script>alert('Gagal mengunggah file. Error kode: " . $file['error'] . "'); window.history.back();</script>";
+            exit();
+        }
+
+        $target_dir = __DIR__ . '/../uploads/payments/';
         // Memastikan folder uploads/payments ada secara dinamis
-        if (!is_dir('../uploads/payments')) {
-            mkdir('../uploads/payments', 0777, true);
+        if (!is_dir($target_dir)) {
+            mkdir($target_dir, 0777, true);
         }
         // Atur permission folder secara dinamis untuk mengatasi isu hak akses di deployment publik
-        @chmod('../uploads', 0777);
-        @chmod('../uploads/payments', 0777);
+        @chmod(__DIR__ . '/../uploads', 0777);
+        @chmod($target_dir, 0777);
         
         $nama_file = time() . '_' . basename($file['name']);
-        $target = '../uploads/payments/' . $nama_file;
+        $target_file = $target_dir . $nama_file;
         
-        if (move_uploaded_file($file['tmp_name'], $target)) {
+        if (move_uploaded_file($file['tmp_name'], $target_file)) {
             // Simpan record pembayaran
             $jumlah = $registrasi['harga'];
             mysqli_query($conn, "
@@ -54,7 +59,7 @@ if (isset($_POST['upload_bukti'])) {
             echo "<script>alert('Bukti pembayaran berhasil diunggah! Tunggu verifikasi admin.'); window.location='dashboard.php';</script>";
             exit();
         } else {
-            echo "<script>alert('Gagal mengunggah bukti pembayaran! Periksa izin tulis (write permission) pada folder uploads/payments.'); window.history.back();</script>";
+            echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Path: " . addslashes($target_file) . "'); window.history.back();</script>";
             exit();
         }
     }

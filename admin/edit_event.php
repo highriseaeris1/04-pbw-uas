@@ -39,13 +39,19 @@ if (isset($_POST['update_event'])) {
     // Proses pemeriksaan gambar baru
     $gambar = $_FILES['gambar_event']['name'];
     if ($gambar != "") {
+        if ($_FILES['gambar_event']['error'] !== UPLOAD_ERR_OK) {
+            echo "<script>alert('Gagal mengunggah file. Error kode: " . $_FILES['gambar_event']['error'] . "'); window.history.back();</script>";
+            exit();
+        }
+
+        $target_dir = __DIR__ . '/../uploads/events/';
         // Memastikan folder uploads/events ada secara dinamis
-        if (!is_dir('../uploads/events')) {
-            mkdir('../uploads/events', 0777, true);
+        if (!is_dir($target_dir)) {
+            mkdir($target_dir, 0777, true);
         }
         // Atur permission folder secara dinamis untuk mengatasi isu hak akses di deployment publik
-        @chmod('../uploads', 0777);
-        @chmod('../uploads/events', 0777);
+        @chmod(__DIR__ . '/../uploads', 0777);
+        @chmod($target_dir, 0777);
         
         $ekstensi_diperbolehkan = array('png', 'jpg', 'jpeg');
         $x = explode('.', $gambar);
@@ -54,16 +60,18 @@ if (isset($_POST['update_event'])) {
         
         // Mengubah nama file baru secara acak
         $nama_gambar_baru = rand(1, 99999999) . '_' . str_replace(' ', '_', strtolower($nama_event)) . '.' . $ekstensi;
+        $target_file = $target_dir . $nama_gambar_baru;
         
         if (in_array($ekstensi, $ekstensi_diperbolehkan) === true) {
             // Hapus file gambar fisik lama dari folder uploads/events/ (jika bukan gambar default)
-            if ($data['gambar_event'] != 'default-event.jpg' && file_exists('../uploads/events/' . $data['gambar_event'])) {
-                unlink('../uploads/events/' . $data['gambar_event']);
+            $old_file = $target_dir . $data['gambar_event'];
+            if ($data['gambar_event'] != 'default-event.jpg' && file_exists($old_file)) {
+                unlink($old_file);
             }
             
             // Upload gambar baru ke folder uploads/events/
-            if (!move_uploaded_file($file_tmp, '../uploads/events/' . $nama_gambar_baru)) {
-                echo "<script>alert('Gagal mengunggah gambar ke server! Periksa izin tulis (write permission) pada folder uploads/events.'); window.history.back();</script>";
+            if (!move_uploaded_file($file_tmp, $target_file)) {
+                echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Path: " . addslashes($target_file) . "'); window.history.back();</script>";
                 exit();
             }
             

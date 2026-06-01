@@ -2,11 +2,13 @@
 session_start();
 
 if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
-    header("Location: ../login.php");
-    exit();
+    if (!isset($_SESSION['username_admin'])) {
+        header("Location: ../login.php");
+        exit();
+    }
 }
 
-include '../koneksi.php';
+include __DIR__ . '/../koneksi.php';
 
 $id_peserta = $_GET['id'];
 
@@ -85,3 +87,4 @@ if (isset($_GET['konfirmasi']) && $_GET['konfirmasi'] === 'ya') {
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

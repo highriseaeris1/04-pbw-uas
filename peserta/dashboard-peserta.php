@@ -1,9 +1,8 @@
 <?php
-// peserta/dashboard-peserta.php (atau sesuaikan dengan letak foldermu)
+// peserta/dashboard-peserta.php
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
-// Panggil koneksi database (sesuaikan letak foldernya, ini mundur 1 folder jika di dalam folder 'peserta')
 include_once __DIR__ . '/../koneksi.php'; 
 
 // Proteksi halaman: Jika belum login sebagai peserta, tendang ke halaman login
@@ -15,13 +14,11 @@ if (!isset($_SESSION['id_peserta'])) {
 $id_peserta_aktif = $_SESSION['id_peserta'];
 $nama_peserta_aktif = $_SESSION['nama_peserta'];
 
-// ==========================================
-// FUNGSI DELETE: Membatalkan Pendaftaran
-// ==========================================
+// DELETE: Membatalkan Pendaftaran
 if (isset($_GET['batalkan'])) {
     $id_daftar = intval($_GET['batalkan']);
     
-    // novellea: changed table to registrasi and updated id column
+    // Validasi ketat: pastikan peserta hanya bisa menghapus datanya sendiri dengan nama kolom yang baru
     $batal = mysqli_query($conn, "DELETE FROM registrasi WHERE id_registrasi = '$id_daftar' AND id_peserta = '$id_peserta_aktif'");
     
     if ($batal) {
@@ -32,10 +29,7 @@ if (isset($_GET['batalkan'])) {
     }
 }
 
-// ==========================================
-// FUNGSI READ: Ambil Riwayat Pendaftaran
-// ==========================================
-// novellea: changed table to registrasi, updated column names, and joined with tiket_masuk to fetch active tickets
+// READ: Ambil Riwayat Pendaftaran
 $query_riwayat = mysqli_query($conn, "
     SELECT p.id_registrasi, p.tanggal_daftar, p.status_registrasi, e.nama_event, e.tanggal, e.waktu, e.lokasi, e.jenis_event, t.kode_tiket, t.id_tiket 
     FROM registrasi p
@@ -64,12 +58,12 @@ $query_riwayat = mysqli_query($conn, "
 </head>
 <body>
 
+<!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-custom py-3 mb-5">
     <div class="container">
         <a class="navbar-brand fw-bold text-dark" href="../index.php">Dhikara<span style="color: #E53935;">Nirmala</span></a>
         <div class="ms-auto d-flex align-items-center">
             <span class="me-3 fw-semibold text-secondary">Hi, <?= htmlspecialchars($nama_peserta_aktif); ?>!</span>
-            <a href="pembayaran.php" class="btn btn-outline-primary btn-sm px-3 me-2" style="border-radius: 6px;">Kelola Pembayaran</a>
             <a href="../logout.php" class="btn btn-outline-danger btn-sm px-3" style="border-radius: 6px;">Logout</a>
         </div>
     </div>
@@ -95,10 +89,13 @@ $query_riwayat = mysqli_query($conn, "
                                 <span class="badge bg-light text-dark border"><?= $row['jenis_event']; ?></span>
                             </div>
                             
-                            <?php if($row['status_registrasi'] == 'Disetujui' || $row['status_registrasi'] == 'Lunas'): ?>
-                                <span class="badge bg-success px-3 py-2" style="border-radius: 6px;">Aktif</span>
+                            <!-- Label Status Pendaftaran -->
+                            <?php if($row['status_registrasi'] == 'Disetujui'): ?>
+                                <span class="badge bg-success px-3 py-2" style="border-radius: 6px;">Disetujui</span>
+                            <?php elseif($row['status_registrasi'] == 'Menunggu Validasi'): ?>
+                                <span class="badge bg-info text-dark px-3 py-2" style="border-radius: 6px;">Menunggu Validasi</span>
                             <?php elseif($row['status_registrasi'] == 'Menunggu Pembayaran'): ?>
-                                <span class="badge bg-warning text-dark px-3 py-2" style="border-radius: 6px;">Menunggu Pembayaran / Validasi</span>
+                                <span class="badge bg-warning text-dark px-3 py-2" style="border-radius: 6px;">Menunggu Pembayaran</span>
                             <?php else: ?>
                                 <span class="badge bg-secondary px-3 py-2" style="border-radius: 6px;">Ditolak / Dibatalkan</span>
                             <?php endif; ?>
@@ -123,10 +120,10 @@ $query_riwayat = mysqli_query($conn, "
                                 </div>
                             </div>
                         <?php } ?>
-                        
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="text-muted" style="font-size: 11px;">Didaftarkan: <?= date('d M Y, H:i', strtotime($row['tanggal_daftar'])); ?></span>
                             
+                            <!-- PERBAIKAN PENTING: Tombol Batalkan hanya muncul jika status Menunggu Pembayaran -->
                             <?php if($row['status_registrasi'] == 'Menunggu Pembayaran'): ?>
                                 <a href="?batalkan=<?= $row['id_registrasi']; ?>" class="btn btn-outline-danger btn-sm px-3" onclick="return confirm('Apakah kamu yakin ingin membatalkan pendaftaran event ini?');" style="border-radius: 6px;">Batalkan</a>
                             <?php else: ?>

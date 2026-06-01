@@ -37,6 +37,7 @@
 | **v0.27-alpha**| **2026-06-01** | Kira/Novellea: Standarisasi ukuran dan layout komponen tabel Admin (Kelola Registrasi & Pembayaran) agar dimensinya setara dengan Kelola Event, dan injeksi *footer* global ke seluruh halaman Admin. |
 | **v0.28-alpha**| **2026-06-01** | Kira/Novellea: Pengembalian koneksi.php ke semula, perbaikan konfigurasi .htaccess agar aman dan kompatibel (mengamankan folder docs & memblokir eksekusi skrip di uploads), serta pemecahan masalah upload di deployment publik dengan pembuatan folder dinamis. |
 | **v0.29-alpha**| **2026-06-01** | Kira/Novellea: Bugfix path absolut untuk direktori upload menggunakan `__DIR__` pada proses `move_uploaded_file` serta penambahan deteksi kode error pada variabel `$_FILES` untuk mencegah kegagalan unggah (upload) di lingkungan produksi. |
+| **v0.30-alpha**| **2026-06-01** | Kira/Novellea: Pembersihan karakter khusus (sanitasi nama file) untuk menghindari malfungsi penyimpanan di server OS, serta menambahkan proteksi pengecekan hak tulis (is_writable) direktori unggah dengan notifikasi GUI interaktif perintah terminal jika terjadi kegagalan. |
 
 ---
 

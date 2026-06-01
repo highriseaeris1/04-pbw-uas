@@ -39,13 +39,23 @@ if (isset($_POST['upload_bukti'])) {
         $target_dir = __DIR__ . '/../uploads/payments/';
         // Memastikan folder uploads/payments ada secara dinamis
         if (!is_dir($target_dir)) {
-            mkdir($target_dir, 0777, true);
+            @mkdir($target_dir, 0777, true);
         }
         // Atur permission folder secara dinamis untuk mengatasi isu hak akses di deployment publik
         @chmod(__DIR__ . '/../uploads', 0777);
         @chmod($target_dir, 0777);
         
-        $nama_file = time() . '_' . basename($file['name']);
+        // Cek apakah folder benar-benar bisa ditulis oleh PHP
+        if (!is_writable($target_dir)) {
+            $real_path = realpath(__DIR__ . '/../uploads');
+            $path_str = $real_path ? $real_path : __DIR__ . '/../uploads';
+            echo "<script>alert('ERROR PERMISSION: Folder uploads/payments tidak dapat ditulis oleh web server!\\n\\nSilakan jalankan perintah berikut di terminal server Anda:\\nsudo chmod -R 777 " . addslashes($path_str) . "'); window.history.back();</script>";
+            exit();
+        }
+        
+        // Membersihkan nama file dari karakter khusus
+        $clean_nama_file = preg_replace('/[^a-zA-Z0-9_.-]/', '', str_replace(' ', '_', strtolower(basename($file['name']))));
+        $nama_file = time() . '_' . $clean_nama_file;
         $target_file = $target_dir . $nama_file;
         
         if (move_uploaded_file($file['tmp_name'], $target_file)) {
@@ -59,7 +69,7 @@ if (isset($_POST['upload_bukti'])) {
             echo "<script>alert('Bukti pembayaran berhasil diunggah! Tunggu verifikasi admin.'); window.location='dashboard.php';</script>";
             exit();
         } else {
-            echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Path: " . addslashes($target_file) . "'); window.history.back();</script>";
+            echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Kemungkinan diblokir oleh konfigurasi server (misal: open_basedir atau SELinux). Path: " . addslashes($target_file) . "'); window.history.back();</script>";
             exit();
         }
 }

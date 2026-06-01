@@ -7,8 +7,11 @@ if (session_status() == PHP_SESSION_NONE) {
 
 include_once __DIR__ . '/koneksi.php';
 
-// Pastikan base_url ini sesuai dengan nama folder di XAMPP htdocs kamu
-$base_url = "http://localhost/PBW_PHP/db_event_kampus/";
+// novellea: dynamic base url calculation to prevent hardcoded paths
+$protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http";
+$doc_root = str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']);
+$dir = str_replace('\\', '/', __DIR__);
+$base_url = $protocol . "://" . $_SERVER['HTTP_HOST'] . str_replace($doc_root, '', $dir) . "/";
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -28,8 +31,84 @@ $base_url = "http://localhost/PBW_PHP/db_event_kampus/";
         .btn-outline-dhikara:hover { background-color: var(--primary-red); color: white; }
     </style>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100" style="background-color: #f5f7fa;">
 
+<?php
+$is_admin_page = (strpos($_SERVER['PHP_SELF'], '/admin/') !== false);
+$current_page = basename($_SERVER['PHP_SELF']);
+?>
+<style>
+    /* GLOBAL ADMIN TABLE STYLING */
+    .main-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+        overflow: hidden;
+    }
+    .main-card .table thead {
+        background-color: #FFF5F5;
+    }
+    .main-card .table th {
+        color: var(--primary-red);
+        font-weight: 600;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: none;
+    }
+    .main-card .table td {
+        font-size: 15px;
+        color: #495057;
+        padding: 16px 12px;
+        vertical-align: middle;
+    }
+    .btn-action-edit {
+        background-color: #FFB300;
+        color: white;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        transition: all 0.2s;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-action-edit:hover {
+        background-color: #FF9800;
+        color: white;
+    }
+    .btn-action-delete {
+        background-color: var(--primary-red);
+        color: white;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        transition: all 0.2s;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-action-delete:hover {
+        background-color: #C62828;
+        color: white;
+    }
+    /* Badge Status (Success/Warning/Danger/Info) */
+    .badge-status {
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+    .badge-status-success { background-color: #E8F5E9; color: #2E7D32; }
+    .badge-status-warning { background-color: #FFF8E1; color: #F57F17; }
+    .badge-status-danger { background-color: #FFEBEE; color: #C62828; }
+    .badge-status-info { background-color: #E3F2FD; color: #1565C0; }
+</style>
+
+<!-- PUBLIC NAVBAR -->
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
         <a class="navbar-brand fw-bold text-dark" href="<?= $base_url; ?>index.php">Dhikara<span style="color: #E53935;">Nirmala</span></a>
@@ -44,8 +123,7 @@ $base_url = "http://localhost/PBW_PHP/db_event_kampus/";
                 <li class="nav-item"><a class="nav-link px-3" href="<?= $base_url; ?>index.php#event">Event</a></li>
                 
                 <?php if(isset($_SESSION['username_admin'])): ?>
-                    <li class="nav-item"><a class="nav-link px-3 fw-bold text-dark" href="<?= $base_url; ?>admin/dashboard.php">💼 Kelola Event</a></li>
-                    <li class="nav-item"><a class="nav-link px-3 fw-bold text-danger" href="<?= $base_url; ?>admin/kelola_registrasi.php">📋 Kelola Registrasi</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-bold text-dark" href="<?= $base_url; ?>admin/dashboard.php">Dashboard Admin</a></li>
                     <li class="nav-item ms-2"><a class="btn btn-dhikara px-4" href="<?= $base_url; ?>logout.php">Logout</a></li>
                 
                 <?php elseif(isset($_SESSION['id_peserta'])): ?>

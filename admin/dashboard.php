@@ -1,131 +1,94 @@
 <?php
-session_start();
+// admin/dashboard.php
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+// Mundur satu folder untuk mengambil koneksi.php di root
+include_once __DIR__ . '/../koneksi.php';
 
-// Proteksi session admin
-if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
-    header("Location: ../login.php");
-    exit();
+// Proteksi halaman admin
+if (!isset($_SESSION['username_admin'])) { 
+    header("Location: ../login.php"); 
+    exit(); 
 }
 
-include '../koneksi.php';
+// Proses hapus event jika tombol hapus diklik
+if (isset($_GET['delete'])) {
+    $id_del = intval($_GET['delete']);
+    $del = mysqli_query($conn, "DELETE FROM event WHERE id_event = '$id_del'");
+    if ($del) {
+        echo "<script>alert('Event berhasil dihapus!'); window.location='dashboard.php';</script>";
+    } else {
+        echo "<script>alert('Gagal menghapus event.');</script>";
+    }
+}
 
-// 1. $koneksi → $conn
-$total = mysqli_num_rows(
-    mysqli_query($conn, "SELECT * FROM peserta")
-);
+$query = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal DESC");
 ?>
+<?php include_once '../header.php'; ?>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f5f7fa;
-        }
-        .navbar-brand {
-            font-weight: 600;
-        }
-        .stat-card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #0d6efd;
-        }
-        .stat-label {
-            color: #6c757d;
-            font-size: 0.9rem;
-        }
-        .menu-card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: transform 0.2s;
-            text-decoration: none;
-            color: inherit;
-        }
-        .menu-card:hover {
-            transform: translateY(-3px);
-            color: inherit;
-        }
-    </style>
-</head>
-<body>
-
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-        <span class="navbar-brand">Admin Panel</span>
-        <div class="navbar-nav ms-auto">
-            <a class="nav-link active" href="dashboard.php">Dashboard</a>
-            <a class="nav-link" href="peserta.php">Data Peserta</a>
-            <a class="nav-link" href="../logout.php">Logout</a>
-        </div>
-    </div>
-</nav>
-
-<div class="container mt-5">
-
-    <!-- Greeting -->
-    <div class="mb-4">
-        <h4 class="fw-semibold mb-0">Selamat datang, Admin 👋</h4>
-        <p class="text-muted">Kelola data peserta dari halaman ini.</p>
-    </div>
-
-    <!-- Stat card -->
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <div class="card stat-card p-4">
-                <div class="stat-number"><?= $total ?></div>
-                <div class="stat-label">Total Peserta Terdaftar</div>
+<div class="container my-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Event Kampus</h2>
+            <p class="text-muted small m-0">Tambah, ubah, atau hapus data event operasional dengan mudah.</p>
+            <div class="mt-3 gap-2 d-flex flex-wrap">
+                <a href="dashboard.php" class="btn btn-outline-dark btn-sm fw-semibold" style="border-radius: 8px;">Kelola Event</a>
+                <a href="peserta.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Data Peserta</a>
+                <a href="kelola_registrasi.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Registrasi</a>
+                <a href="kelola_pembayaran.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Pembayaran</a>
+                <a href="kelola_admin.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Admin</a>
             </div>
         </div>
+        <a href="tambah_event.php" class="btn text-white px-4 py-2 fw-bold shadow-sm" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;">
+            + Tambah Event Baru
+        </a>
     </div>
 
-    <!-- Menu -->
-    <div class="row g-3">
-        <div class="col-md-4">
-            <a href="peserta.php" class="card menu-card p-4 d-block">
-                <div class="fs-3 mb-2">👥</div>
-                <div class="fw-semibold">Kelola Peserta</div>
-                <div class="text-muted" style="font-size:0.85rem">
-                    Tambah, edit, dan hapus data peserta
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="tambah_peserta.php" class="card menu-card p-4 d-block">
-                <div class="fs-3 mb-2">➕</div>
-                <div class="fw-semibold">Tambah Peserta</div>
-                <div class="text-muted" style="font-size:0.85rem">
-                    Daftarkan peserta baru ke sistem
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="../logout.php" class="card menu-card p-4 d-block">
-                <div class="fs-3 mb-2">🚪</div>
-                <div class="fw-semibold">Logout</div>
-                <div class="text-muted" style="font-size:0.85rem">
-                    Keluar dari sesi admin
-                </div>
-            </a>
+    <div class="card main-card p-2">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-3 py-3">Nama Event</th>
+                        <th>Tanggal</th>
+                        <th>Jenis</th>
+                        <th>Harga</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (mysqli_num_rows($query) > 0): ?>
+                        <?php while($row = mysqli_fetch_assoc($query)): ?>
+                        <tr>
+                            <td class="fw-bold text-dark ps-3"><?= htmlspecialchars($row['nama_event']); ?></td>
+                            <td class="text-secondary"><?= date('d M Y', strtotime($row['tanggal'])); ?></td>
+                            <td>
+                                <?php if ($row['jenis_event'] == 'Gratis'): ?>
+                                    <span class="badge-gratis">Gratis</span>
+                                <?php else: ?>
+                                    <span class="badge-berbayar">Berbayar</span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="fw-bold text-dark">
+                                <?= $row['jenis_event'] == 'Gratis' ? 'Rp 0' : 'Rp ' . number_format($row['harga'], 0, ',', '.'); ?>
+                            </td>
+                            <td class="text-center">
+                                <a href="edit_event.php?id=<?= $row['id_event']; ?>" class="btn btn-action-edit btn-sm me-1 text-decoration-none">Edit</a>
+                                <a href="dashboard.php?delete=<?= $row['id_event']; ?>" onclick="return confirm('Apakah Anda yakin ingin menghapus event ini?')" class="btn btn-action-delete btn-sm text-decoration-none">Hapus</a>
+                            </td>
+                        </tr>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-5">Belum ada data event di database.</td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
         </div>
     </div>
-
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include_once '../footer.php'; ?>

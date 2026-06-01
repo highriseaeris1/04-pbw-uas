@@ -26,7 +26,7 @@ if (!isset($_GET['id_tiket'])) {
 }
 
 // sanitize the ticket id from the url to prevent sql injection
-$requested_ticket_id = sanitize($_GET['id_tiket']);
+$requested_ticket_id = mysqli_real_escape_string($conn, $_GET['id_tiket']);
 
 // create a query to fetch all required details for the ticket
 // this joins the ticket table with registration event and participant tables

@@ -64,65 +64,15 @@ if (isset($_POST['update'])) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Admin - Dhikara Nirmala</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-    <style>
-        :root {
-            --primary-red: #E53935;
-            --bg-light: #F8F9FA;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-light);
-            color: #333;
-        }
-        .admin-navbar {
-            background: #ffffff !important;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
-            border-bottom: 1px solid #efeef0;
-        }
-        .navbar-brand {
-            font-weight: 700;
-            color: var(--primary-red) !important;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-        }
-        .logo-dot {
-            background: var(--primary-red);
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 10px;
-        }
-        .form-card {
-            background: #ffffff;
-            border-radius: 16px;
-            border: none;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.02);
-        }
-    </style>
-</head>
-<body>
-
-<nav class="navbar navbar-expand-lg admin-navbar py-3 mb-5">
-    <div class="container">
-        <a class="navbar-brand text-decoration-none" href="../index.php">
-            <span class="logo-dot"></span>Panel Admin Dhikara
-        </a>
-        <div class="ms-auto d-flex align-items-center">
-            <span class="me-3 small text-secondary fw-medium">Login sebagai: <strong class="text-dark"><?= htmlspecialchars($_SESSION['nama_admin']); ?></strong></span>
-            <a class="btn btn-outline-danger btn-sm px-3 fw-semibold" href="../logout.php" style="border-radius: 8px; font-size: 13px;">Logout</a>
-        </div>
-    </div>
-</nav>
+<?php include_once '../header.php'; ?>
+<style>
+    .form-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+    }
+</style>
 
 <div class="container mb-5">
     <div class="row">

@@ -1,64 +1,52 @@
 <?php
 // signup.php
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
+if (session_status() == PHP_SESSION_NONE) { 
+    session_start(); 
 }
 include_once __DIR__ . '/koneksi.php';
+include_once __DIR__ . '/header.php';
 
-$error_msg = "";
 $success_msg = "";
+$error_msg = "";
 
 if (isset($_POST['signup'])) {
-    $nama = sanitize($_POST['nama']);
-    $npm = sanitize($_POST['npm']);
-    $jurusan = sanitize($_POST['jurusan']);
-    $email = sanitize($_POST['email']);
-    $no_hp = sanitize($_POST['no_hp']);
-    $password = $_POST['password'];
-    $password_confirm = $_POST['password_confirm'];
-
-    if ($password !== $password_confirm) {
-        $error_msg = "Password dan konfirmasi password tidak sesuai!";
+    $nama     = mysqli_real_escape_string($conn, trim($_POST['nama']));
+    $npm      = mysqli_real_escape_string($conn, trim($_POST['npm']));
+    $jurusan  = mysqli_real_escape_string($conn, trim($_POST['jurusan']));
+    $email    = mysqli_real_escape_string($conn, trim($_POST['email']));
+    $no_hp    = mysqli_real_escape_string($conn, trim($_POST['no_hp']));
+    $password = trim($_POST['password']);
+    
+    // Validasi apakah NPM atau Email sudah terdaftar sebelumnya
+    $cek_user = mysqli_query($conn, "SELECT * FROM peserta WHERE npm='$npm' OR email='$email'");
+    if (mysqli_num_rows($cek_user) > 0) {
+        $error_msg = "NPM atau Email sudah terdaftar!";
     } else {
-        // Validasi email unik
-        $check_email = mysqli_query($conn, "SELECT id_peserta FROM peserta WHERE email='$email'");
-        if (mysqli_num_rows($check_email) > 0) {
-            $error_msg = "Email sudah terdaftar!";
+        // Enkripsi password demi keamanan database
+        $password_hashed = password_hash($password, PASSWORD_DEFAULT);
+        
+        $insert = mysqli_query($conn, "INSERT INTO peserta (nama, npm, jurusan, email, no_hp, password) VALUES ('$nama', '$npm', '$jurusan', '$email', '$no_hp', '$password_hashed')");
+        
+        if ($insert) {
+            echo "<script>alert('Pendaftaran Akun Berhasil! Silakan Login.'); window.location='login.php';</script>";
+            exit();
         } else {
-            // Validasi NPM unik
-            $check_npm = mysqli_query($conn, "SELECT id_peserta FROM peserta WHERE npm='$npm'");
-            if (mysqli_num_rows($check_npm) > 0) {
-                $error_msg = "NPM sudah terdaftar!";
-            } else {
-                $password_hash = password_hash($password, PASSWORD_DEFAULT);
-                $insert = mysqli_query($conn, "INSERT INTO peserta (nama, npm, jurusan, email, no_hp, password) VALUES ('$nama', '$npm', '$jurusan', '$email', '$no_hp', '$password_hash')");
-                if ($insert) {
-                    $success_msg = "Pendaftaran berhasil! Silakan login dengan akun Anda.";
-                } else {
-                    $error_msg = "Terjadi kesalahan pada sistem. Silakan coba lagi.";
-                }
-            }
+            $error_msg = "Gagal mendaftar akun, terjadi kesalahan sistem.";
         }
     }
 }
-
-include_once __DIR__ . '/header.php';
 ?>
 
-<div class="container" style="min-height: 75vh; display: flex; align-items: center; justify-content: center; margin-top: 20px;">
-    <div class="card p-4 p-md-5 shadow-sm" style="width: 100%; max-width: 500px; border-radius: 15px; background: #ffffff; border: 1px solid #eaeaea;">
+<div class="container" style="min-height: 85vh; display: flex; align-items: center; justify-content: center; margin-top: 30px; margin-bottom: 30px;">
+    <div class="card p-4 p-md-5 shadow-sm" style="width: 100%; max-width: 450px; border-radius: 15px; background: #ffffff; border: 1px solid #eaeaea;">
+        
         <div class="text-center mb-4">
-            <h2 class="fw-bold" style="color: #E53935; letter-spacing: -0.5px;">Sign Up Peserta</h2>
-            <p class="text-muted small">Daftar akun untuk mengikuti event kampus</p>
+            <h2 class="fw-bold" style="color: #E53935; letter-spacing: -0.5px;">Sign Up Box</h2>
+            <p class="text-muted small">Daftar akun baru sistem Dhikara Nirmala</p>
         </div>
 
         <?php if($error_msg): ?>
             <div class="alert alert-danger p-2 small text-center" style="font-size:13px; border-radius:8px;"><?= $error_msg; ?></div>
-        <?php endif; ?>
-
-        <?php if($success_msg): ?>
-            <div class="alert alert-success p-2 small text-center" style="font-size:13px; border-radius:8px;"><?= $success_msg; ?>
-            <a href="login.php" class="btn btn-sm btn-success mt-2">Klik untuk Login</a></div>
         <?php endif; ?>
 
         <form action="" method="POST">
@@ -66,34 +54,41 @@ include_once __DIR__ . '/header.php';
                 <label class="form-label small fw-bold text-secondary">Nama Lengkap</label>
                 <input type="text" name="nama" class="form-control py-2" placeholder="Masukkan nama lengkap" required style="border-radius: 8px;">
             </div>
+            
             <div class="mb-3">
                 <label class="form-label small fw-bold text-secondary">NPM</label>
-                <input type="text" name="npm" class="form-control py-2" placeholder="Masukkan NPM" required style="border-radius: 8px;">
+                <input type="text" name="npm" class="form-control py-2" placeholder="Masukkan NPM Anda" required style="border-radius: 8px;">
             </div>
+
             <div class="mb-3">
                 <label class="form-label small fw-bold text-secondary">Jurusan</label>
-                <input type="text" name="jurusan" class="form-control py-2" placeholder="Masukkan jurusan" required style="border-radius: 8px;">
+                <input type="text" name="jurusan" class="form-control py-2" placeholder="Contoh: Sistem Informasi" required style="border-radius: 8px;">
             </div>
+
             <div class="mb-3">
                 <label class="form-label small fw-bold text-secondary">Email</label>
-                <input type="email" name="email" class="form-control py-2" placeholder="Masukkan email" required style="border-radius: 8px;">
+                <input type="email" name="email" class="form-control py-2" placeholder="Masukkan alamat email" required style="border-radius: 8px;">
             </div>
+
             <div class="mb-3">
-                <label class="form-label small fw-bold text-secondary">No HP</label>
-                <input type="text" name="no_hp" class="form-control py-2" placeholder="Masukkan no HP" required style="border-radius: 8px;">
+                <label class="form-label small fw-bold text-secondary">No. HP</label>
+                <input type="text" name="no_hp" class="form-control py-2" placeholder="Contoh: 08123456789" required style="border-radius: 8px;">
             </div>
-            <div class="mb-3">
-                <label class="form-label small fw-bold text-secondary">Password</label>
-                <input type="password" name="password" class="form-control py-2" placeholder="Masukkan password" required style="border-radius: 8px;">
-            </div>
+
             <div class="mb-4">
-                <label class="form-label small fw-bold text-secondary">Konfirmasi Password</label>
-                <input type="password" name="password_confirm" class="form-control py-2" placeholder="Konfirmasi password" required style="border-radius: 8px;">
+                <label class="form-label small fw-bold text-secondary">Password</label>
+                <input type="password" name="password" class="form-control py-2" placeholder="Buat password baru" required style="border-radius: 8px;">
             </div>
-            <button type="submit" name="signup" class="btn btn-danger w-100 py-2 fw-bold" style="background-color: #E53935; border: none; border-radius: 8px;">Daftar Sekarang</button>
+
+            <button type="submit" name="signup" class="btn btn-danger w-100 py-2.5 fw-bold" style="background-color: #E53935; border: none; border-radius: 8px;">Daftar Akun</button>
+            
+            <div class="text-center mt-3">
+                <p class="small text-muted mb-0">Sudah punya akun? <a href="login.php" class="text-decoration-none fw-bold" style="color: #E53935;">Login di sini</a></p>
+            </div>
         </form>
-        <p class="text-center small mt-3">Sudah punya akun? <a href="login.php" style="color: #E53935; text-decoration: none; font-weight: 600;">Login di sini</a></p>
     </div>
 </div>
 
-<?php include_once __DIR__ . '/footer.php'; ?>
+<?php 
+include_once __DIR__ . '/footer.php'; 
+?>

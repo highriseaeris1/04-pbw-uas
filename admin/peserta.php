@@ -37,6 +37,13 @@ $data = mysqli_query(
         <div>
             <h2 class="fw-bold m-0" style="letter-spacing: -0.5px;">Data Peserta</h2>
             <p class="text-muted small m-0">Kelola data peserta event kampus Anda.</p>
+            <div class="mt-3 gap-2 d-flex flex-wrap">
+                <a href="dashboard.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Event</a>
+                <a href="peserta.php" class="btn btn-outline-dark btn-sm fw-semibold" style="border-radius: 8px;">Data Peserta</a>
+                <a href="kelola_registrasi.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Registrasi</a>
+                <a href="kelola_pembayaran.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Pembayaran</a>
+                <a href="kelola_admin.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Admin</a>
+            </div>
         </div>
         <a href="tambah_peserta.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm" style="background-color: #198754; border: none; border-radius: 10px; font-size: 15px;">
             + Tambah Peserta

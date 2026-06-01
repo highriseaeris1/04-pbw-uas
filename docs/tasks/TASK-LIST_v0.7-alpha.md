@@ -15,6 +15,7 @@
 | **v0.4-alpha** | **2026-06-01** | Kira/Novellea: Manajemen folder uploads (pemisahan events dan payments) |
 | **v0.5-alpha** | **2026-06-01** | Kira/Novellea: Update Task List berdasarkan hasil recheck inkonsistensi kode vs dokumen |
 | **v0.6-alpha** | **2026-06-01** | Kira/Novellea: Penyederhanaan layout dan pengelompokan (grouping) pada Use Case Diagram agar lebih mudah dibaca |
+| **v0.7-alpha** | **2026-06-01** | Kira/Novellea: Penyelesaian inkonsistensi nama tabel, kolom, `$conn`, base_url, dan login bypass |
 
 ---
 
@@ -332,4 +333,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.7-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.8-alpha.md`).*

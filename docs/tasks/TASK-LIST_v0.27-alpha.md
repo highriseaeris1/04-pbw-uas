@@ -333,12 +333,12 @@
 
 | Prioritas | Task | Penanggung Jawab |
 |---|---|---|
-| 🔴 P0 | Fix inkonsistensi kode (tabel, variabel) | Semua |
+| 🔴 P0 | Fix inkonsistensi kode (tabel, variabel) | ✅ Selesai |
 | 🔴 P0 | CRUD Admin selesai | ✅ Selesai |
-| 🔴 P0 | CRUD Peserta diperbaiki | Atika |
+| 🔴 P0 | CRUD Peserta diperbaiki | ✅ Selesai |
 | 🔴 P0 | CRUD Pembayaran selesai | ✅ Selesai |
 | 🔴 P0 | Tiket Masuk selesai | ✅ Selesai |
-| 🟡 P1 | Navigasi admin panel lengkap | Ratu |
+| 🟡 P1 | Navigasi admin panel lengkap | ✅ Selesai |
 | 🟡 P1 | Dashboard rekapitulasi | Ratu |
 | 🟡 P1 | Halaman pembayaran ditolak | ✅ Selesai |
 | 🟢 P2 | Export PDF/Excel | ✅ Selesai |

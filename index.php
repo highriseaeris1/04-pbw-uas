@@ -26,7 +26,7 @@ $query_event = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal ASC");
             <?php while($row = mysqli_fetch_assoc($query_event)): ?>
                 <div class="col-md-4">
                     <div class="card h-100 shadow-sm border-0" style="border-radius: 16px; overflow: hidden; background: #ffffff;">
-                        <img src="uploads/<?= $row['gambar_event'] ? $row['gambar_event'] : 'default-event.jpg'; ?>" class="card-img-top" style="height: 220px; object-fit: cover;">
+                        <img src="uploads/events/<?= $row['gambar_event'] ? $row['gambar_event'] : 'default-event.jpg'; ?>" class="card-img-top" style="height: 220px; object-fit: cover;">
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-2 text-dark" style="letter-spacing: -0.3px;"><?= $row['nama_event']; ?></h5>
                             <p class="text-muted small mb-3"><?= substr($row['deskripsi'], 0, 100); ?>...</p>

@@ -34,7 +34,7 @@ if (isset($_POST['simpan_event'])) {
         $nama_gambar_baru = rand(1, 99999999) . '_' . str_replace(' ', '_', strtolower($nama_event)) . '.' . $ekstensi;
         
         if (in_array($ekstensi, $ekstensi_diperbolehkan) === true) {
-            move_uploaded_file($file_tmp, '../uploads/' . $nama_gambar_baru);
+            move_uploaded_file($file_tmp, '../uploads/events/' . $nama_gambar_baru);
         } else {
             echo "<script>alert('Ekstensi gambar wajib PNG, JPG, atau JPEG.'); window.location='tambah_event.php';</script>";
             exit();

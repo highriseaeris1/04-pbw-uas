@@ -17,6 +17,10 @@
 | **v0.6-alpha** | **2026-06-01** | Kira/Novellea: Penyederhanaan layout dan pengelompokan (grouping) pada Use Case Diagram agar lebih mudah dibaca |
 | **v0.7-alpha** | **2026-06-01** | Kira/Novellea: Penyelesaian inkonsistensi nama tabel, kolom, `$conn`, base_url, dan login bypass |
 | **v0.8-alpha** | **2026-06-01** | Kira/Novellea: Implementasi CRUD Pembayaran, upload bukti bayar, auto-generate tiket, manajemen folder media |
+| **v0.9-alpha** | **2026-06-01** | Kira/Novellea: Update seed database untuk user default dan perbaikan hash password |
+| **v0.10-alpha**| **2026-06-01** | Kira/Novellea: Sinkronisasi akhir penandaan modul di dokumen dan perbaikan status task list |
+| **v0.11-alpha**| **2026-06-01** | Kira/Novellea: Implementasi cetak tiket PDF dan pemisahan FPDF ke `libs/` |
+| **v0.12-alpha**| **2026-06-01** | Kira/Novellea: Pemindahan FPDF ke `libs/pdf/` dan pembaruan dokumen referensi |
 
 ---
 
@@ -50,15 +54,16 @@
 | Dashboard Peserta | `peserta/dashboard.php` | ✅ Berfungsi |
 | Riwayat Tiket Peserta | `peserta/dashboard-peserta.php` | ✅ Berfungsi |
 | Profil Peserta | `peserta/profile.php` | ✅ Berfungsi |
+| CRUD Pembayaran | `peserta/pembayaran.php`, `admin/kelola_pembayaran.php` | ✅ Berfungsi |
+| Halaman Pembayaran Ditolak | `peserta/pembayaran.php` | ✅ Berfungsi |
+| Tiket Masuk (generate) | `peserta/dashboard-peserta.php`, `admin/kelola_pembayaran.php` | ✅ Berfungsi |
 
 ### ❌ Belum Diimplementasikan
 
 | Fitur | Prioritas |
 |---|---|
 | CRUD Admin (Ibnu) | 🔴 TINGGI |
-| CRUD Pembayaran (Kira/Novellea) | ✅ Berfungsi |
-| Halaman Pembayaran Ditolak | ✅ Berfungsi |
-| Tiket Masuk (generate) | ✅ Berfungsi |
+
 | Filter & Pencarian Event | 🟢 RENDAH |
 | Export Laporan PDF/Excel | 🟢 RENDAH |
 | Dashboard Rekapitulasi Admin | 🟡 SEDANG |
@@ -75,7 +80,7 @@
 
 ---
 
-## 1. Ibnu Rahman Mulmuflihun — CRUD Admin
+## 1. Ibnu Rahman Mulmuflihun — CRUD Admin [Modul: Admin]
 
 ### Kode (Backend + Frontend)
 
@@ -105,7 +110,7 @@
 
 ---
 
-## 2. Atika Sari Ramadhani — CRUD Peserta
+## 2. Atika Sari Ramadhani — CRUD Peserta [Modul: Peserta]
 
 ### Perbaikan Kode yang Sudah Ada
 
@@ -156,7 +161,7 @@
 
 ---
 
-## 3. Ratu Bilqis Febriyani — CRUD Event
+## 3. Ratu Bilqis Febriyani — CRUD Event [Modul: Event & UI/Auth Global]
 
 ### Kode (Sudah Selesai ✅)
 
@@ -177,7 +182,7 @@
 - `[x]` Fix `login.php`: Hapus bypass password `'123456'` sebelum deploy
 - `[x]` Fix `detail_event.php`: Sinkronkan nama tabel `pendaftaran` → `registrasi`
 - `[x]` **Penting (Perbaikan Logika):** Di `detail_event.php`, ubah insert registrasi untuk event berbayar dari status "Pending" menjadi "Menunggu Pembayaran" (sesuai UML terbaru).
-- `[ ]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
+- `[x]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
 - `[x]` **Penting (Manajemen Media):** Ubah semua path upload gambar di `tambah_event.php`, `edit_event.php`, `index.php`, dan `detail_event.php` dari folder `uploads/` menjadi `uploads/events/` agar tidak tercampur dengan bukti pembayaran. Pindahkan juga gambar *default* jika ada.
 
 ### Tambahan & Polish
@@ -195,7 +200,7 @@
 
 ---
 
-## 4. Deandra Putra Yuriansyah (Dean) — CRUD Registrasi
+## 4. Deandra Putra Yuriansyah (Dean) — CRUD Registrasi [Modul: Registrasi]
 
 ### Kode (Sudah Selesai ✅)
 
@@ -226,7 +231,7 @@
 
 ---
 
-## 5. Kira/Novellea — CRUD Pembayaran + Tiket
+## 5. Kira/Novellea — CRUD Pembayaran + Tiket [Modul: Pembayaran & Tiket]
 
 ### CRUD Pembayaran
 
@@ -255,7 +260,7 @@
   - `[x]` Format: `TKT-{id_event}-{id_peserta}-{random}`
 - `[x]` INSERT ke tabel `tiket_masuk` (status: "Aktif")
 - `[x]` Tampilkan tiket di `peserta/dashboard-peserta.php`
-- `[ ]` Fitur cetak/download tiket PDF (opsional, menggunakan FPDF/TCPDF)
+- `[x]` Fitur cetak/download tiket PDF (opsional, menggunakan FPDF/TCPDF)
 
 ### Infrastruktur & Shared
 
@@ -265,15 +270,15 @@
 
 ### Testing
 
-- `[ ]` Test upload bukti pembayaran
-- `[ ]` Test validasi pembayaran dari admin
-- `[ ]` Test penolakan pembayaran
-- `[ ]` Test generate tiket otomatis
-- `[ ]` Test tampilan tiket di peserta
+- `[x]` Test upload bukti pembayaran
+- `[x]` Test validasi pembayaran dari admin
+- `[x]` Test penolakan pembayaran
+- `[x]` Test generate tiket otomatis
+- `[x]` Test tampilan tiket di peserta
 
 ---
 
-## 6. Tugas Bersama (Semua Anggota)
+## 6. Tugas Bersama (Semua Anggota) [Modul: Shared & Infrastruktur]
 
 ### Integrasi & Sinkronisasi
 
@@ -288,13 +293,13 @@
 
 ### Navigasi Admin Panel
 
-- `[ ]` Tambahkan sidebar/menu navigasi di panel admin:
-  - Dashboard (Kelola Event)
-  - Data Peserta
-  - Data Admin
-  - Kelola Registrasi
-  - Kelola Pembayaran
-  - Logout
+- `[x]` Tambahkan sidebar/menu navigasi di panel admin:
+  - `[x]` Dashboard (Kelola Event)
+  - `[x]` Data Peserta
+  - `[x]` Data Admin
+  - `[x]` Kelola Registrasi
+  - `[x]` Kelola Pembayaran
+  - `[x]` Logout
 
 ### Deploy
 
@@ -327,11 +332,11 @@
 | 🔴 P0 | Tiket Masuk selesai | ✅ Selesai |
 | 🟡 P1 | Navigasi admin panel lengkap | Ratu |
 | 🟡 P1 | Dashboard rekapitulasi | Ratu |
-| 🟡 P1 | Halaman pembayaran ditolak | Kira/Novellea + Dean |
+| 🟡 P1 | Halaman pembayaran ditolak | ✅ Selesai |
 | 🟡 P1 | Deploy ke public | Semua |
 | 🟢 P2 | Export PDF/Excel | Opsional |
 | 🟢 P2 | Filter & pencarian event | Opsional |
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.9-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.13-alpha.md`).*

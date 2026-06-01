@@ -222,6 +222,7 @@ Dean (CRUD Registrasi):
 
 Kira/Novellea (CRUD Pembayaran):
 ├── peserta/pembayaran.php           [SELESAI ✅]
+├── peserta/cetak_tiket.php          [SELESAI ✅]
 ├── admin/kelola_pembayaran.php      [SELESAI ✅]
 ├── koneksi.php                      [SELESAI ✅]
 ├── logout.php                       [SELESAI ✅]

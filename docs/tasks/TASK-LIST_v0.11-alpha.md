@@ -257,7 +257,7 @@
   - `[x]` Format: `TKT-{id_event}-{id_peserta}-{random}`
 - `[x]` INSERT ke tabel `tiket_masuk` (status: "Aktif")
 - `[x]` Tampilkan tiket di `peserta/dashboard-peserta.php`
-- `[ ]` Fitur cetak/download tiket PDF (opsional, menggunakan FPDF/TCPDF)
+- `[x]` Fitur cetak/download tiket PDF (opsional, menggunakan FPDF/TCPDF)
 
 ### Infrastruktur & Shared
 

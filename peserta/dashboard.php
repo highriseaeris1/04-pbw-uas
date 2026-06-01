@@ -53,13 +53,19 @@ if (!isset($_SESSION['id_peserta'])) {
 <div class="container">
     <div class="card p-4 p-md-5 shadow-sm" style="border-radius: 16px; border: none; max-width: 600px; margin: auto;">
         <h4 class="fw-bold mb-1">Selamat Datang, <?= htmlspecialchars($_SESSION['nama_peserta']); ?>! 🎉</h4>
-        <p class="text-muted small mb-4">Silakan lihat dan edit profil Anda, atau kembali ke beranda untuk menemukan event.</p>
-        <div class="d-flex gap-2">
+        <p class="text-muted small mb-4">Silakan lihat profil Anda, tiket event, atau kelola pembayaran Anda.</p>
+        <div class="d-flex flex-wrap gap-2">
             <a href="profile.php" class="btn btn-danger fw-semibold px-4" style="background-color: #E53935; border: none; border-radius: 8px;">
                 Profil Saya
             </a>
+            <a href="dashboard-peserta.php" class="btn btn-outline-success fw-semibold px-4" style="border-radius: 8px;">
+                Tiket Saya
+            </a>
+            <a href="pembayaran.php" class="btn btn-outline-primary fw-semibold px-4" style="border-radius: 8px;">
+                Pembayaran
+            </a>
             <a href="../index.php" class="btn btn-outline-secondary fw-semibold px-4" style="border-radius: 8px;">
-                Lihat Event
+                Cari Event
             </a>
         </div>
     </div>

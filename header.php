@@ -6,7 +6,11 @@ if (session_status() == PHP_SESSION_NONE) {
 }
 
 include_once __DIR__ . '/koneksi.php';
-$base_url = "http://localhost/PBW_PHP/db_event_kampus/";
+// novellea: dynamic base url calculation to prevent hardcoded paths
+$protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http";
+$doc_root = str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']);
+$dir = str_replace('\\', '/', __DIR__);
+$base_url = $protocol . "://" . $_SERVER['HTTP_HOST'] . str_replace($doc_root, '', $dir) . "/";
 ?>
 <!DOCTYPE html>
 <html lang="id">

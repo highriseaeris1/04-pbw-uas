@@ -1,13 +1,14 @@
 <?php
 
-include '../koneksi.php';
+// novellea: fixed connection, include path, id column
+include __DIR__ . '/../koneksi.php';
 
 $id = $_GET['id'];
 
 mysqli_query(
-$koneksi,
+$conn,
 "DELETE FROM peserta
-WHERE id='$id'"
+WHERE id_peserta='$id'"
 );
 
 header("Location: peserta.php");

@@ -21,8 +21,8 @@ $nama_peserta_aktif = $_SESSION['nama_peserta'];
 if (isset($_GET['batalkan'])) {
     $id_daftar = intval($_GET['batalkan']);
     
-    // Validasi ketat: pastikan peserta hanya bisa menghapus datanya sendiri
-    $batal = mysqli_query($conn, "DELETE FROM pendaftaran WHERE id = '$id_daftar' AND id_peserta = '$id_peserta_aktif'");
+    // novellea: changed table to registrasi and updated id column
+    $batal = mysqli_query($conn, "DELETE FROM registrasi WHERE id_registrasi = '$id_daftar' AND id_peserta = '$id_peserta_aktif'");
     
     if ($batal) {
         echo "<script>alert('Pendaftaran berhasil dibatalkan.'); window.location='dashboard-peserta.php';</script>";
@@ -35,12 +35,13 @@ if (isset($_GET['batalkan'])) {
 // ==========================================
 // FUNGSI READ: Ambil Riwayat Pendaftaran
 // ==========================================
+// novellea: changed table to registrasi and updated column names
 $query_riwayat = mysqli_query($conn, "
-    SELECT p.id, p.tgl_daftar, p.status, e.nama_event, e.tanggal, e.waktu, e.lokasi, e.jenis_event 
-    FROM pendaftaran p
+    SELECT p.id_registrasi, p.tanggal_daftar, p.status_registrasi, e.nama_event, e.tanggal, e.waktu, e.lokasi, e.jenis_event 
+    FROM registrasi p
     JOIN event e ON p.id_event = e.id_event
     WHERE p.id_peserta = '$id_peserta_aktif'
-    ORDER BY p.tgl_daftar DESC
+    ORDER BY p.tanggal_daftar DESC
 ");
 ?>
 <!DOCTYPE html>
@@ -92,10 +93,10 @@ $query_riwayat = mysqli_query($conn, "
                                 <span class="badge bg-light text-dark border"><?= $row['jenis_event']; ?></span>
                             </div>
                             
-                            <?php if($row['status'] == 'Disetujui'): ?>
+                            <?php if($row['status_registrasi'] == 'Disetujui' || $row['status_registrasi'] == 'Lunas'): ?>
                                 <span class="badge bg-success px-3 py-2" style="border-radius: 6px;">Aktif</span>
-                            <?php elseif($row['status'] == 'Pending'): ?>
-                                <span class="badge bg-warning text-dark px-3 py-2" style="border-radius: 6px;">Menunggu Validasi</span>
+                            <?php elseif($row['status_registrasi'] == 'Menunggu Pembayaran'): ?>
+                                <span class="badge bg-warning text-dark px-3 py-2" style="border-radius: 6px;">Menunggu Pembayaran / Validasi</span>
                             <?php else: ?>
                                 <span class="badge bg-secondary px-3 py-2" style="border-radius: 6px;">Ditolak / Dibatalkan</span>
                             <?php endif; ?>
@@ -109,10 +110,10 @@ $query_riwayat = mysqli_query($conn, "
                         <hr class="text-muted opacity-25">
                         
                         <div class="d-flex justify-content-between align-items-center">
-                            <span class="text-muted" style="font-size: 11px;">Didaftarkan: <?= date('d M Y, H:i', strtotime($row['tgl_daftar'])); ?></span>
+                            <span class="text-muted" style="font-size: 11px;">Didaftarkan: <?= date('d M Y, H:i', strtotime($row['tanggal_daftar'])); ?></span>
                             
-                            <?php if($row['status'] == 'Pending'): ?>
-                                <a href="?batalkan=<?= $row['id']; ?>" class="btn btn-outline-danger btn-sm px-3" onclick="return confirm('Apakah kamu yakin ingin membatalkan pendaftaran event ini?');" style="border-radius: 6px;">Batalkan</a>
+                            <?php if($row['status_registrasi'] == 'Menunggu Pembayaran'): ?>
+                                <a href="?batalkan=<?= $row['id_registrasi']; ?>" class="btn btn-outline-danger btn-sm px-3" onclick="return confirm('Apakah kamu yakin ingin membatalkan pendaftaran event ini?');" style="border-radius: 6px;">Batalkan</a>
                             <?php else: ?>
                                 <button class="btn btn-light btn-sm px-3 text-muted" disabled style="border-radius: 6px; font-size: 12px;">Tidak bisa dibatalkan</button>
                             <?php endif; ?>

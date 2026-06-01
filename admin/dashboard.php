@@ -41,7 +41,7 @@ $query = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal DESC");
                 <a href="kelola_admin.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Admin</a>
             </div>
         </div>
-        <a href="tambah_event.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;">
+        <a href="tambah_event.php" class="btn text-white px-4 py-2 fw-bold shadow-sm" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;">
             + Tambah Event Baru
         </a>
     </div>

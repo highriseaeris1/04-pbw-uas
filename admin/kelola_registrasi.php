@@ -73,8 +73,8 @@ $query = mysqli_query($conn, "
             </div>
         </div>
         <div>
-            <a href="export_pdf.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm me-2" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;" target="_blank">📄 Export PDF</a>
-            <a href="export_excel.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm" style="background-color: #198754; border: none; border-radius: 10px; font-size: 15px;" target="_blank">📊 Export Excel</a>
+            <a href="export_pdf.php" class="btn text-white px-4 py-2 fw-bold shadow-sm me-2" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;" target="_blank">📄 Export PDF</a>
+            <a href="export_excel.php" class="btn text-white px-4 py-2 fw-bold shadow-sm" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;" target="_blank">📊 Export Excel</a>
         </div>
     </div>
 

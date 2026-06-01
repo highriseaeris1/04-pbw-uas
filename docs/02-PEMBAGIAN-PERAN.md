@@ -13,7 +13,7 @@
 | 2 | **Atika Sari Ramadhani** | CRUD Data Peserta | `feat/atika` | ⚠️ Ada tapi butuh perbaikan |
 | 3 | **Ratu Bilqis Febriyani** | CRUD Data Event | `feat/ratu` | ✅ Selesai |
 | 4 | **Deandra Putra Yuriansyah** | CRUD Data Registrasi | `feat/dean` | ✅ Selesai |
-| 5 | **Kira/Novellea** | CRUD Data Pembayaran | `feat/novellea` | ❌ Belum ada kode |
+| 5 | **Kira/Novellea** | CRUD Data Pembayaran | `feat/novellea` | ✅ Selesai |
 
 ---
 
@@ -145,18 +145,17 @@
 
 | Operasi | Deskripsi | Status |
 |---|---|---|
-| **C**reate | Menambahkan data pembayaran | ❌ Belum |
-| **R**ead | Menampilkan data pembayaran peserta | ❌ Belum |
-| **U**pdate | Memvalidasi status pembayaran | ❌ Belum |
-| **D**elete | Menghapus data pembayaran | ❌ Belum |
+| **C**reate | Menambahkan data pembayaran | ✅ Selesai |
+| **R**ead | Menampilkan data pembayaran peserta | ✅ Selesai |
+| **U**pdate | Memvalidasi status pembayaran | ✅ Selesai |
+| **D**elete | Menghapus data pembayaran | ✅ Selesai |
 
-### File yang Harus Dibuat
+### File yang Sudah Jadi
 
 | File | Fungsi |
 |---|---|
 | `peserta/pembayaran.php` | Halaman pembayaran peserta (upload bukti, lihat status) |
 | `admin/kelola_pembayaran.php` | Admin: lihat, validasi, hapus data pembayaran |
-| `admin/detail_pembayaran.php` | Detail pembayaran per peserta |
 
 ### Spesifikasi Teknis
 
@@ -222,9 +221,8 @@ Dean (CRUD Registrasi):
 └── peserta/dashboard-peserta.php    [SELESAI ✅]
 
 Kira/Novellea (CRUD Pembayaran):
-├── peserta/pembayaran.php           [BELUM ADA]
-├── admin/kelola_pembayaran.php      [BELUM ADA]
-├── admin/detail_pembayaran.php      [BELUM ADA]
+├── peserta/pembayaran.php           [SELESAI ✅]
+├── admin/kelola_pembayaran.php      [SELESAI ✅]
 ├── koneksi.php                      [SELESAI ✅]
 ├── logout.php                       [SELESAI ✅]
 └── peserta/dashboard.php            [SELESAI ✅]

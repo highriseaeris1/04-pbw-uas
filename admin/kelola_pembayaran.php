@@ -1,12 +1,9 @@
 <?php
-// novellea: this file handles the admin side of payment validation.
-// it displays all pending payments, allows validation (lunas) which triggers ticket generation, or rejection.
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 include_once __DIR__ . '/../koneksi.php';
 
-// novellea: secure the page to ensure only logged in admins can access it.
 if (!isset($_SESSION['username_admin']) || !isset($_SESSION['id_admin'])) {
     header("Location: ../login.php");
     exit();
@@ -14,42 +11,33 @@ if (!isset($_SESSION['username_admin']) || !isset($_SESSION['id_admin'])) {
 
 $id_admin_aktif = $_SESSION['id_admin'];
 
-// novellea: handle payment validation (approve) and ticket generation.
 if (isset($_GET['approve'])) {
     $id_pembayaran = intval($_GET['approve']);
     
-    // novellea: fetch payment details to know which registration it belongs to.
     $query_pembayaran = mysqli_query($conn, "SELECT id_registrasi FROM pembayaran WHERE id_pembayaran = '$id_pembayaran'");
     if (mysqli_num_rows($query_pembayaran) > 0) {
         $data_pembayaran = mysqli_fetch_assoc($query_pembayaran);
         $id_registrasi = $data_pembayaran['id_registrasi'];
         
-        // novellea: update the payment status to lunas and record the admin who validated it.
         mysqli_query($conn, "UPDATE pembayaran SET status_pembayaran = 'Lunas', id_admin = '$id_admin_aktif' WHERE id_pembayaran = '$id_pembayaran'");
-        
-        // novellea: update the registration status to lunas as well.
         mysqli_query($conn, "UPDATE registrasi SET status_registrasi = 'Lunas' WHERE id_registrasi = '$id_registrasi'");
         
-        // novellea: fetch registration details to generate the unique ticket.
         $query_registrasi = mysqli_query($conn, "SELECT id_event, id_peserta FROM registrasi WHERE id_registrasi = '$id_registrasi'");
         $data_registrasi = mysqli_fetch_assoc($query_registrasi);
         
         $id_event = $data_registrasi['id_event'];
         $id_peserta = $data_registrasi['id_peserta'];
         
-        // novellea: auto-generate a unique ticket code with specific format.
         $random_string = strtoupper(substr(md5(uniqid(rand(), true)), 0, 5));
         $kode_tiket = "TKT-{$id_event}-{$id_peserta}-{$random_string}";
         
-        // novellea: insert the newly generated ticket into the database.
         mysqli_query($conn, "INSERT INTO tiket_masuk (id_registrasi, kode_tiket, status_tiket) VALUES ('$id_registrasi', '$kode_tiket', 'Aktif')");
         
-        echo "<script>alert('Pembayaran berhasil divalidasi dan tiket telah diterbitkan.'); window.location='kelola_pembayaran.php';</script>";
+        echo "<script>alert('Pembayaran divalidasi dan tiket diterbitkan.'); window.location='kelola_pembayaran.php';</script>";
         exit();
     }
 }
 
-// novellea: handle payment rejection (reject) logic.
 if (isset($_GET['reject'])) {
     $id_pembayaran = intval($_GET['reject']);
     
@@ -58,22 +46,17 @@ if (isset($_GET['reject'])) {
         $data_pembayaran = mysqli_fetch_assoc($query_pembayaran);
         $id_registrasi = $data_pembayaran['id_registrasi'];
         
-        // novellea: update payment status to ditolak and record the admin who rejected it.
         mysqli_query($conn, "UPDATE pembayaran SET status_pembayaran = 'Ditolak', id_admin = '$id_admin_aktif' WHERE id_pembayaran = '$id_pembayaran'");
-        
-        // novellea: update registration status to reflect the rejection to the user.
         mysqli_query($conn, "UPDATE registrasi SET status_registrasi = 'Pembayaran Ditolak' WHERE id_registrasi = '$id_registrasi'");
         
-        echo "<script>alert('Pembayaran telah ditolak. Peserta dapat mengunggah ulang bukti pembayaran.'); window.location='kelola_pembayaran.php';</script>";
+        echo "<script>alert('Pembayaran ditolak.'); window.location='kelola_pembayaran.php';</script>";
         exit();
     }
 }
 
-// novellea: handle payment deletion logic including file removal.
 if (isset($_GET['delete'])) {
     $id_pembayaran = intval($_GET['delete']);
     
-    // novellea: retrieve the file name to delete it from the server before removing the database record.
     $query_file = mysqli_query($conn, "SELECT bukti_pembayaran FROM pembayaran WHERE id_pembayaran = '$id_pembayaran'");
     if (mysqli_num_rows($query_file) > 0) {
         $data_file = mysqli_fetch_assoc($query_file);
@@ -84,11 +67,10 @@ if (isset($_GET['delete'])) {
     }
     
     mysqli_query($conn, "DELETE FROM pembayaran WHERE id_pembayaran = '$id_pembayaran'");
-    echo "<script>alert('Data pembayaran berhasil dihapus.'); window.location='kelola_pembayaran.php';</script>";
+    echo "<script>alert('Data pembayaran dihapus.'); window.location='kelola_pembayaran.php';</script>";
     exit();
 }
 
-// novellea: retrieve all payment data joining with registration, participant, and event tables.
 $query = mysqli_query($conn, "
     SELECT p.id_pembayaran, p.jumlah_bayar, p.bukti_pembayaran, p.tanggal_bayar, p.status_pembayaran,
            r.id_registrasi, r.status_registrasi,
@@ -100,35 +82,41 @@ $query = mysqli_query($conn, "
     ORDER BY p.tanggal_bayar DESC
 ");
 ?>
-<?php include_once '../header.php'; ?>
-<style>
-    /* novellea: simple clear styles for the admin table view using defined variables implicitly */
-    body { 
-        background-color: #f8f9fa; 
-        font-family: 'Poppins', sans-serif; 
-    }
-</style>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Pembayaran - Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        body { 
+            background-color: #f8f9fa; 
+            font-family: 'Poppins', sans-serif; 
+        }
+    </style>
+</head>
+<body>
 <div class="container my-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold text-dark">Kelola Pembayaran Peserta</h3>
-        <a href="dashboard.php" class="btn btn-outline-secondary">Kembali ke Dashboard</a>
+        <a href="dashboard.php" class="btn btn-outline-secondary">← Kembali</a>
     </div>
 
-    <div class="card main-card">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th class="p-3 text-center">No</th>
-                            <th class="p-3">Nama Peserta</th>
-                            <th class="p-3">Event & Harga</th>
-                            <th class="p-3">Waktu Transfer</th>
-                            <th class="p-3 text-center">Bukti Transfer</th>
-                            <th class="p-3 text-center">Status</th>
-                            <th class="p-3 text-center">Aksi</th>
-                        </tr>
-                    </thead>
+    <div class="card border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead style="background-color: #e53935; color: white;">
+                    <tr>
+                        <th class="p-3 text-center">No</th>
+                        <th class="p-3">Nama Peserta</th>
+                        <th class="p-3">Event</th>
+                        <th class="p-3">Waktu Transfer</th>
+                        <th class="p-3 text-center">Bukti</th>
+                        <th class="p-3 text-center">Status</th>
+                        <th class="p-3 text-center">Aksi</th>
+                    </tr>
+                </thead>
                 <tbody>
                     <?php 
                     $no = 1;
@@ -145,27 +133,26 @@ $query = mysqli_query($conn, "
                         <td class="p-3 small text-muted"><?= date('d M Y, H:i', strtotime($row['tanggal_bayar'])); ?></td>
                         <td class="p-3 text-center">
                             <a href="../uploads/payments/<?= htmlspecialchars($row['bukti_pembayaran']); ?>" target="_blank" class="btn btn-sm btn-outline-primary">
-                                Lihat Bukti
+                                Lihat
                             </a>
                         </td>
                         <td class="p-3 text-center">
                             <?php 
-                            // novellea: explicit if-else for status badges directly indicating the payment status.
                             if ($row['status_pembayaran'] === 'Lunas') {
-                                echo '<span class="badge badge-status badge-status-success">Lunas</span>';
+                                echo '<span class="badge bg-success">Lunas</span>';
                             } elseif ($row['status_pembayaran'] === 'Pending') {
-                                echo '<span class="badge badge-status badge-status-warning">Pending</span>';
+                                echo '<span class="badge bg-warning text-dark">Pending</span>';
                             } else {
-                                echo '<span class="badge badge-status badge-status-danger">Ditolak</span>';
+                                echo '<span class="badge bg-danger">Ditolak</span>';
                             }
                             ?>
                         </td>
                         <td class="p-3 text-center">
                             <?php if ($row['status_pembayaran'] === 'Pending') { ?>
-                                <a href="?approve=<?= $row['id_pembayaran']; ?>" class="btn-action-edit me-1" onclick="return confirm('Validasi dan terbitkan tiket untuk peserta ini?');">Setujui</a>
-                                <a href="?reject=<?= $row['id_pembayaran']; ?>" class="btn-action-delete me-1" onclick="return confirm('Tolak bukti pembayaran ini?');">Tolak</a>
+                                <a href="?approve=<?= $row['id_pembayaran']; ?>" class="btn btn-sm btn-success me-1" onclick="return confirm('Setujui & terbitkan tiket?');">Setujui</a>
+                                <a href="?reject=<?= $row['id_pembayaran']; ?>" class="btn btn-sm btn-warning" onclick="return confirm('Tolak pembayaran?');">Tolak</a>
                             <?php } ?>
-                            <a href="?delete=<?= $row['id_pembayaran']; ?>" class="btn-action-delete" onclick="return confirm('Yakin mau hapus data pembayaran ini?');">Hapus</a>
+                            <a href="?delete=<?= $row['id_pembayaran']; ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hapus?');">Hapus</a>
                         </td>
                     </tr>
                     <?php 
@@ -173,12 +160,11 @@ $query = mysqli_query($conn, "
                     } else { 
                     ?>
                     <tr>
-                        <td colspan="7" class="text-center p-5 text-muted">Belum ada data pembayaran masuk.</td>
+                        <td colspan="7" class="text-center p-5 text-muted">Belum ada pembayaran masuk.</td>
                     </tr>
                     <?php } ?>
                 </tbody>
-                </table>
-            </div>
+            </table>
         </div>
     </div>
 </div>

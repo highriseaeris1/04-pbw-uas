@@ -37,7 +37,6 @@ graph LR
         UC_A3["Kelola Data Peserta"]
         UC_A4["Kelola Registrasi"]
         UC_A5["Validasi Pembayaran & Tiket"]
-        UC_A6["Export Laporan PDF/Excel"]
         
         UC_P1["Sign Up"]
         UC_P2["Kelola Profil"]
@@ -54,7 +53,6 @@ graph LR
     ADMIN --> UC_A3
     ADMIN --> UC_A4
     ADMIN --> UC_A5
-    ADMIN --> UC_A6
 
     PESERTA --> UC_P1
     PESERTA --> UC_P2

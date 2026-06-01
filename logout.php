@@ -1,11 +1,7 @@
 <?php
-
-session_start();
-
-session_unset();
+// logout.php
+include_once __DIR__ . '/koneksi.php';
 session_destroy();
-
-header("Location: login.php");
+header("Location: index.php");
 exit();
-
 ?>

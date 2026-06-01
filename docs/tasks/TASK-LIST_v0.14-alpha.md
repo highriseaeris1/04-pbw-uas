@@ -22,6 +22,7 @@
 | **v0.11-alpha**| **2026-06-01** | Kira/Novellea: Implementasi cetak tiket PDF dan pemisahan FPDF ke `libs/` |
 | **v0.12-alpha**| **2026-06-01** | Kira/Novellea: Pemindahan FPDF ke `libs/pdf/` dan pembaruan dokumen referensi |
 | **v0.13-alpha**| **2026-06-01** | Dean: Perbaikan fitur registrasi (dashboard, index, kelola registrasi, header) |
+| **v0.14-alpha**| **2026-06-01** | Atika: Implementasi CRUD Peserta (profil, edit profil, dashboard, kelola peserta admin) |
 
 ---
 
@@ -119,46 +120,46 @@
   - `[x]` Ganti `$koneksi` → `$conn`
   - `[x]` Ganti kolom `$d['id']` → `$d['id_peserta']`
   - `[x]` Tambah kolom `jurusan` di tabel tampilan
-  - `[ ]` Tambahkan proteksi session admin
-  - `[ ]` Tambahkan styling Bootstrap + Poppins
-  - `[ ]` Tambahkan link navigasi ke dashboard admin
+  - `[x]` Tambahkan proteksi session admin
+  - `[x]` Tambahkan styling Bootstrap + Poppins
+  - `[x]` Tambahkan link navigasi ke dashboard admin
 
-- `[/]` Fix `admin/tambah_peserta.php`:
+- `[x]` Fix `admin/tambah_peserta.php`:
   - `[x]` Ganti `$koneksi` → `$conn`
   - `[x]` Tambah field `jurusan` dan `password`
   - `[x]` Gunakan `password_hash()` untuk password
-  - `[ ]` Tambahkan styling & proteksi session
+  - `[x]` Tambahkan styling & proteksi session
 
-- `[/]` Fix `admin/edit_peserta.php`:
+- `[x]` Fix `admin/edit_peserta.php`:
   - `[x]` Ganti `$koneksi` → `$conn`
   - `[x]` Ganti `id` → `id_peserta` di WHERE clause
   - `[x]` Tambah field `jurusan`
   - `[x]` Tambahkan opsi ganti password
-  - `[ ]` Tambahkan styling & proteksi session
+  - `[x]` Tambahkan styling & proteksi session
 
-- `[/]` Fix `admin/hapus_peserta.php`:
+- `[x]` Fix `admin/hapus_peserta.php`:
   - `[x]` Ganti `$koneksi` → `$conn`
   - `[x]` Ganti `id` → `id_peserta`
-  - `[ ]` Tambahkan proteksi session
-  - `[ ]` Tambahkan konfirmasi JavaScript sebelum hapus
+  - `[x]` Tambahkan proteksi session
+  - `[x]` Tambahkan konfirmasi JavaScript sebelum hapus
 
-- `[/]` Fix `peserta/profile.php`:
+- `[x]` Fix `peserta/profile.php`:
   - `[x]` Ganti `$koneksi` → `$conn`
   - `[x]` Ganti `$_SESSION['id']` → `$_SESSION['id_peserta']`
   - `[x]` Ganti kolom sesuai skema DB (`nama`, `npm`, `jurusan`, `email`, `no_hp`)
-  - `[ ]` Tambahkan styling Bootstrap + Poppins
-  - `[ ]` Tambahkan fitur edit profil (FR-P11)
+  - `[x]` Tambahkan styling Bootstrap + Poppins
+  - `[x]` Tambahkan fitur edit profil (FR-P11)
 
 ### Fitur Tambahan
 
-- `[ ]` Buat fitur update profil peserta (form + proses update)
-- `[ ]` Validasi email/NPM unik saat tambah/edit
+- `[x]` Buat fitur update profil peserta (form + proses update)
+- `[x]` Validasi email/NPM unik saat tambah/edit
 
 ### Testing
 
-- `[ ]` Test CRUD peserta dari panel admin
-- `[ ]` Test profil peserta bisa dilihat setelah login
-- `[ ]` Test edit profil peserta dari sisi peserta
+- `[x]` Test CRUD peserta dari panel admin
+- `[x]` Test profil peserta bisa dilihat setelah login
+- `[x]` Test edit profil peserta dari sisi peserta
 
 ---
 
@@ -340,4 +341,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.14-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.15-alpha.md`).*

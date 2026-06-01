@@ -1,131 +1,209 @@
 <?php
-session_start();
+// admin/dashboard.php
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+// Mundur satu folder untuk mengambil koneksi.php di root
+include_once __DIR__ . '/../koneksi.php';
 
-// Proteksi session admin
-if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
-    header("Location: ../login.php");
-    exit();
+// Proteksi halaman admin
+if (!isset($_SESSION['username_admin'])) { 
+    header("Location: ../login.php"); 
+    exit(); 
 }
 
-include '../koneksi.php';
+// Proses hapus event jika tombol hapus diklik
+if (isset($_GET['delete'])) {
+    $id_del = intval($_GET['delete']);
+    $del = mysqli_query($conn, "DELETE FROM event WHERE id_event = '$id_del'");
+    if ($del) {
+        echo "<script>alert('Event berhasil dihapus!'); window.location='dashboard.php';</script>";
+    } else {
+        echo "<script>alert('Gagal menghapus event.');</script>";
+    }
+}
 
-// 1. $koneksi → $conn
-$total = mysqli_num_rows(
-    mysqli_query($conn, "SELECT * FROM peserta")
-);
+$query = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal DESC");
 ?>
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <title>Panel Admin - Dhikara Nirmala</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
     <style>
+        :root {
+            --primary-red: #E53935;
+            --bg-light: #F8F9FA;
+        }
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #f5f7fa;
+            background-color: var(--bg-light);
+            color: #333;
+        }
+        /* Mengubah bar hitam jomplang menjadi putih bersih premium */
+        .admin-navbar {
+            background: #ffffff !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+            border-bottom: 1px solid #efeef0;
         }
         .navbar-brand {
-            font-weight: 600;
-        }
-        .stat-card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-        .stat-number {
-            font-size: 2.5rem;
             font-weight: 700;
-            color: #0d6efd;
+            color: var(--primary-red) !important;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
         }
-        .stat-label {
-            color: #6c757d;
-            font-size: 0.9rem;
+        .logo-dot {
+            background: var(--primary-red);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
         }
-        .menu-card {
+        /* Styling Kartu Tabel */
+        .main-card {
+            background: #ffffff;
+            border-radius: 16px;
             border: none;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: transform 0.2s;
-            text-decoration: none;
-            color: inherit;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+            overflow: hidden;
         }
-        .menu-card:hover {
-            transform: translateY(-3px);
-            color: inherit;
+        .table thead {
+            background-color: #FFF5F5;
+        }
+        .table th {
+            color: var(--primary-red);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: none;
+        }
+        .table td {
+            font-size: 15px;
+            color: #495057;
+            padding: 16px 12px;
+        }
+        /* Badge Jenis Event Custom */
+        .badge-gratis {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+        .badge-berbayar {
+            background-color: #EFEBE9;
+            color: #4E342E;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+        /* Tombol Aksi */
+        .btn-action-edit {
+            background-color: #FFB300;
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            transition: all 0.2s;
+        }
+        .btn-action-edit:hover {
+            background-color: #FF9800;
+            color: white;
+        }
+        .btn-action-delete {
+            background-color: var(--primary-red);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            transition: all 0.2s;
+        }
+        .btn-action-delete:hover {
+            background-color: #C62828;
+            color: white;
         }
     </style>
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<nav class="navbar navbar-expand-lg admin-navbar py-3 mb-5">
     <div class="container">
-        <span class="navbar-brand">Admin Panel</span>
-        <div class="navbar-nav ms-auto">
-            <a class="nav-link active" href="dashboard.php">Dashboard</a>
-            <a class="nav-link" href="peserta.php">Data Peserta</a>
-            <a class="nav-link" href="../logout.php">Logout</a>
+        <a class="navbar-brand text-decoration-none" href="../index.php">
+            <span class="logo-dot"></span>Panel Admin Dhikara
+        </a>
+        <div class="ms-auto d-flex align-items-center">
+            <a class="btn btn-outline-secondary btn-sm me-3 px-3 fw-semibold" href="../index.php" target="_blank" style="border-radius: 8px; font-size: 13px;">
+                👁️ Pratinjau Beranda
+            </a>
+            <span class="me-3 small text-secondary fw-medium">Login sebagai: <strong class="text-dark"><?= htmlspecialchars($_SESSION['nama_admin']); ?></strong></span>
+            <a class="btn btn-outline-danger btn-sm px-3 fw-semibold" href="../logout.php" style="border-radius: 8px; font-size: 13px;">Logout</a>
         </div>
     </div>
 </nav>
 
-<div class="container mt-5">
-
-    <!-- Greeting -->
-    <div class="mb-4">
-        <h4 class="fw-semibold mb-0">Selamat datang, Admin 👋</h4>
-        <p class="text-muted">Kelola data peserta dari halaman ini.</p>
+<div class="container mb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Event Kampus</h2>
+            <p class="text-muted small m-0">Tambah, ubah, atau hapus data event operasional dengan mudah.</p>
+        </div>
+        <a href="tambah_event.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;">
+            + Tambah Event Baru
+        </a>
     </div>
 
-    <!-- Stat card -->
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <div class="card stat-card p-4">
-                <div class="stat-number"><?= $total ?></div>
-                <div class="stat-label">Total Peserta Terdaftar</div>
-            </div>
+    <div class="card main-card p-2">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-3 py-3">Nama Event</th>
+                        <th>Tanggal</th>
+                        <th>Jenis</th>
+                        <th>Harga</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (mysqli_num_rows($query) > 0): ?>
+                        <?php while($row = mysqli_fetch_assoc($query)): ?>
+                        <tr>
+                            <td class="fw-bold text-dark ps-3"><?= htmlspecialchars($row['nama_event']); ?></td>
+                            <td class="text-secondary"><?= date('d M Y', strtotime($row['tanggal'])); ?></td>
+                            <td>
+                                <?php if ($row['jenis_event'] == 'Gratis'): ?>
+                                    <span class="badge-gratis">Gratis</span>
+                                <?php else: ?>
+                                    <span class="badge-berbayar">Berbayar</span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="fw-bold text-dark">
+                                <?= $row['jenis_event'] == 'Gratis' ? 'Rp 0' : 'Rp ' . number_format($row['harga'], 0, ',', '.'); ?>
+                            </td>
+                            <td class="text-center">
+                                <a href="edit_event.php?id=<?= $row['id_event']; ?>" class="btn btn-action-edit btn-sm me-1 text-decoration-none">Edit</a>
+                                <a href="dashboard.php?delete=<?= $row['id_event']; ?>" onclick="return confirm('Apakah Anda yakin ingin menghapus event ini?')" class="btn btn-action-delete btn-sm text-decoration-none">Hapus</a>
+                            </td>
+                        </tr>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-5">Belum ada data event di database.</td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
         </div>
     </div>
-
-    <!-- Menu -->
-    <div class="row g-3">
-        <div class="col-md-4">
-            <a href="peserta.php" class="card menu-card p-4 d-block">
-                <div class="fs-3 mb-2">👥</div>
-                <div class="fw-semibold">Kelola Peserta</div>
-                <div class="text-muted" style="font-size:0.85rem">
-                    Tambah, edit, dan hapus data peserta
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="tambah_peserta.php" class="card menu-card p-4 d-block">
-                <div class="fs-3 mb-2">➕</div>
-                <div class="fw-semibold">Tambah Peserta</div>
-                <div class="text-muted" style="font-size:0.85rem">
-                    Daftarkan peserta baru ke sistem
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="../logout.php" class="card menu-card p-4 d-block">
-                <div class="fs-3 mb-2">🚪</div>
-                <div class="fw-semibold">Logout</div>
-                <div class="text-muted" style="font-size:0.85rem">
-                    Keluar dari sesi admin
-                </div>
-            </a>
-        </div>
-    </div>
-
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

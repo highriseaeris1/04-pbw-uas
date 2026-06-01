@@ -13,37 +13,19 @@ if (!isset($_SESSION['username_admin'])) {
 }
 
 // ========================================================
-// 1. UPDATE: Logika Penyetujuan (Approve)
+// novellea: Removed approve/reject logic as free events are auto-approved 
+// and paid events are handled in kelola_pembayaran.php
 // ========================================================
-if (isset($_GET['approve'])) {
-    $id = intval($_GET['approve']);
-    $update = mysqli_query($conn, "UPDATE pendaftaran SET status = 'Disetujui' WHERE id = '$id'");
-    if ($update) {
-        echo "<script>alert('Pendaftaran berhasil disetujui!'); window.location='kelola_registrasi.php';</script>";
-        exit();
-    }
-}
-
-// ========================================================
-// 2. UPDATE: Logika Penolakan (Reject)
-// ========================================================
-if (isset($_GET['reject'])) {
-    $id = intval($_GET['reject']);
-    $update = mysqli_query($conn, "UPDATE pendaftaran SET status = 'Ditolak' WHERE id = '$id'");
-    if ($update) {
-        echo "<script>alert('Pendaftaran telah ditolak.'); window.location='kelola_registrasi.php';</script>";
-        exit();
-    }
-}
 
 // ========================================================
 // 3. DELETE: Logika Hapus Data
 // ========================================================
 if (isset($_GET['delete'])) {
     $id = intval($_GET['delete']);
-    $delete = mysqli_query($conn, "DELETE FROM pendaftaran WHERE id = '$id'");
+    // novellea: changed table to registrasi
+    $delete = mysqli_query($conn, "DELETE FROM registrasi WHERE id_registrasi = '$id'");
     if ($delete) {
-        echo "<script>alert('Data pendaftaran berhasil dihapus.'); window.location='kelola_registrasi.php';</script>";
+        echo "<script>alert('Data registrasi berhasil dihapus.'); window.location='kelola_registrasi.php';</script>";
         exit();
     }
 }
@@ -51,13 +33,14 @@ if (isset($_GET['delete'])) {
 // ========================================================
 // 4. READ: Ambil Data Pendaftar (JOIN 3 Tabel)
 // ========================================================
-// Kita gabungkan tabel pendaftaran, event, dan peserta biar namanya muncul (bukan cuma ID)
+// Kita gabungkan tabel registrasi, event, dan peserta biar namanya muncul (bukan cuma ID)
+// novellea: changed table to registrasi and updated column names
 $query = mysqli_query($conn, "
-    SELECT p.id, p.tgl_daftar, p.status, e.nama_event, e.jenis_event, ps.nama_peserta 
-    FROM pendaftaran p
+    SELECT p.id_registrasi, p.tanggal_daftar, p.status_registrasi, e.nama_event, e.jenis_event, ps.nama 
+    FROM registrasi p
     JOIN event e ON p.id_event = e.id_event
     JOIN peserta ps ON p.id_peserta = ps.id_peserta
-    ORDER BY p.tgl_daftar DESC
+    ORDER BY p.tanggal_daftar DESC
 ");
 ?>
 
@@ -99,27 +82,25 @@ $query = mysqli_query($conn, "
                     ?>
                     <tr>
                         <td class="p-3 text-center"><?= $no++; ?></td>
-                        <td class="p-3 fw-semibold"><?= htmlspecialchars($row['nama_peserta']); ?></td>
+                        <td class="p-3 fw-semibold"><?= htmlspecialchars($row['nama']); ?></td>
                         <td class="p-3">
                             <span class="fw-bold"><?= htmlspecialchars($row['nama_event']); ?></span><br>
                             <small class="text-muted"><?= $row['jenis_event']; ?></small>
                         </td>
-                        <td class="p-3 small text-muted"><?= date('d M Y, H:i', strtotime($row['tgl_daftar'])); ?></td>
+                        <td class="p-3 small text-muted"><?= date('d M Y, H:i', strtotime($row['tanggal_daftar'])); ?></td>
                         <td class="p-3 text-center">
-                            <?php if($row['status'] == 'Disetujui'): ?>
+                            <?php if($row['status_registrasi'] == 'Disetujui'): ?>
                                 <span class="badge bg-success">Disetujui</span>
-                            <?php elseif($row['status'] == 'Pending'): ?>
-                                <span class="badge bg-warning text-dark">Pending</span>
+                            <?php elseif($row['status_registrasi'] == 'Menunggu Pembayaran'): ?>
+                                <span class="badge bg-warning text-dark">Menunggu Pembayaran</span>
+                            <?php elseif($row['status_registrasi'] == 'Lunas'): ?>
+                                <span class="badge bg-primary">Lunas</span>
                             <?php else: ?>
                                 <span class="badge bg-secondary">Ditolak</span>
                             <?php endif; ?>
                         </td>
                         <td class="p-3 text-center">
-                            <?php if($row['status'] == 'Pending'): ?>
-                                <a href="?approve=<?= $row['id']; ?>" class="btn btn-sm btn-success me-1">Setujui</a>
-                                <a href="?reject=<?= $row['id']; ?>" class="btn btn-sm btn-warning me-1">Tolak</a>
-                            <?php endif; ?>
-                            <a href="?delete=<?= $row['id']; ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Yakin mau hapus data ini?');">Hapus</a>
+                            <a href="?delete=<?= $row['id_registrasi']; ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Yakin mau hapus data ini?');">Hapus</a>
                         </td>
                     </tr>
                     <?php 

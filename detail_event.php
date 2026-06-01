@@ -18,8 +18,8 @@ if (!$event) {
     exit(); 
 }
 
-// 2. Hitung jumlah peserta yang sudah terdaftar di event ini untuk mengurangi kuota
-$query_pendaftar = mysqli_query($conn, "SELECT COUNT(*) as total FROM pendaftaran WHERE id_event = '$id_event' AND status = 'Disetujui'");
+// novellea: changed table and column names to match registrasi
+$query_pendaftar = mysqli_query($conn, "SELECT COUNT(*) as total FROM registrasi WHERE id_event = '$id_event' AND status_registrasi = 'Disetujui'");
 $data_pendaftar = mysqli_fetch_assoc($query_pendaftar);
 $terdaftar = $data_pendaftar['total'];
 $sisa_kuota = $event['kuota'] - $terdaftar;
@@ -30,7 +30,8 @@ $data_pendaftaran = null;
 
 if (isset($_SESSION['id_peserta'])) {
     $id_peserta = $_SESSION['id_peserta'];
-    $cek = mysqli_query($conn, "SELECT * FROM pendaftaran WHERE id_event='$id_event' AND id_peserta='$id_peserta'");
+    // novellea: changed table to registrasi
+    $cek = mysqli_query($conn, "SELECT * FROM registrasi WHERE id_event='$id_event' AND id_peserta='$id_peserta'");
     if (mysqli_num_rows($cek) > 0) {
         $sudah_daftar = true;
         $data_pendaftaran = mysqli_fetch_assoc($cek);
@@ -53,9 +54,10 @@ if (isset($_POST['daftar_event'])) {
     $id_peserta = $_SESSION['id_peserta'];
     
     if (!$sudah_daftar) {
-        $status = ($event['jenis_event'] == 'Gratis') ? 'Disetujui' : 'Pending';
+        // novellea: updated status logic to Menunggu Pembayaran and changed table/column names
+        $status_registrasi = ($event['jenis_event'] == 'Gratis') ? 'Disetujui' : 'Menunggu Pembayaran';
         
-        $insert = mysqli_query($conn, "INSERT INTO pendaftaran (id_event, id_peserta, tgl_daftar, status) VALUES ('$id_event', '$id_peserta', NOW(), '$status')");
+        $insert = mysqli_query($conn, "INSERT INTO registrasi (id_event, id_peserta, tanggal_daftar, status_registrasi) VALUES ('$id_event', '$id_peserta', NOW(), '$status_registrasi')");
         if ($insert) {
             echo "<script>alert('Pendaftaran Berhasil!'); window.location='detail_event.php?id=$id_event';</script>";
             exit();
@@ -131,11 +133,11 @@ if (isset($_POST['daftar_event'])) {
                             </tr>
                             <tr>
                                 <td class="text-secondary">Waktu Transaksi</td>
-                                <td>: <?= date('d M Y - H:i', strtotime($data_pendaftaran['tgl_daftar'])); ?> WIB</td>
+                                <td>: <?= date('d M Y - H:i', strtotime($data_pendaftaran['tanggal_daftar'])); ?> WIB</td>
                             </tr>
                             <tr>
                                 <td class="text-secondary">Status Validasi</td>
-                                <td>: <span class="badge bg-success fw-bold text-uppercase"><?= $data_pendaftaran['status']; ?></span></td>
+                                <td>: <span class="badge bg-success fw-bold text-uppercase"><?= $data_pendaftaran['status_registrasi']; ?></span></td>
                             </tr>
                         </table>
                     </div>

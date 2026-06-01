@@ -1,81 +1,115 @@
 <?php
-include __DIR__ . '/../koneksi.php';
+session_start();
 
+// 5. Proteksi session admin
+if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
+    if (!isset($_SESSION['username_admin'])) {
+        header("Location: ../login.php");
+        exit();
+    }
+}
+
+include __DIR__ . '/../koneksi.php'; // 1. pastikan koneksi.php sudah definisikan $conn
+
+// 2. Ganti id → id_peserta
 $id = $_GET['id'];
 
 $data = mysqli_fetch_array(
-mysqli_query(
-$conn,
-"SELECT * FROM peserta WHERE id_peserta='$id'"
-));
-
-if(isset($_POST['update'])){
-$nama=$_POST['nama'];
-$npm=$_POST['npm'];
-$jurusan=$_POST['jurusan'];
-$email=$_POST['email'];
-$no_hp=$_POST['no_hp'];
-
-if(!empty($_POST['password'])){
-    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
     mysqli_query(
-    $conn,
-    "UPDATE peserta SET
-    nama='$nama', npm='$npm', jurusan='$jurusan', email='$email', no_hp='$no_hp', password='$password'
-    WHERE id_peserta='$id'"
-    );
-} else {
-    mysqli_query(
-    $conn,
-    "UPDATE peserta SET
-    nama='$nama', npm='$npm', jurusan='$jurusan', email='$email', no_hp='$no_hp'
-    WHERE id_peserta='$id'"
-    );
-}
+        $conn, // 1. $koneksi → $conn
+        "SELECT * FROM peserta WHERE id_peserta='$id'"
+    )
+);
 
-header("Location: peserta.php");
+if (isset($_POST['update'])) {
+
+    $nama    = $_POST['nama'];
+    $npm     = $_POST['npm'];
+    $jurusan = $_POST['jurusan']; // 3. jurusan
+    $email   = $_POST['email'];
+    $no_hp   = $_POST['no_hp'];
+
+    // 4. Ganti password hanya jika diisi
+    $password_query = "";
+    if (!empty($_POST['password'])) {
+        $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        $password_query = ", password='$password_hash'";
+    }
+
+    mysqli_query(
+        $conn, // 1. $koneksi → $conn
+        "UPDATE peserta SET
+            nama='$nama',
+            npm='$npm',
+            jurusan='$jurusan',
+            email='$email',
+            no_hp='$no_hp'
+            $password_query
+        WHERE id_peserta='$id'" // 2. id → id_peserta
+    );
+
+    header("Location: peserta.php");
+    exit();
 }
 ?>
 
-<form method="POST" style="max-width: 500px; margin: 50px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-
-<h3 style="margin-bottom: 20px; color: #FFB300; font-weight: 700;">Edit Peserta</h3>
-
-<div class="mb-3">
-<label>Nama:</label>
-<input type="text" name="nama" class="form-control" value="<?= $data['nama'] ?>" required>
-</div>
-
-<div class="mb-3">
-<label>NPM:</label>
-<input type="text" name="npm" class="form-control" value="<?= $data['npm'] ?>" required>
-</div>
-
-<div class="mb-3">
-<label>Jurusan:</label>
-<input type="text" name="jurusan" class="form-control" value="<?= $data['jurusan'] ?>" required>
-</div>
-
-<div class="mb-3">
-<label>Email:</label>
-<input type="email" name="email" class="form-control" value="<?= $data['email'] ?>" required>
-</div>
-
-<div class="mb-3">
-<label>No HP:</label>
-<input type="text" name="no_hp" class="form-control" value="<?= $data['no_hp'] ?>" required>
-</div>
-
-<div class="mb-3">
-<label>Password (isi jika ingin ganti):</label>
-<input type="password" name="password" class="form-control" placeholder="Biarkan kosong jika tidak diganti">
-</div>
-
-<button type="submit" name="update" class="btn btn-warning w-100">Update</button>
-
-</form>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<?php include_once '../header.php'; ?>
 <style>
-body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; }
+    .form-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+    }
 </style>
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card form-card p-5">
+                <h2 class="fw-bold mb-2" style="color: #E53935; letter-spacing: -0.5px;">Edit Peserta</h2>
+                <p class="text-muted small mb-4">Perbarui informasi data peserta secara manual</p>
+
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary mb-2">Nama <span style="color: #E53935;">*</span></label>
+                        <input type="text" name="nama" class="form-control py-2" value="<?= htmlspecialchars($data['nama']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">NPM <span style="color: #E53935;">*</span></label>
+                            <input type="text" name="npm" class="form-control py-2" value="<?= htmlspecialchars($data['npm']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">Jurusan <span style="color: #E53935;">*</span></label>
+                            <input type="text" name="jurusan" class="form-control py-2" value="<?= htmlspecialchars($data['jurusan']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">Email <span style="color: #E53935;">*</span></label>
+                            <input type="email" name="email" class="form-control py-2" value="<?= htmlspecialchars($data['email']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">No HP <span style="color: #E53935;">*</span></label>
+                            <input type="text" name="no_hp" class="form-control py-2" value="<?= htmlspecialchars($data['no_hp']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label fw-semibold text-secondary mb-2">Password (Opsional)</label>
+                        <input type="password" name="password" class="form-control py-2" placeholder="Isi hanya jika ingin mengubah password peserta" style="border-radius: 8px; border: 1px solid #ddd;">
+                        <small class="text-muted d-block mt-1">Biarkan kosong jika tidak ingin mengubah password lama.</small>
+                    </div>
+                    
+                    <div class="d-flex gap-3 pt-3">
+                        <button type="submit" name="update" class="btn px-5 fw-bold" style="background-color: #FFB300; color: white; border: none; border-radius: 8px;">Simpan Perubahan</button>
+                        <a href="peserta.php" class="btn btn-outline-secondary px-5 fw-bold" style="border-radius: 8px;">Batal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include_once '../footer.php'; ?>

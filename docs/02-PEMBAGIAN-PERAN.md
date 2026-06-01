@@ -168,7 +168,8 @@
 |---|---|
 | Skema Database Final | Ratu (lead), diskusi bersama |
 | Login System | Ratu (implementasi awal), Kira/Novellea (perbaikan) |
-| Git Repository Management | Kira/Novellea (repo owner) |
+| UI & UX Global | Kira/Novellea (standarisasi `header.php` dinamis dan inline navbar admin) |
+| Dokumentasi & Task Tracking | Kira/Novellea (lead maintainer) |
 | Dokumentasi & Master Docs | Bersama |
 | Testing & Debugging | Bersama |
 | Deploy ke Public | Bersama |

@@ -108,10 +108,19 @@ $query = mysqli_query($conn, "
         font-family: 'Poppins', sans-serif; 
     }
 </style>
-<div class="container my-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="fw-bold text-dark">Kelola Pembayaran Peserta</h3>
-        <a href="dashboard.php" class="btn btn-outline-secondary">Kembali ke Dashboard</a>
+<div class="container mb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <h3 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Pembayaran Peserta</h3>
+            <p class="text-muted small m-0">Verifikasi bukti pembayaran yang diunggah peserta.</p>
+            <div class="mt-3 gap-2 d-flex flex-wrap">
+                <a href="dashboard.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Event</a>
+                <a href="peserta.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Data Peserta</a>
+                <a href="kelola_registrasi.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Registrasi</a>
+                <a href="kelola_pembayaran.php" class="btn btn-outline-dark btn-sm fw-semibold" style="border-radius: 8px;">Kelola Pembayaran</a>
+                <a href="kelola_admin.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Admin</a>
+            </div>
+        </div>
     </div>
 
     <div class="card main-card">

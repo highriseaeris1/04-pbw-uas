@@ -64,6 +64,13 @@ $query = mysqli_query($conn, "
         <div>
             <h3 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Registrasi Event</h3>
             <p class="text-muted small m-0">Validasi pendaftaran peserta secara manual.</p>
+            <div class="mt-3 gap-2 d-flex flex-wrap">
+                <a href="dashboard.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Event</a>
+                <a href="peserta.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Data Peserta</a>
+                <a href="kelola_registrasi.php" class="btn btn-outline-dark btn-sm fw-semibold" style="border-radius: 8px;">Kelola Registrasi</a>
+                <a href="kelola_pembayaran.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Pembayaran</a>
+                <a href="kelola_admin.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Admin</a>
+            </div>
         </div>
         <div>
             <a href="export_pdf.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm me-2" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;" target="_blank">📄 Export PDF</a>

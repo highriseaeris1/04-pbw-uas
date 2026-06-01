@@ -35,38 +35,9 @@ $base_url = $protocol . "://" . $_SERVER['HTTP_HOST'] . str_replace($doc_root, '
 
 <?php
 $is_admin_page = (strpos($_SERVER['PHP_SELF'], '/admin/') !== false);
-
-if (isset($_SESSION['username_admin']) && $is_admin_page): 
-    $current_page = basename($_SERVER['PHP_SELF']);
+$current_page = basename($_SERVER['PHP_SELF']);
 ?>
-<!-- ADMIN NAVBAR (Versi Screenshot 2) -->
 <style>
-    .admin-navbar {
-        background: #ffffff !important;
-        box-shadow: 0 2px 15px rgba(0,0,0,0.04);
-        border-bottom: 1px solid #efeef0;
-    }
-    .admin-navbar-brand {
-        font-weight: 700;
-        color: var(--primary-red) !important;
-        font-size: 20px;
-        display: flex;
-        align-items: center;
-        text-decoration: none;
-    }
-    .logo-dot {
-        background: var(--primary-red);
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        display: inline-block;
-        margin-right: 10px;
-    }
-    .active-admin {
-        color: var(--primary-red) !important;
-        font-weight: 600 !important;
-    }
-    
     /* GLOBAL ADMIN TABLE STYLING */
     .main-card {
         background: #ffffff;
@@ -136,34 +107,7 @@ if (isset($_SESSION['username_admin']) && $is_admin_page):
     .badge-status-danger { background-color: #FFEBEE; color: #C62828; }
     .badge-status-info { background-color: #E3F2FD; color: #1565C0; }
 </style>
-<nav class="navbar navbar-expand-lg admin-navbar py-3 mb-5">
-    <div class="container">
-        <a class="admin-navbar-brand" href="<?= $base_url; ?>index.php">
-            <span class="logo-dot"></span>Panel Admin Dhikara
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="adminNavbar">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-4">
-                <li class="nav-item"><a class="nav-link text-dark fw-medium <?= ($current_page == 'dashboard.php') ? 'active-admin' : ''; ?>" href="dashboard.php">Kelola Event</a></li>
-                <li class="nav-item"><a class="nav-link text-dark fw-medium <?= ($current_page == 'peserta.php') ? 'active-admin' : ''; ?>" href="peserta.php">Data Peserta</a></li>
-                <li class="nav-item"><a class="nav-link text-dark fw-medium <?= ($current_page == 'kelola_registrasi.php') ? 'active-admin' : ''; ?>" href="kelola_registrasi.php">Registrasi</a></li>
-                <li class="nav-item"><a class="nav-link text-dark fw-medium <?= ($current_page == 'kelola_pembayaran.php') ? 'active-admin' : ''; ?>" href="kelola_pembayaran.php">Pembayaran</a></li>
-                <li class="nav-item"><a class="nav-link text-dark fw-medium <?= (in_array($current_page, ['kelola_admin.php', 'tambah_admin.php', 'edit_admin.php'])) ? 'active-admin' : ''; ?>" href="kelola_admin.php">Admin</a></li>
-            </ul>
-            <div class="d-flex align-items-center mt-3 mt-lg-0">
-                <a class="btn btn-outline-secondary btn-sm me-3 px-3 fw-semibold" href="<?= $base_url; ?>index.php" target="_blank" style="border-radius: 8px; font-size: 13px;">
-                    👁️ Pratinjau Beranda
-                </a>
-                <span class="me-3 small text-secondary fw-medium">Login sebagai: <strong class="text-dark"><?= htmlspecialchars($_SESSION['nama_admin']); ?></strong></span>
-                <a class="btn btn-outline-danger btn-sm px-3 fw-semibold" href="<?= $base_url; ?>logout.php" style="border-radius: 8px; font-size: 13px;">Logout</a>
-            </div>
-        </div>
-    </div>
-</nav>
 
-<?php else: ?>
 <!-- PUBLIC NAVBAR -->
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
@@ -196,4 +140,3 @@ if (isset($_SESSION['username_admin']) && $is_admin_page):
         </div>
     </div>
 </nav>
-<?php endif; ?>

@@ -37,7 +37,7 @@ if (isset($_GET['batalkan'])) {
 // ==========================================
 // novellea: changed table to registrasi, updated column names, and joined with tiket_masuk to fetch active tickets
 $query_riwayat = mysqli_query($conn, "
-    SELECT p.id_registrasi, p.tanggal_daftar, p.status_registrasi, e.nama_event, e.tanggal, e.waktu, e.lokasi, e.jenis_event, t.kode_tiket 
+    SELECT p.id_registrasi, p.tanggal_daftar, p.status_registrasi, e.nama_event, e.tanggal, e.waktu, e.lokasi, e.jenis_event, t.kode_tiket, t.id_tiket 
     FROM registrasi p
     JOIN event e ON p.id_event = e.id_event
     LEFT JOIN tiket_masuk t ON p.id_registrasi = t.id_registrasi
@@ -118,6 +118,9 @@ $query_riwayat = mysqli_query($conn, "
                             <div class="mb-3 p-2 text-center" style="background-color: #f1f8e9; border: 1px dashed #7cb342; border-radius: 8px;">
                                 <span class="small text-muted d-block mb-1">KODE TIKET MASUK:</span>
                                 <strong class="fs-5 text-success" style="letter-spacing: 2px;"><?= htmlspecialchars($row['kode_tiket']); ?></strong>
+                                <div class="mt-2">
+                                    <a href="cetak_tiket.php?id_tiket=<?= $row['id_tiket']; ?>" class="btn btn-sm btn-success px-3" style="border-radius: 6px;" target="_blank">Download PDF</a>
+                                </div>
                             </div>
                         <?php } ?>
                         

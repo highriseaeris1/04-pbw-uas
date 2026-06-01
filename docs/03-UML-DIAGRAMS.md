@@ -472,6 +472,7 @@ graph TD
         P_HIST["peserta/dashboard-peserta.php<br/>Riwayat Tiket"]
         P_PROF["peserta/profile.php<br/>Profil Saya"]
         P_PAY["peserta/pembayaran.php<br/>Pembayaran"]
+        P_PRINT["peserta/cetak_tiket.php<br/>Cetak PDF Tiket"]
     end
 
     INDEX --> LOGIN
@@ -491,6 +492,7 @@ graph TD
     P_DASH --> P_PROF
     P_DASH --> P_HIST
     P_DASH --> P_PAY
+    P_DASH --> P_PRINT
     P_DASH --> INDEX
     P_DASH --> LOGOUT
 ```

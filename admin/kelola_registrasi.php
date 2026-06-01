@@ -11,10 +11,24 @@ if (!isset($_SESSION['username_admin'])) {
     exit();
 }
 
-// DELETE: Proses Penghapusan Data Pendaftaran (Fungsi Approve/Reject Dihapus)
+// ==========================================
+// UPDATE: Proses Penyetujuan Pendaftaran
+// ==========================================
+if (isset($_GET['approve'])) {
+    $id = intval($_GET['approve']);
+    // Mengubah status peserta menjadi 'Disetujui'
+    $update = mysqli_query($conn, "UPDATE registrasi SET status_registrasi = 'Disetujui' WHERE id_registrasi = '$id'");
+    if ($update) {
+        echo "<script>alert('Pendaftaran berhasil disetujui! Tiket peserta sekarang aktif.'); window.location='kelola_registrasi.php';</script>";
+        exit();
+    }
+}
+
+// ==========================================
+// DELETE: Proses Penghapusan Data Pendaftaran
+// ==========================================
 if (isset($_GET['delete'])) {
     $id = intval($_GET['delete']);
-    // Menggunakan nama tabel registrasi dan id_registrasi
     $delete = mysqli_query($conn, "DELETE FROM registrasi WHERE id_registrasi = '$id'");
     if ($delete) {
         echo "<script>alert('Data registrasi berhasil dihapus.'); window.location='kelola_registrasi.php';</script>";
@@ -22,7 +36,7 @@ if (isset($_GET['delete'])) {
     }
 }
 
-// READ: Mengambil data registrasi lengkap. PENTING: Gunakan kolom "nama" dari tabel peserta
+// READ: Mengambil data registrasi lengkap
 $query = mysqli_query($conn, "
     SELECT r.id_registrasi, r.tanggal_daftar, r.status_registrasi, e.nama_event, e.jenis_event, ps.nama 
     FROM registrasi r
@@ -88,7 +102,10 @@ $query = mysqli_query($conn, "
                             <?php endif; ?>
                         </td>
                         <td class="p-3 text-center">
-                            <!-- Aksi hanya Hapus karena approve/reject dihilangkan -->
+                            <?php if($row['status_registrasi'] == 'Menunggu Pembayaran' || $row['status_registrasi'] == 'Menunggu Validasi'): ?>
+                                <a href="?approve=<?= $row['id_registrasi']; ?>" class="btn btn-sm btn-success me-1" onclick="return confirm('Apakah kamu yakin ingin menyetujui pendaftaran ini?');">Setujui</a>
+                            <?php endif; ?>
+                            
                             <a href="?delete=<?= $row['id_registrasi']; ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data registrasi ini?');">Hapus</a>
                         </td>
                     </tr>

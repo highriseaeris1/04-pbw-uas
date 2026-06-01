@@ -44,7 +44,8 @@ $base_url = "http://localhost/PBW_PHP/db_event_kampus/";
                 <li class="nav-item"><a class="nav-link px-3" href="<?= $base_url; ?>index.php#event">Event</a></li>
                 
                 <?php if(isset($_SESSION['username_admin'])): ?>
-                    <li class="nav-item"><a class="nav-link px-3 fw-bold text-danger" href="<?= $base_url; ?>admin/dashboard.php">💼 Panel Admin</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-bold text-dark" href="<?= $base_url; ?>admin/dashboard.php">💼 Kelola Event</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-bold text-danger" href="<?= $base_url; ?>admin/kelola_registrasi.php">📋 Kelola Registrasi</a></li>
                     <li class="nav-item ms-2"><a class="btn btn-dhikara px-4" href="<?= $base_url; ?>logout.php">Logout</a></li>
                 
                 <?php elseif(isset($_SESSION['id_peserta'])): ?>

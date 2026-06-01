@@ -118,6 +118,4 @@ if (isset($_POST['update'])) {
         </div>
     </div>
 </div>
-
-</body>
-</html>
+<?php include_once '../footer.php'; ?>

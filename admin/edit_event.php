@@ -180,3 +180,4 @@ if (isset($_POST['update_event'])) {
         </div>
     </div>
 </div>
+<?php include_once '../footer.php'; ?>

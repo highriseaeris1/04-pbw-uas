@@ -31,7 +31,7 @@ $base_url = $protocol . "://" . $_SERVER['HTTP_HOST'] . str_replace($doc_root, '
         .btn-outline-dhikara:hover { background-color: var(--primary-red); color: white; }
     </style>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100" style="background-color: #f5f7fa;">
 
 <?php
 $is_admin_page = (strpos($_SERVER['PHP_SELF'], '/admin/') !== false);

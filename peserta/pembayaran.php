@@ -32,6 +32,11 @@ if (isset($_POST['upload_bukti'])) {
     $file = $_FILES['bukti_pembayaran'];
     
     if ($file['error'] == 0) {
+        // Memastikan folder uploads/payments ada secara dinamis
+        if (!is_dir('../uploads/payments')) {
+            mkdir('../uploads/payments', 0777, true);
+        }
+        
         $nama_file = time() . '_' . basename($file['name']);
         $target = '../uploads/payments/' . $nama_file;
         

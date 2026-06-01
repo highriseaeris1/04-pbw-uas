@@ -39,6 +39,11 @@ if (isset($_POST['update_event'])) {
     // Proses pemeriksaan gambar baru
     $gambar = $_FILES['gambar_event']['name'];
     if ($gambar != "") {
+        // Memastikan folder uploads/events ada secara dinamis
+        if (!is_dir('../uploads/events')) {
+            mkdir('../uploads/events', 0777, true);
+        }
+        
         $ekstensi_diperbolehkan = array('png', 'jpg', 'jpeg');
         $x = explode('.', $gambar);
         $ekstensi = strtolower(end($x));
@@ -48,13 +53,13 @@ if (isset($_POST['update_event'])) {
         $nama_gambar_baru = rand(1, 99999999) . '_' . str_replace(' ', '_', strtolower($nama_event)) . '.' . $ekstensi;
         
         if (in_array($ekstensi, $ekstensi_diperbolehkan) === true) {
-            // Hapus file gambar fisik lama dari folder uploads (jika bukan gambar default)
-            if ($data['gambar_event'] != 'default-event.jpg' && file_exists('../uploads/' . $data['gambar_event'])) {
-                unlink('../uploads/' . $data['gambar_event']);
+            // Hapus file gambar fisik lama dari folder uploads/events/ (jika bukan gambar default)
+            if ($data['gambar_event'] != 'default-event.jpg' && file_exists('../uploads/events/' . $data['gambar_event'])) {
+                unlink('../uploads/events/' . $data['gambar_event']);
             }
             
-            // Upload gambar baru ke folder uploads
-            move_uploaded_file($file_tmp, '../uploads/' . $nama_gambar_baru);
+            // Upload gambar baru ke folder uploads/events/
+            move_uploaded_file($file_tmp, '../uploads/events/' . $nama_gambar_baru);
             
             // Query update data beserta gambar baru
             $query_update = "UPDATE event SET 

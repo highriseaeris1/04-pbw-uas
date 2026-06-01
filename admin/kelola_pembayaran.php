@@ -114,20 +114,21 @@ $query = mysqli_query($conn, "
         <a href="dashboard.php" class="btn btn-outline-secondary">Kembali ke Dashboard</a>
     </div>
 
-    <div class="card border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead style="background-color: #e53935; color: white;">
-                    <tr>
-                        <th class="p-3 text-center">No</th>
-                        <th class="p-3">Nama Peserta</th>
-                        <th class="p-3">Event & Harga</th>
-                        <th class="p-3">Waktu Transfer</th>
-                        <th class="p-3 text-center">Bukti Transfer</th>
-                        <th class="p-3 text-center">Status</th>
-                        <th class="p-3 text-center">Aksi</th>
-                    </tr>
-                </thead>
+    <div class="card main-card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="p-3 text-center">No</th>
+                            <th class="p-3">Nama Peserta</th>
+                            <th class="p-3">Event & Harga</th>
+                            <th class="p-3">Waktu Transfer</th>
+                            <th class="p-3 text-center">Bukti Transfer</th>
+                            <th class="p-3 text-center">Status</th>
+                            <th class="p-3 text-center">Aksi</th>
+                        </tr>
+                    </thead>
                 <tbody>
                     <?php 
                     $no = 1;
@@ -151,20 +152,20 @@ $query = mysqli_query($conn, "
                             <?php 
                             // novellea: explicit if-else for status badges directly indicating the payment status.
                             if ($row['status_pembayaran'] === 'Lunas') {
-                                echo '<span class="badge bg-success">Lunas</span>';
+                                echo '<span class="badge badge-status badge-status-success">Lunas</span>';
                             } elseif ($row['status_pembayaran'] === 'Pending') {
-                                echo '<span class="badge bg-warning text-dark">Pending</span>';
+                                echo '<span class="badge badge-status badge-status-warning">Pending</span>';
                             } else {
-                                echo '<span class="badge bg-danger">Ditolak</span>';
+                                echo '<span class="badge badge-status badge-status-danger">Ditolak</span>';
                             }
                             ?>
                         </td>
                         <td class="p-3 text-center">
                             <?php if ($row['status_pembayaran'] === 'Pending') { ?>
-                                <a href="?approve=<?= $row['id_pembayaran']; ?>" class="btn btn-sm btn-success me-1" onclick="return confirm('Validasi dan terbitkan tiket untuk peserta ini?');">Setujui</a>
-                                <a href="?reject=<?= $row['id_pembayaran']; ?>" class="btn btn-sm btn-warning me-1" onclick="return confirm('Tolak bukti pembayaran ini?');">Tolak</a>
+                                <a href="?approve=<?= $row['id_pembayaran']; ?>" class="btn-action-edit me-1" onclick="return confirm('Validasi dan terbitkan tiket untuk peserta ini?');">Setujui</a>
+                                <a href="?reject=<?= $row['id_pembayaran']; ?>" class="btn-action-delete me-1" onclick="return confirm('Tolak bukti pembayaran ini?');">Tolak</a>
                             <?php } ?>
-                            <a href="?delete=<?= $row['id_pembayaran']; ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Yakin mau hapus data pembayaran ini?');">Hapus</a>
+                            <a href="?delete=<?= $row['id_pembayaran']; ?>" class="btn-action-delete" onclick="return confirm('Yakin mau hapus data pembayaran ini?');">Hapus</a>
                         </td>
                     </tr>
                     <?php 
@@ -176,7 +177,8 @@ $query = mysqli_query($conn, "
                     </tr>
                     <?php } ?>
                 </tbody>
-            </table>
+                </table>
+            </div>
         </div>
     </div>
 </div>

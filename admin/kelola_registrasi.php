@@ -59,32 +59,32 @@ $query = mysqli_query($conn, "
 ");
 ?>
 <?php include_once '../header.php'; ?>
-<style>
-    body { background-color: #F8F9FA; font-family: 'Poppins', sans-serif; }
-</style>
-<div class="container my-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="fw-bold text-dark" style="letter-spacing: -0.5px;">Kelola Registrasi Event</h3>
+<div class="container mb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
-            <a href="export_pdf.php" class="btn btn-outline-danger me-2" target="_blank">📄 Export PDF</a>
-            <a href="export_excel.php" class="btn btn-outline-success me-2" target="_blank">📊 Export Excel</a>
-            <a href="dashboard.php" class="btn btn-outline-secondary">Kembali ke Dashboard</a>
+            <h3 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Registrasi Event</h3>
+            <p class="text-muted small m-0">Validasi pendaftaran peserta secara manual.</p>
+        </div>
+        <div>
+            <a href="export_pdf.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm me-2" style="background-color: #E53935; border: none; border-radius: 10px; font-size: 15px;" target="_blank">📄 Export PDF</a>
+            <a href="export_excel.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm" style="background-color: #198754; border: none; border-radius: 10px; font-size: 15px;" target="_blank">📊 Export Excel</a>
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead style="background-color: #E53935; color: white;">
-                    <tr>
-                        <th class="p-3 text-center">No</th>
-                        <th class="p-3">Nama Peserta</th>
-                        <th class="p-3">Event</th>
-                        <th class="p-3">Waktu Daftar</th>
-                        <th class="p-3 text-center">Status</th>
-                        <th class="p-3 text-center">Aksi</th>
-                    </tr>
-                </thead>
+    <div class="card main-card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="p-3 text-center">No</th>
+                            <th class="p-3">Nama Peserta</th>
+                            <th class="p-3">Event</th>
+                            <th class="p-3">Waktu Daftar</th>
+                            <th class="p-3 text-center">Status</th>
+                            <th class="p-3 text-center">Aksi</th>
+                        </tr>
+                    </thead>
                 <tbody>
                     <?php 
                     $no = 1;
@@ -101,21 +101,21 @@ $query = mysqli_query($conn, "
                         <td class="p-3 small text-muted"><?= date('d M Y, H:i', strtotime($row['tanggal_daftar'])); ?></td>
                         <td class="p-3 text-center">
                             <?php if($row['status_registrasi'] == 'Disetujui'): ?>
-                                <span class="badge bg-success">Disetujui</span>
+                                <span class="badge badge-status badge-status-success">Disetujui</span>
                             <?php elseif($row['status_registrasi'] == 'Menunggu Validasi'): ?>
-                                <span class="badge bg-info text-dark">Menunggu Validasi</span>
+                                <span class="badge badge-status badge-status-info">Menunggu Validasi</span>
                             <?php elseif($row['status_registrasi'] == 'Menunggu Pembayaran'): ?>
-                                <span class="badge bg-warning text-dark">Menunggu Pembayaran</span>
+                                <span class="badge badge-status badge-status-warning">Menunggu Pembayaran</span>
                             <?php else: ?>
-                                <span class="badge bg-secondary">Ditolak</span>
+                                <span class="badge badge-status badge-status-danger">Ditolak</span>
                             <?php endif; ?>
                         </td>
                         <td class="p-3 text-center">
                             <?php if($row['status_registrasi'] == 'Menunggu Pembayaran' || $row['status_registrasi'] == 'Menunggu Validasi'): ?>
-                                <a href="?approve=<?= $row['id_registrasi']; ?>" class="btn btn-sm btn-success me-1" onclick="return confirm('Apakah kamu yakin ingin menyetujui pendaftaran ini?');">Setujui</a>
+                                <a href="?approve=<?= $row['id_registrasi']; ?>" class="btn-action-edit me-1" onclick="return confirm('Apakah kamu yakin ingin menyetujui pendaftaran ini?');">Setujui</a>
                             <?php endif; ?>
                             
-                            <a href="?delete=<?= $row['id_registrasi']; ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data registrasi ini?');">Hapus</a>
+                            <a href="?delete=<?= $row['id_registrasi']; ?>" class="btn-action-delete" onclick="return confirm('Apakah Anda yakin ingin menghapus data registrasi ini?');">Hapus</a>
                         </td>
                     </tr>
                     <?php 

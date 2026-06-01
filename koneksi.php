@@ -1,13 +1,13 @@
 <?php
 
-$koneksi = mysqli_connect(
+$conn = mysqli_connect(
     "localhost",
     "root",
     "",
     "db_event"
 );
 
-if (!$koneksi) {
+if (!$conn) {
     die("Koneksi database gagal!");
 }
 

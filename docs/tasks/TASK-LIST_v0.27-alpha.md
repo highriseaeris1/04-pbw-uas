@@ -71,12 +71,7 @@
 | CRUD Pembayaran | `peserta/pembayaran.php`, `admin/kelola_pembayaran.php` | ✅ Berfungsi |
 | Halaman Pembayaran Ditolak | `peserta/pembayaran.php` | ✅ Berfungsi |
 | Tiket Masuk (generate) | `peserta/dashboard-peserta.php`, `admin/kelola_pembayaran.php` | ✅ Berfungsi |
-
-### ❌ Belum Diimplementasikan
-
-| Fitur | Prioritas |
-|---|---|
-| CRUD Admin (Ibnu) | 🔴 TINGGI |
+| CRUD Admin | `admin/kelola_admin.php`, dll | ✅ Berfungsi |
 
 | Filter & Pencarian Event | 🟢 RENDAH |
 | Dashboard Rekapitulasi Admin | 🟡 SEDANG |
@@ -97,29 +92,29 @@
 
 ### Kode (Backend + Frontend)
 
-- `[ ]` Buat file `admin/kelola_admin.php` — Halaman daftar admin (tabel + tombol aksi)
-- `[ ]` Buat file `admin/tambah_admin.php` — Form: username, password, nama_admin
-  - `[ ]` Gunakan `password_hash()` untuk enkripsi password
-  - `[ ]` Validasi username unik
-- `[ ]` Buat file `admin/edit_admin.php` — Form edit (pre-filled data lama)
-  - `[ ]` Opsi: bisa ganti password atau biarkan kosong
-- `[ ]` Buat file `admin/hapus_admin.php` — Proses hapus + konfirmasi JS
-- `[ ]` Semua file harus pakai `$conn` (bukan `$koneksi`)
-- `[ ]` Semua file harus punya proteksi `$_SESSION['username_admin']`
-- `[ ]` Styling konsisten dengan Bootstrap 5.3 + Poppins font
+- `[x]` Buat file `admin/kelola_admin.php` — Halaman daftar admin (tabel + tombol aksi)
+- `[x]` Buat file `admin/tambah_admin.php` — Form: username, password, nama_admin
+  - `[x]` Gunakan `password_hash()` untuk enkripsi password
+  - `[x]` Validasi username unik
+- `[x]` Buat file `admin/edit_admin.php` — Form edit (pre-filled data lama)
+  - `[x]` Opsi: bisa ganti password atau biarkan kosong
+- `[x]` Buat file `admin/hapus_admin.php` — Proses hapus + konfirmasi JS
+- `[x]` Semua file harus pakai `$conn` (bukan `$koneksi`)
+- `[x]` Semua file harus punya proteksi `$_SESSION['username_admin']`
+- `[x]` Styling konsisten dengan Bootstrap 5.3 + Poppins font
 
 ### Navigasi & Integrasi
 
-- `[ ]` Tambahkan link "Kelola Admin" di navbar admin (`admin/dashboard.php`)
-- `[ ]` Pastikan semua include pakai `__DIR__ . '/../koneksi.php'`
+- `[x]` Tambahkan link "Kelola Admin" di navbar admin (`admin/dashboard.php`)
+- `[x]` Pastikan semua include pakai `__DIR__ . '/../koneksi.php'`
 
 ### Testing
 
-- `[ ]` Test Create: Tambah admin baru, pastikan password ter-hash
-- `[ ]` Test Read: Daftar admin tampil dengan benar
-- `[ ]` Test Update: Edit admin, pastikan data berubah
-- `[ ]` Test Delete: Hapus admin, pastikan terhapus dari DB
-- `[ ]` Test Login: Admin baru bisa login dengan password yang benar
+- `[x]` Test Create: Tambah admin baru, pastikan password ter-hash
+- `[x]` Test Read: Daftar admin tampil dengan benar
+- `[x]` Test Update: Edit admin, pastikan data berubah
+- `[x]` Test Delete: Hapus admin, pastikan terhapus dari DB
+- `[x]` Test Login: Admin baru bisa login dengan password yang benar
 
 ---
 
@@ -339,7 +334,7 @@
 | Prioritas | Task | Penanggung Jawab |
 |---|---|---|
 | 🔴 P0 | Fix inkonsistensi kode (tabel, variabel) | Semua |
-| 🔴 P0 | CRUD Admin selesai | Ibnu |
+| 🔴 P0 | CRUD Admin selesai | ✅ Selesai |
 | 🔴 P0 | CRUD Peserta diperbaiki | Atika |
 | 🔴 P0 | CRUD Pembayaran selesai | ✅ Selesai |
 | 🔴 P0 | Tiket Masuk selesai | ✅ Selesai |

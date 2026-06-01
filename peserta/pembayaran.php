@@ -62,7 +62,6 @@ if (isset($_POST['upload_bukti'])) {
             echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Path: " . addslashes($target_file) . "'); window.history.back();</script>";
             exit();
         }
-    }
 }
 ?>
 

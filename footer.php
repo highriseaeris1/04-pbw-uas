@@ -1,4 +1,4 @@
-<footer class="bg-white border-top py-4 mt-5">
+<footer class="bg-white border-top py-4 mt-auto">
     <div class="container text-center">
         <small class="text-muted">&copy; 2026 <strong>Dhikara Nirmala</strong>. UAS Pemrograman Web.</small>
     </div>

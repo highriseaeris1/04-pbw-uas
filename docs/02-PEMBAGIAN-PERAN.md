@@ -168,7 +168,8 @@
 |---|---|
 | Skema Database Final | Ratu (lead), diskusi bersama |
 | Login System | Ratu (implementasi awal), Kira/Novellea (perbaikan) |
-| Git Repository Management | Kira/Novellea (repo owner) |
+| UI & UX Global | Kira/Novellea (standarisasi `header.php` dinamis dan inline navbar admin) |
+| Dokumentasi & Task Tracking | Kira/Novellea (lead maintainer) |
 | Dokumentasi & Master Docs | Bersama |
 | Testing & Debugging | Bersama |
 | Deploy ke Public | Bersama |
@@ -181,11 +182,11 @@
 ## Peta File per Anggota
 
 ```
-Ibnu (CRUD Admin):
-├── admin/kelola_admin.php     [BELUM ADA]
-├── admin/tambah_admin.php     [BELUM ADA]
-├── admin/edit_admin.php       [BELUM ADA]
-└── admin/hapus_admin.php      [BELUM ADA]
+Ibnu Rahman (CRUD Admin):
+├── admin/kelola_admin.php     [SELESAI ✅]
+├── admin/tambah_admin.php     [SELESAI ✅]
+├── admin/edit_admin.php       [SELESAI ✅]
+└── admin/hapus_admin.php      [SELESAI ✅]
 
 Atika (CRUD Peserta):
 ├── admin/peserta.php          [ADA - PERLU PERBAIKAN]

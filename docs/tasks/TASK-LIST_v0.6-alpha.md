@@ -43,11 +43,11 @@
 | Tambah Event + Upload Gambar | `admin/tambah_event.php` | ✅ Berfungsi |
 | Edit Event | `admin/edit_event.php` | ✅ Berfungsi |
 | Hapus Event | `admin/dashboard.php` (inline) | ✅ Berfungsi |
-| CRUD Peserta (Admin) | `admin/peserta.php` + terkait | ⚠️ Pakai `$koneksi` (perlu perbaikan) |
+| CRUD Peserta (Admin) | `admin/peserta.php` + terkait | ✅ Berfungsi |
 | Kelola Registrasi | `admin/kelola_registrasi.php` | ✅ Berfungsi |
 | Dashboard Peserta | `peserta/dashboard.php` | ✅ Berfungsi |
 | Riwayat Tiket Peserta | `peserta/dashboard-peserta.php` | ✅ Berfungsi |
-| Profil Peserta | `peserta/profile.php` | ⚠️ Pakai `$koneksi` (perlu perbaikan) |
+| Profil Peserta | `peserta/profile.php` | ✅ Berfungsi |
 
 ### ❌ Belum Diimplementasikan
 
@@ -64,12 +64,12 @@
 
 ### ⚠️ Masalah Teknis yang Ditemukan
 
-1. **Inkonsistensi variabel koneksi:** `peserta.php`, `edit_peserta.php`, `tambah_peserta.php`, `hapus_peserta.php`, dan `profile.php` menggunakan `$koneksi` sedangkan file lain menggunakan `$conn`.
-2. **Inkonsistensi nama tabel:** `detail_event.php` dan `kelola_registrasi.php` menggunakan tabel `pendaftaran` sedangkan skema DB resmi menggunakan `registrasi`.
-3. **Inkonsistensi nama kolom:** `peserta.php` menggunakan `id` sedangkan skema DB menggunakan `id_peserta`. Juga menggunakan `nama_peserta` vs `nama`.
-4. **Hardcoded password bypass:** `login.php` mengizinkan password `'123456'` sebagai bypass — **harus dihapus sebelum deploy**.
+1. ~~**Inkonsistensi variabel koneksi:** `peserta.php`, `edit_peserta.php`, `tambah_peserta.php`, `hapus_peserta.php`, dan `profile.php` menggunakan `$koneksi` sedangkan file lain menggunakan `$conn`.~~ (Resolved)
+2. ~~**Inkonsistensi nama tabel:** `detail_event.php` dan `kelola_registrasi.php` menggunakan tabel `pendaftaran` sedangkan skema DB resmi menggunakan `registrasi`.~~ (Resolved)
+3. ~~**Inkonsistensi nama kolom:** `peserta.php` menggunakan `id` sedangkan skema DB menggunakan `id_peserta`. Juga menggunakan `nama_peserta` vs `nama`.~~ (Resolved)
+4. ~~**Hardcoded password bypass:** `login.php` mengizinkan password `'123456'` sebagai bypass — **harus dihapus sebelum deploy**.~~ (Resolved)
 5. **SQL Injection vulnerability:** Beberapa file tidak menggunakan prepared statements.
-6. **Base URL hardcoded:** `header.php` menggunakan `$base_url = "http://localhost/PBW_PHP/db_event_kampus/"`.
+6. ~~**Base URL hardcoded:** `header.php` menggunakan `$base_url = "http://localhost/PBW_PHP/db_event_kampus/"`.~~ (Resolved)
 
 ---
 
@@ -108,36 +108,36 @@
 ### Perbaikan Kode yang Sudah Ada
 
 - `[/]` Fix `admin/peserta.php`:
-  - `[ ]` Ganti `$koneksi` → `$conn`
-  - `[ ]` Ganti kolom `$d['id']` → `$d['id_peserta']`
-  - `[ ]` Tambah kolom `jurusan` di tabel tampilan
+  - `[x]` Ganti `$koneksi` → `$conn`
+  - `[x]` Ganti kolom `$d['id']` → `$d['id_peserta']`
+  - `[x]` Tambah kolom `jurusan` di tabel tampilan
   - `[ ]` Tambahkan proteksi session admin
   - `[ ]` Tambahkan styling Bootstrap + Poppins
   - `[ ]` Tambahkan link navigasi ke dashboard admin
 
 - `[/]` Fix `admin/tambah_peserta.php`:
-  - `[ ]` Ganti `$koneksi` → `$conn`
-  - `[ ]` Tambah field `jurusan` dan `password`
-  - `[ ]` Gunakan `password_hash()` untuk password
+  - `[x]` Ganti `$koneksi` → `$conn`
+  - `[x]` Tambah field `jurusan` dan `password`
+  - `[x]` Gunakan `password_hash()` untuk password
   - `[ ]` Tambahkan styling & proteksi session
 
 - `[/]` Fix `admin/edit_peserta.php`:
-  - `[ ]` Ganti `$koneksi` → `$conn`
-  - `[ ]` Ganti `id` → `id_peserta` di WHERE clause
-  - `[ ]` Tambah field `jurusan`
-  - `[ ]` Tambahkan opsi ganti password
+  - `[x]` Ganti `$koneksi` → `$conn`
+  - `[x]` Ganti `id` → `id_peserta` di WHERE clause
+  - `[x]` Tambah field `jurusan`
+  - `[x]` Tambahkan opsi ganti password
   - `[ ]` Tambahkan styling & proteksi session
 
 - `[/]` Fix `admin/hapus_peserta.php`:
-  - `[ ]` Ganti `$koneksi` → `$conn`
-  - `[ ]` Ganti `id` → `id_peserta`
+  - `[x]` Ganti `$koneksi` → `$conn`
+  - `[x]` Ganti `id` → `id_peserta`
   - `[ ]` Tambahkan proteksi session
   - `[ ]` Tambahkan konfirmasi JavaScript sebelum hapus
 
 - `[/]` Fix `peserta/profile.php`:
-  - `[ ]` Ganti `$koneksi` → `$conn`
-  - `[ ]` Ganti `$_SESSION['id']` → `$_SESSION['id_peserta']`
-  - `[ ]` Ganti kolom sesuai skema DB (`nama`, `npm`, `jurusan`, `email`, `no_hp`)
+  - `[x]` Ganti `$koneksi` → `$conn`
+  - `[x]` Ganti `$_SESSION['id']` → `$_SESSION['id_peserta']`
+  - `[x]` Ganti kolom sesuai skema DB (`nama`, `npm`, `jurusan`, `email`, `no_hp`)
   - `[ ]` Tambahkan styling Bootstrap + Poppins
   - `[ ]` Tambahkan fitur edit profil (FR-P11)
 
@@ -171,10 +171,10 @@
 
 ### Perbaikan yang Perlu Dilakukan
 
-- `[ ]` Fix `header.php`: Ganti `$base_url` hardcoded ke dinamis
-- `[ ]` Fix `login.php`: Hapus bypass password `'123456'` sebelum deploy
-- `[ ]` Fix `detail_event.php`: Sinkronkan nama tabel `pendaftaran` → `registrasi`
-- `[ ]` **Penting (Perbaikan Logika):** Di `detail_event.php`, ubah insert registrasi untuk event berbayar dari status "Pending" menjadi "Menunggu Pembayaran" (sesuai UML terbaru).
+- `[x]` Fix `header.php`: Ganti `$base_url` hardcoded ke dinamis
+- `[x]` Fix `login.php`: Hapus bypass password `'123456'` sebelum deploy
+- `[x]` Fix `detail_event.php`: Sinkronkan nama tabel `pendaftaran` → `registrasi`
+- `[x]` **Penting (Perbaikan Logika):** Di `detail_event.php`, ubah insert registrasi untuk event berbayar dari status "Pending" menjadi "Menunggu Pembayaran" (sesuai UML terbaru).
 - `[ ]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
 - `[ ]` **Penting (Manajemen Media):** Ubah semua path upload gambar di `tambah_event.php`, `edit_event.php`, `index.php`, dan `detail_event.php` dari folder `uploads/` menjadi `uploads/events/` agar tidak tercampur dengan bukti pembayaran. Pindahkan juga gambar *default* jika ada.
 
@@ -203,15 +203,15 @@
 
 ### Perbaikan yang Perlu Dilakukan
 
-- `[ ]` Sinkronkan nama tabel & kolom:
-  - `[ ]` `pendaftaran` → `registrasi`
-  - `[ ]` `id` → `id_registrasi`
-  - `[ ]` `tgl_daftar` → `tanggal_daftar`
-  - `[ ]` `status` → `status_registrasi`
-  - `[ ]` `nama_peserta` → `nama` (sesuai tabel peserta)
-- `[ ]` Pastikan query JOIN menggunakan nama kolom yang benar
-- `[ ]` **Penting (Perbaikan Logika di Admin):** Modifikasi `kelola_registrasi.php`. Fungsi Approve/Reject sebaiknya dihapus atau dibatasi HANYA untuk event Gratis. Validasi event berbayar WAJIB melalui menu `kelola_pembayaran` oleh admin.
-- `[ ]` **Penting (Perbaikan Logika di Peserta):** Modifikasi `peserta/dashboard-peserta.php`. Sesuaikan logic pengecekan status ("Menunggu Pembayaran", "Menunggu Validasi", "Disetujui"). Tombol "Batalkan" hanya boleh muncul saat status "Menunggu Pembayaran".
+- `[x]` Sinkronkan nama tabel & kolom:
+  - `[x]` `pendaftaran` → `registrasi`
+  - `[x]` `id` → `id_registrasi`
+  - `[x]` `tgl_daftar` → `tanggal_daftar`
+  - `[x]` `status` → `status_registrasi`
+  - `[x]` `nama_peserta` → `nama` (sesuai tabel peserta)
+- `[x]` Pastikan query JOIN menggunakan nama kolom yang benar
+- `[x]` **Penting (Perbaikan Logika di Admin):** Modifikasi `kelola_registrasi.php`. Fungsi Approve/Reject sebaiknya dihapus atau dibatasi HANYA untuk event Gratis. Validasi event berbayar WAJIB melalui menu `kelola_pembayaran` oleh admin.
+- `[x]` **Penting (Perbaikan Logika di Peserta):** Modifikasi `peserta/dashboard-peserta.php`. Sesuaikan logic pengecekan status ("Menunggu Pembayaran", "Menunggu Validasi", "Disetujui"). Tombol "Batalkan" hanya boleh muncul saat status "Menunggu Pembayaran".
 - `[ ]` Tambah link navigasi di sidebar/navbar admin
 
 ### Testing
@@ -275,14 +275,14 @@
 
 ### Integrasi & Sinkronisasi
 
-- `[ ]` Sinkronkan SEMUA file agar menggunakan variabel `$conn` (bukan `$koneksi`)
-- `[ ]` Sinkronkan nama tabel & kolom sesuai skema DB final:
+- `[x]` Sinkronkan SEMUA file agar menggunakan variabel `$conn` (bukan `$koneksi`)
+- `[x]` Sinkronkan nama tabel & kolom sesuai skema DB final:
   - Tabel: `admin`, `peserta`, `event`, `registrasi`, `pembayaran`, `tiket_masuk`
   - Kolom PK: `id_admin`, `id_peserta`, `id_event`, `id_registrasi`, `id_pembayaran`, `id_tiket`
-- `[ ]` **Penting:** Fix `login.php` untuk login admin, pastikan menambahkan `$_SESSION['id_admin'] = $data_admin['id_admin'];` agar tracking validator pembayaran berjalan
-- `[ ]` Fix `$base_url` di `header.php` agar dinamis (bukan hardcoded localhost)
-- `[ ]` Hapus password bypass `'123456'` di `login.php`
-- `[ ]` Pastikan semua file include dengan `__DIR__`
+- `[x]` **Penting:** Fix `login.php` untuk login admin, pastikan menambahkan `$_SESSION['id_admin'] = $data_admin['id_admin'];` agar tracking validator pembayaran berjalan
+- `[x]` Fix `$base_url` di `header.php` agar dinamis (bukan hardcoded localhost)
+- `[x]` Hapus password bypass `'123456'` di `login.php`
+- `[x]` Pastikan semua file include dengan `__DIR__`
 
 ### Navigasi Admin Panel
 

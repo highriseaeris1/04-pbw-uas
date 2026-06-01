@@ -1,8 +1,9 @@
 <?php
-include '../koneksi.php';
+// novellea: fixed connection variable, include path
+include __DIR__ . '/../koneksi.php';
 
 $data = mysqli_query(
-$koneksi,
+$conn,
 "SELECT * FROM peserta"
 );
 ?>
@@ -31,6 +32,7 @@ Tambah Peserta
 <th>ID</th>
 <th>Nama</th>
 <th>NPM</th>
+<th>Jurusan</th>
 <th>Email</th>
 <th>No HP</th>
 <th>Aksi</th>
@@ -40,20 +42,21 @@ Tambah Peserta
 
 <tr>
 
-<td><?= $d['id'] ?></td>
+<td><?= $d['id_peserta'] ?></td>
 <td><?= $d['nama'] ?></td>
 <td><?= $d['npm'] ?></td>
+<td><?= $d['jurusan'] ?></td>
 <td><?= $d['email'] ?></td>
 <td><?= $d['no_hp'] ?></td>
 
 <td>
 
-<a href="edit_peserta.php?id=<?= $d['id'] ?>"
+<a href="edit_peserta.php?id=<?= $d['id_peserta'] ?>"
 class="btn btn-warning btn-sm">
 Edit
 </a>
 
-<a href="hapus_peserta.php?id=<?= $d['id'] ?>"
+<a href="hapus_peserta.php?id=<?= $d['id_peserta'] ?>"
 class="btn btn-danger btn-sm">
 Hapus
 </a>

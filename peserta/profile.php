@@ -1,15 +1,16 @@
 <?php
 
+// novellea: fixed session variable, connection, and query column names
 session_start();
-include '../koneksi.php';
+include __DIR__ . '/../koneksi.php';
 
-$id = $_SESSION['id'];
+$id = $_SESSION['id_peserta'];
 
 $data = mysqli_fetch_array(
 mysqli_query(
-$koneksi,
+$conn,
 "SELECT * FROM peserta
-WHERE id='$id'"
+WHERE id_peserta='$id'"
 ));
 ?>
 

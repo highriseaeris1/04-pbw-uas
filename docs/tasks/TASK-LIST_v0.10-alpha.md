@@ -18,6 +18,7 @@
 | **v0.7-alpha** | **2026-06-01** | Kira/Novellea: Penyelesaian inkonsistensi nama tabel, kolom, `$conn`, base_url, dan login bypass |
 | **v0.8-alpha** | **2026-06-01** | Kira/Novellea: Implementasi CRUD Pembayaran, upload bukti bayar, auto-generate tiket, manajemen folder media |
 | **v0.9-alpha** | **2026-06-01** | Kira/Novellea: Update seed database untuk user default dan perbaikan hash password |
+| **v0.10-alpha**| **2026-06-01** | Kira/Novellea: Sinkronisasi akhir penandaan modul di dokumen dan perbaikan status task list |
 
 ---
 
@@ -51,15 +52,15 @@
 | Dashboard Peserta | `peserta/dashboard.php` | ✅ Berfungsi |
 | Riwayat Tiket Peserta | `peserta/dashboard-peserta.php` | ✅ Berfungsi |
 | Profil Peserta | `peserta/profile.php` | ✅ Berfungsi |
+| CRUD Pembayaran | `peserta/pembayaran.php`, `admin/kelola_pembayaran.php` | ✅ Berfungsi |
+| Halaman Pembayaran Ditolak | `peserta/pembayaran.php` | ✅ Berfungsi |
+| Tiket Masuk (generate) | `peserta/dashboard-peserta.php`, `admin/kelola_pembayaran.php` | ✅ Berfungsi |
 
 ### ❌ Belum Diimplementasikan
 
 | Fitur | Prioritas |
 |---|---|
 | CRUD Admin (Ibnu) | 🔴 TINGGI |
-| CRUD Pembayaran (Kira/Novellea) | ✅ Berfungsi |
-| Halaman Pembayaran Ditolak | ✅ Berfungsi |
-| Tiket Masuk (generate) | ✅ Berfungsi |
 | Filter & Pencarian Event | 🟢 RENDAH |
 | Export Laporan PDF/Excel | 🟢 RENDAH |
 | Dashboard Rekapitulasi Admin | 🟡 SEDANG |
@@ -335,4 +336,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v1.0-beta.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.11-alpha.md`).*

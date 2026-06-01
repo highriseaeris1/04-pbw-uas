@@ -11,6 +11,7 @@ if (!isset($_SESSION['id_peserta'])) {
     exit();
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -71,5 +72,6 @@ if (!isset($_SESSION['id_peserta'])) {
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

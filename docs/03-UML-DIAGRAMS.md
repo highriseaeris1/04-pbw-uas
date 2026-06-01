@@ -5,7 +5,22 @@
 
 ---
 
-## 1. Use Case Diagram
+## 1. Pemetaan Modul & Penanggung Jawab
+
+Tabel berikut memperjelas penanggung jawab (PIC) untuk setiap modul atau entitas (Use Case) pada sistem:
+
+| Modul / Domain | Penanggung Jawab (PIC) | Branch | Use Case Utama |
+|---|---|---|---|
+| **Auth & UI Global** | Ratu & Bersama | `feat/ratu` dkk. | Login, Register, Template Frontend |
+| **Event** | Ratu Bilqis Febriyani | `feat/ratu` | Kelola Event (CRUD), Daftar Event Publik |
+| **Registrasi** | Deandra Putra Y. (Dean) | `feat/dean` | Pendaftaran, Kelola & Validasi Registrasi |
+| **Pembayaran & Tiket** | Kira / Novellea | `feat/novellea` | Upload Bukti, Validasi Lunas, Auto-Generate Tiket |
+| **Peserta** | Atika Sari Ramadhani | `feat/atika` | Profil Peserta, Kelola Data Peserta oleh Admin |
+| **Admin** | Ibnu Rahman M. | `feat/ibnu` | Kelola Data Akun Admin |
+
+---
+
+## 2. Use Case Diagram
 
 ```mermaid
 graph LR
@@ -48,7 +63,7 @@ graph LR
 
 ---
 
-## 2. Use Case Scenario Tables
+## 3. Use Case Scenario Tables
 
 ### UC-A2: Kelola Event (CRUD)
 
@@ -90,7 +105,7 @@ graph LR
 
 ---
 
-## 3. Activity Diagram — Peserta
+## 4. Activity Diagram — Peserta
 
 ```mermaid
 flowchart TD
@@ -120,7 +135,7 @@ flowchart TD
 
 ---
 
-## 4. Activity Diagram — Admin
+## 5. Activity Diagram — Admin
 
 ```mermaid
 flowchart TD
@@ -145,7 +160,7 @@ flowchart TD
 
 ---
 
-## 5. Entity Relationship Diagram (ERD) — Mermaid
+## 6. Entity Relationship Diagram (ERD) — Mermaid
 
 ```mermaid
 erDiagram
@@ -213,7 +228,7 @@ erDiagram
 
 ---
 
-## 6. Class Diagram (Konseptual)
+## 7. Class Diagram (Konseptual)
 
 ```mermaid
 classDiagram
@@ -308,7 +323,7 @@ classDiagram
 
 ---
 
-## 7. Sequence Diagram — Pendaftaran Event (Gratis)
+## 8. Sequence Diagram — Pendaftaran Event (Gratis)
 
 ```mermaid
 sequenceDiagram
@@ -332,7 +347,7 @@ sequenceDiagram
 
 ---
 
-## 8. Sequence Diagram — Pendaftaran Event (Berbayar)
+## 9. Sequence Diagram — Pendaftaran Event (Berbayar)
 
 ```mermaid
 sequenceDiagram
@@ -371,7 +386,7 @@ sequenceDiagram
 
 ---
 
-## 9. Sequence Diagram — Login System
+## 10. Sequence Diagram — Login System
 
 ```mermaid
 sequenceDiagram
@@ -403,7 +418,7 @@ sequenceDiagram
 
 ---
 
-## 10. Deployment Diagram
+## 11. Deployment Diagram
 
 ```mermaid
 graph LR
@@ -433,7 +448,7 @@ graph LR
 
 ---
 
-## 11. Sitemap / Navigation Map
+## 12. Sitemap / Navigation Map
 
 ```mermaid
 graph TD

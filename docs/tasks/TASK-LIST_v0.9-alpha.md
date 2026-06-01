@@ -76,7 +76,7 @@
 
 ---
 
-## 1. Ibnu Rahman Mulmuflihun — CRUD Admin
+## 1. Ibnu Rahman Mulmuflihun — CRUD Admin [Modul: Admin]
 
 ### Kode (Backend + Frontend)
 
@@ -106,7 +106,7 @@
 
 ---
 
-## 2. Atika Sari Ramadhani — CRUD Peserta
+## 2. Atika Sari Ramadhani — CRUD Peserta [Modul: Peserta]
 
 ### Perbaikan Kode yang Sudah Ada
 
@@ -157,7 +157,7 @@
 
 ---
 
-## 3. Ratu Bilqis Febriyani — CRUD Event
+## 3. Ratu Bilqis Febriyani — CRUD Event [Modul: Event & UI/Auth Global]
 
 ### Kode (Sudah Selesai ✅)
 
@@ -196,7 +196,7 @@
 
 ---
 
-## 4. Deandra Putra Yuriansyah (Dean) — CRUD Registrasi
+## 4. Deandra Putra Yuriansyah (Dean) — CRUD Registrasi [Modul: Registrasi]
 
 ### Kode (Sudah Selesai ✅)
 
@@ -227,7 +227,7 @@
 
 ---
 
-## 5. Kira/Novellea — CRUD Pembayaran + Tiket
+## 5. Kira/Novellea — CRUD Pembayaran + Tiket [Modul: Pembayaran & Tiket]
 
 ### CRUD Pembayaran
 
@@ -274,7 +274,7 @@
 
 ---
 
-## 6. Tugas Bersama (Semua Anggota)
+## 6. Tugas Bersama (Semua Anggota) [Modul: Shared & Infrastruktur]
 
 ### Integrasi & Sinkronisasi
 

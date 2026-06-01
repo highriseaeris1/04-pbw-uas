@@ -26,74 +26,7 @@ if (isset($_GET['delete'])) {
 $query = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal DESC");
 ?>
 <?php include_once '../header.php'; ?>
-<style>
-    /* Styling Kartu Tabel */
-    .main-card {
-        background: #ffffff;
-        border-radius: 16px;
-        border: none;
-        box-shadow: 0 4px 24px rgba(0,0,0,0.02);
-        overflow: hidden;
-    }
-    .table thead {
-        background-color: #FFF5F5;
-    }
-    .table th {
-        color: var(--primary-red);
-        font-weight: 600;
-        font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        border-bottom: none;
-    }
-    .table td {
-        font-size: 15px;
-        color: #495057;
-        padding: 16px 12px;
-    }
-    /* Badge Jenis Event Custom */
-    .badge-gratis {
-        background-color: #E8F5E9;
-        color: #2E7D32;
-        font-weight: 600;
-        padding: 6px 12px;
-        border-radius: 8px;
-    }
-    .badge-berbayar {
-        background-color: #EFEBE9;
-        color: #4E342E;
-        font-weight: 600;
-        padding: 6px 12px;
-        border-radius: 8px;
-    }
-    /* Tombol Aksi */
-    .btn-action-edit {
-        background-color: #FFB300;
-        color: white;
-        font-weight: 600;
-        border: none;
-        border-radius: 8px;
-        padding: 6px 14px;
-        transition: all 0.2s;
-    }
-    .btn-action-edit:hover {
-        background-color: #FF9800;
-        color: white;
-    }
-    .btn-action-delete {
-        background-color: var(--primary-red);
-        color: white;
-        font-weight: 600;
-        border: none;
-        border-radius: 8px;
-        padding: 6px 14px;
-        transition: all 0.2s;
-    }
-    .btn-action-delete:hover {
-        background-color: #C62828;
-        color: white;
-    }
-</style>
+
 
 <div class="container mb-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">

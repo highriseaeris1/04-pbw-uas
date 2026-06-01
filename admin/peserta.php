@@ -32,26 +32,32 @@ $data = mysqli_query(
     }
 </style>
 
-<div class="container mt-5">
+<div class="container mb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold m-0" style="letter-spacing: -0.5px;">Data Peserta</h2>
+            <p class="text-muted small m-0">Kelola data peserta event kampus Anda.</p>
+        </div>
+        <a href="tambah_peserta.php" class="btn text-white px-4 py-2.5 fw-bold shadow-sm" style="background-color: #198754; border: none; border-radius: 10px; font-size: 15px;">
+            + Tambah Peserta
+        </a>
+    </div>
 
-    <h2 class="mb-4">Data Peserta</h2>
-
-    <a href="tambah_peserta.php" class="btn btn-success mb-3">
-        + Tambah Peserta
-    </a>
-
-    <table class="table table-bordered table-hover align-middle">
-        <thead class="table-primary">
-            <tr>
-                <th>ID</th>
-                <th>Nama</th>
-                <th>NPM</th>
-                <th>Jurusan</th><!-- 3. Kolom jurusan -->
-                <th>Email</th>
-                <th>No HP</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
+    <div class="card main-card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama</th>
+                            <th>NPM</th>
+                            <th>Jurusan</th>
+                            <th>Email</th>
+                            <th>No HP</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
         <tbody>
             <?php while ($d = mysqli_fetch_array($data)) { ?>
             <tr>
@@ -64,16 +70,19 @@ $data = mysqli_query(
                 <td><?= $d['no_hp'] ?></td>
                 <td>
                     <a href="edit_peserta.php?id=<?= $d['id_peserta'] ?>"
-                       class="btn btn-warning btn-sm">Edit</a>
+                       class="btn-action-edit">Edit</a>
 
                     <a href="hapus_peserta.php?id=<?= $d['id_peserta'] ?>"
-                       class="btn btn-danger btn-sm"
+                       class="btn-action-delete"
                        onclick="return confirm('Yakin hapus data ini?')">Hapus</a>
                 </td>
             </tr>
             <?php } ?>
         </tbody>
-    </table>
+                </table>
+            </div>
+        </div>
+    </div>
 
 </div>
 

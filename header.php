@@ -66,6 +66,75 @@ if (isset($_SESSION['username_admin']) && $is_admin_page):
         color: var(--primary-red) !important;
         font-weight: 600 !important;
     }
+    
+    /* GLOBAL ADMIN TABLE STYLING */
+    .main-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+        overflow: hidden;
+    }
+    .main-card .table thead {
+        background-color: #FFF5F5;
+    }
+    .main-card .table th {
+        color: var(--primary-red);
+        font-weight: 600;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: none;
+    }
+    .main-card .table td {
+        font-size: 15px;
+        color: #495057;
+        padding: 16px 12px;
+        vertical-align: middle;
+    }
+    .btn-action-edit {
+        background-color: #FFB300;
+        color: white;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        transition: all 0.2s;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-action-edit:hover {
+        background-color: #FF9800;
+        color: white;
+    }
+    .btn-action-delete {
+        background-color: var(--primary-red);
+        color: white;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        transition: all 0.2s;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-action-delete:hover {
+        background-color: #C62828;
+        color: white;
+    }
+    /* Badge Status (Success/Warning/Danger/Info) */
+    .badge-status {
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+    .badge-status-success { background-color: #E8F5E9; color: #2E7D32; }
+    .badge-status-warning { background-color: #FFF8E1; color: #F57F17; }
+    .badge-status-danger { background-color: #FFEBEE; color: #C62828; }
+    .badge-status-info { background-color: #E3F2FD; color: #1565C0; }
 </style>
 <nav class="navbar navbar-expand-lg admin-navbar py-3 mb-5">
     <div class="container">

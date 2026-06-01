@@ -139,12 +139,23 @@ $query = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal DESC");
         <a class="navbar-brand text-decoration-none" href="../index.php">
             <span class="logo-dot"></span>Panel Admin Dhikara
         </a>
-        <div class="ms-auto d-flex align-items-center">
-            <a class="btn btn-outline-secondary btn-sm me-3 px-3 fw-semibold" href="../index.php" target="_blank" style="border-radius: 8px; font-size: 13px;">
-                👁️ Pratinjau Beranda
-            </a>
-            <span class="me-3 small text-secondary fw-medium">Login sebagai: <strong class="text-dark"><?= htmlspecialchars($_SESSION['nama_admin']); ?></strong></span>
-            <a class="btn btn-outline-danger btn-sm px-3 fw-semibold" href="../logout.php" style="border-radius: 8px; font-size: 13px;">Logout</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar" aria-controls="adminNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="adminNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-4">
+                <li class="nav-item"><a class="nav-link text-dark fw-medium" href="dashboard.php">Kelola Event</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-medium" href="peserta.php">Data Peserta</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-medium" href="kelola_registrasi.php">Registrasi</a></li>
+                <li class="nav-item"><a class="nav-link text-dark fw-medium" href="kelola_pembayaran.php">Pembayaran</a></li>
+            </ul>
+            <div class="d-flex align-items-center mt-3 mt-lg-0">
+                <a class="btn btn-outline-secondary btn-sm me-3 px-3 fw-semibold" href="../index.php" target="_blank" style="border-radius: 8px; font-size: 13px;">
+                    👁️ Pratinjau Beranda
+                </a>
+                <span class="me-3 small text-secondary fw-medium">Login sebagai: <strong class="text-dark"><?= htmlspecialchars($_SESSION['nama_admin']); ?></strong></span>
+                <a class="btn btn-outline-danger btn-sm px-3 fw-semibold" href="../logout.php" style="border-radius: 8px; font-size: 13px;">Logout</a>
+            </div>
         </div>
     </div>
 </nav>

@@ -34,7 +34,7 @@ if (isset($_POST['login'])) {
             $_SESSION['id_peserta']   = $data_peserta['id_peserta'];
             $_SESSION['nama_peserta'] = $data_peserta['nama'];
             
-            // Langsung masuk ke beranda luar (index.php) untuk lihat event
+            // SEKARANG DIUBAH: Langsung masuk ke beranda luar (index.php) untuk lihat event
             echo "<script>alert('Login Peserta Berhasil!'); window.location='index.php';</script>";
             exit();
         }
@@ -58,7 +58,7 @@ include_once __DIR__ . '/header.php';
 
         <form action="" method="POST">
             <div class="mb-3">
-                <label class="form-label small fw-bold text-secondary">Email / NPM / Username</label>
+                <label class="form-label small fw-bold text-secondary">Email / NPM / Username Admin</label>
                 <input type="text" name="email_atau_username" class="form-control py-2" placeholder="Masukkan akun Anda" required style="border-radius: 8px;">
             </div>
             <div class="mb-4">

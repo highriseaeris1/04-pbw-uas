@@ -153,11 +153,12 @@
 - **Mekanisme:** Manual upload bukti pembayaran
 - **Halaman pembayaran ditolak** harus didesain (catatan dosen)
 
-### Modul Terkait: Tiket Masuk
+### Modul Terkait: Tiket Masuk & Export Laporan
 
 - **Tabel DB:** `tiket_masuk` (id_tiket, id_registrasi, kode_tiket, status_tiket)
 - Auto-generate kode tiket setelah pembayaran `Lunas`
 - Fitur download/cetak tiket PDF
+- Fitur Export Laporan (PDF & Excel) untuk Admin
 
 ---
 
@@ -180,11 +181,11 @@
 ## Peta File per Anggota
 
 ```
-Ibnu (CRUD Admin):
-├── admin/kelola_admin.php     [BELUM ADA]
-├── admin/tambah_admin.php     [BELUM ADA]
-├── admin/edit_admin.php       [BELUM ADA]
-└── admin/hapus_admin.php      [BELUM ADA]
+Ibnu Rahman (CRUD Admin):
+├── admin/kelola_admin.php     [SELESAI ✅]
+├── admin/tambah_admin.php     [SELESAI ✅]
+├── admin/edit_admin.php       [SELESAI ✅]
+└── admin/hapus_admin.php      [SELESAI ✅]
 
 Atika (CRUD Peserta):
 ├── admin/peserta.php          [ADA - PERLU PERBAIKAN]
@@ -208,10 +209,12 @@ Dean (CRUD Registrasi):
 ├── admin/kelola_registrasi.php      [SELESAI ✅]
 └── peserta/dashboard-peserta.php    [SELESAI ✅]
 
-Kira/Novellea (CRUD Pembayaran):
+Kira/Novellea (CRUD Pembayaran, Tiket, & Export Laporan):
 ├── peserta/pembayaran.php           [SELESAI ✅]
 ├── peserta/cetak_tiket.php          [SELESAI ✅]
 ├── admin/kelola_pembayaran.php      [SELESAI ✅]
+├── admin/export_pdf.php             [SELESAI ✅]
+├── admin/export_excel.php           [SELESAI ✅]
 ├── koneksi.php                      [SELESAI ✅]
 ├── logout.php                       [SELESAI ✅]
 └── peserta/dashboard.php            [SELESAI ✅]

@@ -8,7 +8,7 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/../koneksi.php';
 
 // require the fpdf library file to generate the pdf document
-require_once __DIR__ . '/../libs/fpdf.php';
+require_once __DIR__ . '/../libs/pdf/fpdf.php';
 
 // redirect the user to the login page if they are not logged in as a participant
 if (!isset($_SESSION['id_peserta'])) {

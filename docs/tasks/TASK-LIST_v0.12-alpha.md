@@ -19,6 +19,8 @@
 | **v0.8-alpha** | **2026-06-01** | Kira/Novellea: Implementasi CRUD Pembayaran, upload bukti bayar, auto-generate tiket, manajemen folder media |
 | **v0.9-alpha** | **2026-06-01** | Kira/Novellea: Update seed database untuk user default dan perbaikan hash password |
 | **v0.10-alpha**| **2026-06-01** | Kira/Novellea: Sinkronisasi akhir penandaan modul di dokumen dan perbaikan status task list |
+| **v0.11-alpha**| **2026-06-01** | Kira/Novellea: Implementasi cetak tiket PDF dan pemisahan FPDF ke `libs/` |
+| **v0.12-alpha**| **2026-06-01** | Kira/Novellea: Pemindahan FPDF ke `libs/pdf/` dan pembaruan dokumen referensi |
 
 ---
 
@@ -336,4 +338,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.11-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.13-alpha.md`).*

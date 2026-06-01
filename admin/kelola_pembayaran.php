@@ -109,24 +109,32 @@ $query = mysqli_query($conn, "
     }
 </style>
 <div class="container my-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="fw-bold text-dark">Kelola Pembayaran Peserta</h3>
-        <a href="dashboard.php" class="btn btn-outline-secondary">Kembali ke Dashboard</a>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Pembayaran Peserta</h2>
+            <p class="text-muted small m-0">Verifikasi bukti pembayaran yang diunggah peserta.</p>
+            <div class="mt-3 gap-2 d-flex flex-wrap">
+                <a href="dashboard.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Event</a>
+                <a href="peserta.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Data Peserta</a>
+                <a href="kelola_registrasi.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Registrasi</a>
+                <a href="kelola_pembayaran.php" class="btn btn-outline-dark btn-sm fw-semibold" style="border-radius: 8px;">Kelola Pembayaran</a>
+                <a href="kelola_admin.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Admin</a>
+            </div>
+        </div>
     </div>
 
-    <div class="card main-card">
-        <div class="card-body p-0">
-            <div class="table-responsive">
+    <div class="card main-card p-2">
+        <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead>
                         <tr>
-                            <th class="p-3 text-center">No</th>
-                            <th class="p-3">Nama Peserta</th>
-                            <th class="p-3">Event & Harga</th>
-                            <th class="p-3">Waktu Transfer</th>
-                            <th class="p-3 text-center">Bukti Transfer</th>
-                            <th class="p-3 text-center">Status</th>
-                            <th class="p-3 text-center">Aksi</th>
+                            <th class="ps-3 py-3 text-center">No</th>
+                            <th  >Nama Peserta</th>
+                            <th  >Event & Harga</th>
+                            <th  >Waktu Transfer</th>
+                            <th class="text-center">Bukti Transfer</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
                 <tbody>
@@ -136,19 +144,19 @@ $query = mysqli_query($conn, "
                         while ($row = mysqli_fetch_assoc($query)) {
                     ?>
                     <tr>
-                        <td class="p-3 text-center"><?= $no++; ?></td>
-                        <td class="p-3 fw-semibold"><?= htmlspecialchars($row['nama_peserta']); ?></td>
-                        <td class="p-3">
+                        <td class="fw-bold text-dark ps-3 text-center"><?= $no++; ?></td>
+                        <td class="fw-semibold"><?= htmlspecialchars($row['nama_peserta']); ?></td>
+                        <td  >
                             <span class="fw-bold"><?= htmlspecialchars($row['nama_event']); ?></span><br>
                             <small class="text-muted">Rp <?= number_format($row['harga'], 0, ',', '.'); ?></small>
                         </td>
-                        <td class="p-3 small text-muted"><?= date('d M Y, H:i', strtotime($row['tanggal_bayar'])); ?></td>
-                        <td class="p-3 text-center">
+                        <td class="small text-muted"><?= date('d M Y, H:i', strtotime($row['tanggal_bayar'])); ?></td>
+                        <td class="text-center">
                             <a href="../uploads/payments/<?= htmlspecialchars($row['bukti_pembayaran']); ?>" target="_blank" class="btn btn-sm btn-outline-primary">
                                 Lihat Bukti
                             </a>
                         </td>
-                        <td class="p-3 text-center">
+                        <td class="text-center">
                             <?php 
                             // novellea: explicit if-else for status badges directly indicating the payment status.
                             if ($row['status_pembayaran'] === 'Lunas') {
@@ -160,12 +168,12 @@ $query = mysqli_query($conn, "
                             }
                             ?>
                         </td>
-                        <td class="p-3 text-center">
+                        <td class="text-center">
                             <?php if ($row['status_pembayaran'] === 'Pending') { ?>
-                                <a href="?approve=<?= $row['id_pembayaran']; ?>" class="btn-action-edit me-1" onclick="return confirm('Validasi dan terbitkan tiket untuk peserta ini?');">Setujui</a>
-                                <a href="?reject=<?= $row['id_pembayaran']; ?>" class="btn-action-delete me-1" onclick="return confirm('Tolak bukti pembayaran ini?');">Tolak</a>
+                                <a href="?approve=<?= $row['id_pembayaran']; ?>" class="btn btn-action-edit btn-sm me-1 text-decoration-none" onclick="return confirm('Validasi dan terbitkan tiket untuk peserta ini?');">Setujui</a>
+                                <a href="?reject=<?= $row['id_pembayaran']; ?>" class="btn btn-action-delete btn-sm me-1 text-decoration-none" onclick="return confirm('Tolak bukti pembayaran ini?');">Tolak</a>
                             <?php } ?>
-                            <a href="?delete=<?= $row['id_pembayaran']; ?>" class="btn-action-delete" onclick="return confirm('Yakin mau hapus data pembayaran ini?');">Hapus</a>
+                            <a href="?delete=<?= $row['id_pembayaran']; ?>" class="btn btn-action-delete btn-sm text-decoration-none" onclick="return confirm('Yakin mau hapus data pembayaran ini?');">Hapus</a>
                         </td>
                     </tr>
                     <?php 
@@ -182,5 +190,5 @@ $query = mysqli_query($conn, "
         </div>
     </div>
 </div>
-</body>
-</html>
+
+<?php include_once '../footer.php'; ?>

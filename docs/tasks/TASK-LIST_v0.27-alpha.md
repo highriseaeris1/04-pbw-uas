@@ -29,6 +29,12 @@
 | **v0.18-alpha**| **2026-06-01** | Kira/Novellea: Pemulihan akses menu navigasi admin ke CRUD Peserta pada dashboard |
 | **v0.20-alpha**| **2026-06-01** | Kira/Novellea: Pemusatan desain Admin Navbar tanpa membuat file baru, cukup modifikasi header.php secara dinamis |
 | **v0.21-alpha**| **2026-06-01** | Kira/Novellea: Penyeragaman *style* UI tabel admin (premium layout) secara global melalui header.php |
+| **v0.22-alpha**| **2026-06-01** | Bersama: Merge fitur CRUD Admin oleh Ibnu ke struktur v0.21 dengan resolusi anomali *history* |
+| **v0.23-alpha**| **2026-06-01** | Bersama: Bugfix *undefined function sanitize* pada CRUD Admin (edit & tambah admin) |
+| **v0.24-alpha**| **2026-06-01** | Kira/Novellea: Restrukturisasi UI navigasi Admin (menghapus Admin Navbar dari header dan memindahkannya menjadi *inline buttons* di tiap modul) |
+| **v0.25-alpha**| **2026-06-01** | Kira/Novellea: Refactoring UI form (*tambah/edit*) untuk seluruh entitas agar seragam dengan desain `.form-card` pada *Kelola Admin*, penyelarasan ukuran/warna tombol aksi, dan perbaikan margin kontainer halaman Admin. |
+| **v0.26-alpha**| **2026-06-01** | Kira/Novellea: Bugfix inkonsistensi warna dan dimensi (padding `py-2.5` diubah ke `py-2`) pada seluruh tombol aksi utama (Tambah & Export) agar mengacu penuh pada warna branding merah (`#E53935`). |
+| **v0.27-alpha**| **2026-06-01** | Kira/Novellea: Standarisasi ukuran dan layout komponen tabel Admin (Kelola Registrasi & Pembayaran) agar dimensinya setara dengan Kelola Event, dan injeksi *footer* global ke seluruh halaman Admin. |
 
 ---
 
@@ -346,4 +352,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.22-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.28-alpha.md`).*

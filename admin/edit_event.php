@@ -3,28 +3,29 @@
 if (session_status() == PHP_SESSION_NONE) { 
     session_start(); 
 }
-include_once __DIR__ . '/../koneksi.php'; // Mundur satu folder untuk mengambil koneksi database
+include_once __DIR__ . '/../koneksi.php';
 
-// Proteksi halaman: Jika bukan admin, tendang kembali ke halaman login
+// Proteksi halaman
 if (!isset($_SESSION['username_admin'])) { 
     header("Location: ../login.php"); 
     exit(); 
 }
 
-// Mengambil ID event yang akan diedit dari URL
-$id_event = isset($_GET['id']) ? intval($_GET['id']) : 0;
-
-// Query untuk mengambil data lama event tersebut dari database
-$query = mysqli_query($conn, "SELECT * FROM event WHERE id_event = '$id_event'");
-$data = mysqli_fetch_assoc($query);
-
-// Jika data event tidak ditemukan di database, kembalikan ke dashboard
-if (!$data) {
-    echo "<script>alert('Data event tidak ditemukan!'); window.location='dashboard.php';</script>";
+// Periksa parameter ID event dari URL
+if (!isset($_GET['id'])) {
+    header("Location: dashboard.php");
     exit();
 }
 
-// Proses Logika ketika tombol "Update Event" diklik
+$id_event = intval($_GET['id']);
+$query = mysqli_query($conn, "SELECT * FROM event WHERE id_event = '$id_event'");
+if (mysqli_num_rows($query) == 0) {
+    echo "<script>alert('Event tidak ditemukan!'); window.location='dashboard.php';</script>";
+    exit();
+}
+$data = mysqli_fetch_assoc($query);
+
+// Proses Update Event
 if (isset($_POST['update_event'])) {
     $nama_event  = mysqli_real_escape_string($conn, $_POST['nama_event']);
     $tanggal     = $_POST['tanggal'];
@@ -64,15 +65,15 @@ if (isset($_POST['update_event'])) {
                                 kuota='$kuota', 
                                 deskripsi='$deskripsi', 
                                 jenis_event='$jenis_event', 
-                                harga='$harga', 
-                                gambar_event='$nama_gambar_baru' 
+                                harga='$harga',
+                                gambar_event='$nama_gambar_baru'
                              WHERE id_event='$id_event'";
         } else {
             echo "<script>alert('Ekstensi gambar wajib PNG, JPG, atau JPEG.'); window.location='edit_event.php?id=$id_event';</script>";
             exit();
         }
     } else {
-        // Query update data tanpa mengubah gambar yang sudah ada
+        // Jika admin tidak memilih gambar baru, abaikan kolom gambar_event (tetap gunakan data lama)
         $query_update = "UPDATE event SET 
                             nama_event='$nama_event', 
                             tanggal='$tanggal', 
@@ -93,96 +94,90 @@ if (isset($_POST['update_event'])) {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Event - Panel Admin</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-    <style>
-        body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; }
-        .form-card { background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: none; }
-        .btn-dhikara-update { background-color: #FFB300; border: none; color: white; font-weight: 600; border-radius: 8px; }
-        .btn-dhikara-update:hover { background-color: #ff8f00; color: white; }
-    </style>
-</head>
-<body class="py-5">
 
-<div class="container" style="max-width: 750px;">
-    <div class="mb-3">
-        <a href="dashboard.php" class="text-decoration-none text-secondary small fw-bold">← Batal & Kembali</a>
-    </div>
+<?php include_once '../header.php'; ?>
+<style>
+    .form-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+    }
+</style>
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card form-card p-5">
+                <h2 class="fw-bold mb-2" style="color: #E53935; letter-spacing: -0.5px;">Edit Event</h2>
+                <p class="text-muted small mb-4">Perbarui informasi detail mengenai event operasional</p>
 
-    <div class="card form-card p-4 p-md-5">
-        <div class="mb-4">
-            <h3 class="fw-bold text-dark mb-1">Edit Event</h3>
-            <p class="text-muted small">Perbarui data informasi event pada form di bawah ini</p>
-            <hr class="text-muted">
+                <form action="" method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary mb-2">NAMA EVENT <span style="color: #E53935;">*</span></label>
+                        <input type="text" name="nama_event" class="form-control py-2" value="<?= htmlspecialchars($data['nama_event']); ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">TANGGAL PELAKSANAAN <span style="color: #E53935;">*</span></label>
+                            <input type="date" name="tanggal" class="form-control py-2" value="<?= $data['tanggal']; ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">WAKTU / JAM MULAI <span style="color: #E53935;">*</span></label>
+                            <input type="time" name="waktu" class="form-control py-2" value="<?= $data['waktu']; ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold text-secondary mb-2">LOKASI / TEMPAT KEGIATAN <span style="color: #E53935;">*</span></label>
+                            <input type="text" name="lokasi" class="form-control py-2" value="<?= htmlspecialchars($data['lokasi']); ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold text-secondary mb-2">KUOTA PESERTA <span style="color: #E53935;">*</span></label>
+                            <input type="number" name="kuota" class="form-control py-2" min="1" value="<?= $data['kuota']; ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">JENIS TIKET EVENT <span style="color: #E53935;">*</span></label>
+                            <select name="jenis_event" class="form-select py-2" required style="border-radius: 8px; border: 1px solid #ddd;">
+                                <option value="Gratis" <?= ($data['jenis_event'] == 'Gratis') ? 'selected' : ''; ?>>Gratis</option>
+                                <option value="Berbayar" <?= ($data['jenis_event'] == 'Berbayar') ? 'selected' : ''; ?>>Berbayar</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">HARGA TIKET (ISI 0 JIKA GRATIS) <span style="color: #E53935;">*</span></label>
+                            <input type="number" name="harga" class="form-control py-2" min="0" value="<?= $data['harga']; ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary mb-2">DESKRIPSI LENGKAP EVENT <span style="color: #E53935;">*</span></label>
+                        <textarea name="deskripsi" class="form-control py-2" rows="4" required style="border-radius: 8px; border: 1px solid #ddd;"><?= htmlspecialchars($data['deskripsi']); ?></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary mb-2">GAMBAR SAAT INI</label>
+                        <div class="mb-2">
+                            <img src="../uploads/<?= htmlspecialchars($data['gambar_event']); ?>" alt="Banner Saat Ini" style="max-height: 150px; border-radius: 8px; object-fit: cover;">
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label fw-semibold text-secondary mb-2">GANTI GAMBAR BANNER (Opsional)</label>
+                        <input type="file" name="gambar_event" class="form-control py-2" style="border-radius: 8px; border: 1px solid #ddd;">
+                        <div class="form-text text-muted small mt-1">Kosongkan kolom ini jika tidak ingin mengubah gambar. Format disarankan: JPG, JPEG, atau PNG.</div>
+                    </div>
+
+                    <div class="d-flex gap-3 pt-3">
+                        <button type="submit" name="update_event" class="btn px-5 fw-bold" style="background-color: #FFB300; color: white; border: none; border-radius: 8px;">Simpan Perubahan</button>
+                        <a href="dashboard.php" class="btn btn-outline-secondary px-5 fw-bold" style="border-radius: 8px;">Batal</a>
+                    </div>
+                </form>
+            </div>
         </div>
-
-        <form action="" method="POST" enctype="multipart/form-data">
-            
-            <div class="mb-3">
-                <label class="form-label fw-semibold text-secondary small">NAMA EVENT</label>
-                <input type="text" name="nama_event" class="form-control py-2" value="<?= htmlspecialchars($data['nama_event']); ?>" required style="border-radius: 8px;">
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold text-secondary small">TANGGAL PELAKSANAAN</label>
-                    <input type="date" name="tanggal" class="form-control py-2" value="<?= $data['tanggal']; ?>" required style="border-radius: 8px;">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold text-secondary small">WAKTU / JAM MULAI</label>
-                    <input type="time" name="waktu" class="form-control py-2" value="<?= date('H:i', strtotime($data['waktu'])); ?>" required style="border-radius: 8px;">
-                </div>
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-md-8">
-                    <label class="form-label fw-semibold text-secondary small">LOKASI / TEMPAT KEGIATAN</label>
-                    <input type="text" name="lokasi" class="form-control py-2" value="<?= htmlspecialchars($data['lokasi']); ?>" required style="border-radius: 8px;">
-                </div>
-                <div class="col-md-4">
-                    <label class="form-label fw-semibold text-secondary small">KUOTA PESERTA (KURSI)</label>
-                    <input type="number" name="kuota" class="form-control py-2" value="<?= $data['kuota']; ?>" min="1" required style="border-radius: 8px;">
-                </div>
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold text-secondary small">JENIS TIKET EVENT</label>
-                    <select name="jenis_event" class="form-select py-2" required style="border-radius: 8px;">
-                        <option value="Gratis" <?= $data['jenis_event'] == 'Gratis' ? 'selected' : ''; ?>>Gratis</option>
-                        <option value="Berbayar" <?= $data['jenis_event'] == 'Berbayar' ? 'selected' : ''; ?>>Berbayar</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold text-secondary small">HARGA TIKET</label>
-                    <input type="number" name="harga" class="form-control py-2" value="<?= $data['harga']; ?>" min="0" required style="border-radius: 8px;">
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label fw-semibold text-secondary small">DESKRIPSI LENGKAP EVENT</label>
-                <textarea name="deskripsi" class="form-control" rows="5" required style="border-radius: 8px;"><?= htmlspecialchars($data['deskripsi']); ?></textarea>
-            </div>
-
-            <div class="mb-4">
-                <label class="form-label fw-semibold text-secondary small">GANTI BANNER / GAMBAR EVENT</label>
-                <input type="file" name="gambar_event" class="form-control py-2" style="border-radius: 8px;">
-                <div class="form-text text-muted small mt-1">
-                    *Biarkan kosong jika tidak ingin mengubah banner utama.<br>
-                    <strong>Banner saat ini:</strong> <?= $data['gambar_event']; ?>
-                </div>
-            </div>
-
-            <button type="submit" name="update_event" class="btn btn-dhikara-update w-100 py-3 text-uppercase tracking-wider">Update Data Event</button>
-        </form>
     </div>
 </div>
-
-</body>
-</html>
+<?php include_once '../footer.php'; ?>

@@ -29,6 +29,12 @@
 | **v0.18-alpha**| **2026-06-01** | Kira/Novellea: Pemulihan akses menu navigasi admin ke CRUD Peserta pada dashboard |
 | **v0.20-alpha**| **2026-06-01** | Kira/Novellea: Pemusatan desain Admin Navbar tanpa membuat file baru, cukup modifikasi header.php secara dinamis |
 | **v0.21-alpha**| **2026-06-01** | Kira/Novellea: Penyeragaman *style* UI tabel admin (premium layout) secara global melalui header.php |
+| **v0.22-alpha**| **2026-06-01** | Bersama: Merge fitur CRUD Admin oleh Ibnu ke struktur v0.21 dengan resolusi anomali *history* |
+| **v0.23-alpha**| **2026-06-01** | Bersama: Bugfix *undefined function sanitize* pada CRUD Admin (edit & tambah admin) |
+| **v0.24-alpha**| **2026-06-01** | Kira/Novellea: Restrukturisasi UI navigasi Admin (menghapus Admin Navbar dari header dan memindahkannya menjadi *inline buttons* di tiap modul) |
+| **v0.25-alpha**| **2026-06-01** | Kira/Novellea: Refactoring UI form (*tambah/edit*) untuk seluruh entitas agar seragam dengan desain `.form-card` pada *Kelola Admin*, penyelarasan ukuran/warna tombol aksi, dan perbaikan margin kontainer halaman Admin. |
+| **v0.26-alpha**| **2026-06-01** | Kira/Novellea: Bugfix inkonsistensi warna dan dimensi (padding `py-2.5` diubah ke `py-2`) pada seluruh tombol aksi utama (Tambah & Export) agar mengacu penuh pada warna branding merah (`#E53935`). |
+| **v0.27-alpha**| **2026-06-01** | Kira/Novellea: Standarisasi ukuran dan layout komponen tabel Admin (Kelola Registrasi & Pembayaran) agar dimensinya setara dengan Kelola Event, dan injeksi *footer* global ke seluruh halaman Admin. |
 
 ---
 
@@ -65,12 +71,7 @@
 | CRUD Pembayaran | `peserta/pembayaran.php`, `admin/kelola_pembayaran.php` | ✅ Berfungsi |
 | Halaman Pembayaran Ditolak | `peserta/pembayaran.php` | ✅ Berfungsi |
 | Tiket Masuk (generate) | `peserta/dashboard-peserta.php`, `admin/kelola_pembayaran.php` | ✅ Berfungsi |
-
-### ❌ Belum Diimplementasikan
-
-| Fitur | Prioritas |
-|---|---|
-| CRUD Admin (Ibnu) | 🔴 TINGGI |
+| CRUD Admin | `admin/kelola_admin.php`, dll | ✅ Berfungsi |
 
 | Filter & Pencarian Event | 🟢 RENDAH |
 | Dashboard Rekapitulasi Admin | 🟡 SEDANG |
@@ -91,29 +92,29 @@
 
 ### Kode (Backend + Frontend)
 
-- `[ ]` Buat file `admin/kelola_admin.php` — Halaman daftar admin (tabel + tombol aksi)
-- `[ ]` Buat file `admin/tambah_admin.php` — Form: username, password, nama_admin
-  - `[ ]` Gunakan `password_hash()` untuk enkripsi password
-  - `[ ]` Validasi username unik
-- `[ ]` Buat file `admin/edit_admin.php` — Form edit (pre-filled data lama)
-  - `[ ]` Opsi: bisa ganti password atau biarkan kosong
-- `[ ]` Buat file `admin/hapus_admin.php` — Proses hapus + konfirmasi JS
-- `[ ]` Semua file harus pakai `$conn` (bukan `$koneksi`)
-- `[ ]` Semua file harus punya proteksi `$_SESSION['username_admin']`
-- `[ ]` Styling konsisten dengan Bootstrap 5.3 + Poppins font
+- `[x]` Buat file `admin/kelola_admin.php` — Halaman daftar admin (tabel + tombol aksi)
+- `[x]` Buat file `admin/tambah_admin.php` — Form: username, password, nama_admin
+  - `[x]` Gunakan `password_hash()` untuk enkripsi password
+  - `[x]` Validasi username unik
+- `[x]` Buat file `admin/edit_admin.php` — Form edit (pre-filled data lama)
+  - `[x]` Opsi: bisa ganti password atau biarkan kosong
+- `[x]` Buat file `admin/hapus_admin.php` — Proses hapus + konfirmasi JS
+- `[x]` Semua file harus pakai `$conn` (bukan `$koneksi`)
+- `[x]` Semua file harus punya proteksi `$_SESSION['username_admin']`
+- `[x]` Styling konsisten dengan Bootstrap 5.3 + Poppins font
 
 ### Navigasi & Integrasi
 
-- `[ ]` Tambahkan link "Kelola Admin" di navbar admin (`admin/dashboard.php`)
-- `[ ]` Pastikan semua include pakai `__DIR__ . '/../koneksi.php'`
+- `[x]` Tambahkan link "Kelola Admin" di navbar admin (`admin/dashboard.php`)
+- `[x]` Pastikan semua include pakai `__DIR__ . '/../koneksi.php'`
 
 ### Testing
 
-- `[ ]` Test Create: Tambah admin baru, pastikan password ter-hash
-- `[ ]` Test Read: Daftar admin tampil dengan benar
-- `[ ]` Test Update: Edit admin, pastikan data berubah
-- `[ ]` Test Delete: Hapus admin, pastikan terhapus dari DB
-- `[ ]` Test Login: Admin baru bisa login dengan password yang benar
+- `[x]` Test Create: Tambah admin baru, pastikan password ter-hash
+- `[x]` Test Read: Daftar admin tampil dengan benar
+- `[x]` Test Update: Edit admin, pastikan data berubah
+- `[x]` Test Delete: Hapus admin, pastikan terhapus dari DB
+- `[x]` Test Login: Admin baru bisa login dengan password yang benar
 
 ---
 
@@ -332,12 +333,12 @@
 
 | Prioritas | Task | Penanggung Jawab |
 |---|---|---|
-| 🔴 P0 | Fix inkonsistensi kode (tabel, variabel) | Semua |
-| 🔴 P0 | CRUD Admin selesai | Ibnu |
-| 🔴 P0 | CRUD Peserta diperbaiki | Atika |
+| 🔴 P0 | Fix inkonsistensi kode (tabel, variabel) | ✅ Selesai |
+| 🔴 P0 | CRUD Admin selesai | ✅ Selesai |
+| 🔴 P0 | CRUD Peserta diperbaiki | ✅ Selesai |
 | 🔴 P0 | CRUD Pembayaran selesai | ✅ Selesai |
 | 🔴 P0 | Tiket Masuk selesai | ✅ Selesai |
-| 🟡 P1 | Navigasi admin panel lengkap | Ratu |
+| 🟡 P1 | Navigasi admin panel lengkap | ✅ Selesai |
 | 🟡 P1 | Dashboard rekapitulasi | Ratu |
 | 🟡 P1 | Halaman pembayaran ditolak | ✅ Selesai |
 | 🟢 P2 | Export PDF/Excel | ✅ Selesai |
@@ -346,4 +347,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.22-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.28-alpha.md`).*

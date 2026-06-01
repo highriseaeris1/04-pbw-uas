@@ -16,6 +16,7 @@
 | **v0.5-alpha** | **2026-06-01** | Kira/Novellea: Update Task List berdasarkan hasil recheck inkonsistensi kode vs dokumen |
 | **v0.6-alpha** | **2026-06-01** | Kira/Novellea: Penyederhanaan layout dan pengelompokan (grouping) pada Use Case Diagram agar lebih mudah dibaca |
 | **v0.7-alpha** | **2026-06-01** | Kira/Novellea: Penyelesaian inkonsistensi nama tabel, kolom, `$conn`, base_url, dan login bypass |
+| **v0.8-alpha** | **2026-06-01** | Kira/Novellea: Implementasi CRUD Pembayaran, upload bukti bayar, auto-generate tiket, manajemen folder media |
 
 ---
 
@@ -55,9 +56,9 @@
 | Fitur | Prioritas |
 |---|---|
 | CRUD Admin (Ibnu) | 🔴 TINGGI |
-| CRUD Pembayaran (Kira/Novellea) | 🔴 TINGGI |
-| Halaman Pembayaran Ditolak | 🟡 SEDANG |
-| Tiket Masuk (generate + PDF) | 🟡 SEDANG |
+| CRUD Pembayaran (Kira/Novellea) | ✅ Berfungsi |
+| Halaman Pembayaran Ditolak | ✅ Berfungsi |
+| Tiket Masuk (generate) | ✅ Berfungsi |
 | Filter & Pencarian Event | 🟢 RENDAH |
 | Export Laporan PDF/Excel | 🟢 RENDAH |
 | Dashboard Rekapitulasi Admin | 🟡 SEDANG |
@@ -177,7 +178,7 @@
 - `[x]` Fix `detail_event.php`: Sinkronkan nama tabel `pendaftaran` → `registrasi`
 - `[x]` **Penting (Perbaikan Logika):** Di `detail_event.php`, ubah insert registrasi untuk event berbayar dari status "Pending" menjadi "Menunggu Pembayaran" (sesuai UML terbaru).
 - `[ ]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
-- `[ ]` **Penting (Manajemen Media):** Ubah semua path upload gambar di `tambah_event.php`, `edit_event.php`, `index.php`, dan `detail_event.php` dari folder `uploads/` menjadi `uploads/events/` agar tidak tercampur dengan bukti pembayaran. Pindahkan juga gambar *default* jika ada.
+- `[x]` **Penting (Manajemen Media):** Ubah semua path upload gambar di `tambah_event.php`, `edit_event.php`, `index.php`, dan `detail_event.php` dari folder `uploads/` menjadi `uploads/events/` agar tidak tercampur dengan bukti pembayaran. Pindahkan juga gambar *default* jika ada.
 
 ### Tambahan & Polish
 
@@ -229,31 +230,31 @@
 
 ### CRUD Pembayaran
 
-- `[ ]` Buat `peserta/pembayaran.php`:
-  - `[ ]` Tampilkan daftar event yang statusnya "Menunggu Pembayaran"
-  - `[ ]` Form upload bukti pembayaran (gambar)
-  - `[ ]` **Penting (Manajemen Media):** Gunakan `move_uploaded_file()` untuk menyimpan gambar ke folder `uploads/payments/` dengan format nama unik seperti `bukti_{id_registrasi}_{timestamp}.jpg`
-  - `[ ]` INSERT ke tabel `pembayaran` (status: "Pending")
-  - `[ ]` Tampilkan status pembayaran peserta
+- `[x]` Buat `peserta/pembayaran.php`:
+  - `[x]` Tampilkan daftar event yang statusnya "Menunggu Pembayaran"
+  - `[x]` Form upload bukti pembayaran (gambar)
+  - `[x]` **Penting (Manajemen Media):** Gunakan `move_uploaded_file()` untuk menyimpan gambar ke folder `uploads/payments/` dengan format nama unik seperti `bukti_{id_registrasi}_{timestamp}.jpg`
+  - `[x]` INSERT ke tabel `pembayaran` (status: "Pending")
+  - `[x]` Tampilkan status pembayaran peserta
 
-- `[ ]` Buat `admin/kelola_pembayaran.php`:
-  - `[ ]` Tabel semua pembayaran (JOIN registrasi + peserta + event)
-  - `[ ]` Tombol Validasi (status pembayaran → "Lunas", status registrasi → "Disetujui")
-  - `[ ]` **Penting:** Saat validasi, simpan `$_SESSION['id_admin']` ke kolom `id_admin` di tabel `pembayaran` sebagai tracking siapa yang memvalidasi
-  - `[ ]` Tombol Tolak (status pembayaran → "Ditolak", status registrasi → "Pembayaran Ditolak")
-  - `[ ]` Tombol Hapus data pembayaran
-  - `[ ]` Tampilkan bukti pembayaran (gambar preview)
+- `[x]` Buat `admin/kelola_pembayaran.php`:
+  - `[x]` Tabel semua pembayaran (JOIN registrasi + peserta + event)
+  - `[x]` Tombol Validasi (status pembayaran → "Lunas", status registrasi → "Disetujui")
+  - `[x]` **Penting:** Saat validasi, simpan `$_SESSION['id_admin']` ke kolom `id_admin` di tabel `pembayaran` sebagai tracking siapa yang memvalidasi
+  - `[x]` Tombol Tolak (status pembayaran → "Ditolak", status registrasi → "Pembayaran Ditolak")
+  - `[x]` Tombol Hapus data pembayaran
+  - `[x]` Tampilkan bukti pembayaran (gambar preview)
 
-- `[ ]` Buat halaman pembayaran ditolak (catatan dosen):
-  - `[ ]` Informasi alasan penolakan
-  - `[ ]` Opsi upload ulang bukti pembayaran
+- `[x]` Buat halaman pembayaran ditolak (catatan dosen):
+  - `[x]` Informasi alasan penolakan
+  - `[x]` Opsi upload ulang bukti pembayaran
 
 ### Tiket Masuk
 
-- `[ ]` Auto-generate `kode_tiket` saat pembayaran "Lunas" atau event "Gratis"
-  - `[ ]` Format: `TKT-{id_event}-{id_peserta}-{random}`
-- `[ ]` INSERT ke tabel `tiket_masuk` (status: "Aktif")
-- `[ ]` Tampilkan tiket di `peserta/dashboard-peserta.php`
+- `[x]` Auto-generate `kode_tiket` saat pembayaran "Lunas" atau event "Gratis"
+  - `[x]` Format: `TKT-{id_event}-{id_peserta}-{random}`
+- `[x]` INSERT ke tabel `tiket_masuk` (status: "Aktif")
+- `[x]` Tampilkan tiket di `peserta/dashboard-peserta.php`
 - `[ ]` Fitur cetak/download tiket PDF (opsional, menggunakan FPDF/TCPDF)
 
 ### Infrastruktur & Shared
@@ -322,8 +323,8 @@
 | 🔴 P0 | Fix inkonsistensi kode (tabel, variabel) | Semua |
 | 🔴 P0 | CRUD Admin selesai | Ibnu |
 | 🔴 P0 | CRUD Peserta diperbaiki | Atika |
-| 🔴 P0 | CRUD Pembayaran selesai | Kira/Novellea |
-| 🔴 P0 | Tiket Masuk selesai | Kira/Novellea |
+| 🔴 P0 | CRUD Pembayaran selesai | ✅ Selesai |
+| 🔴 P0 | Tiket Masuk selesai | ✅ Selesai |
 | 🟡 P1 | Navigasi admin panel lengkap | Ratu |
 | 🟡 P1 | Dashboard rekapitulasi | Ratu |
 | 🟡 P1 | Halaman pembayaran ditolak | Kira/Novellea + Dean |
@@ -333,4 +334,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.8-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.9-alpha.md`).*

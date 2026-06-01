@@ -17,6 +17,7 @@
 | **v0.6-alpha** | **2026-06-01** | Kira/Novellea: Penyederhanaan layout dan pengelompokan (grouping) pada Use Case Diagram agar lebih mudah dibaca |
 | **v0.7-alpha** | **2026-06-01** | Kira/Novellea: Penyelesaian inkonsistensi nama tabel, kolom, `$conn`, base_url, dan login bypass |
 | **v0.8-alpha** | **2026-06-01** | Kira/Novellea: Implementasi CRUD Pembayaran, upload bukti bayar, auto-generate tiket, manajemen folder media |
+| **v0.9-alpha** | **2026-06-01** | Kira/Novellea: Update seed database untuk user default dan perbaikan hash password |
 
 ---
 
@@ -334,4 +335,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.9-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v1.0-beta.md`).*

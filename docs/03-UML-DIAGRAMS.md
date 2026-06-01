@@ -86,7 +86,7 @@ graph LR
 | **Main Flow** | 1. Peserta upload bukti bayar → 2. INSERT ke tabel pembayaran (Pending) → 3. UPDATE status registrasi menjadi "Menunggu Validasi" → 4. Admin validasi → 5. Status Lunas |
 | **Post-Condition** | Data pembayaran tersimpan, menunggu validasi admin |
 | **Tabel DB** | `pembayaran` |
-| **File** | `peserta/pembayaran.php` (belum ada) |
+| **File** | `peserta/pembayaran.php`, `admin/kelola_pembayaran.php` |
 
 ---
 
@@ -449,12 +449,14 @@ graph TD
         A_EDIT["admin/edit_event.php<br/>Edit Event"]
         A_PST["admin/peserta.php<br/>Daftar Peserta"]
         A_TREG["admin/kelola_registrasi.php<br/>Kelola Registrasi"]
+        A_TPAY["admin/kelola_pembayaran.php<br/>Kelola Pembayaran"]
     end
 
     subgraph PESERTA["Panel Peserta"]
         P_DASH["peserta/dashboard.php<br/>Welcome + Menu"]
         P_HIST["peserta/dashboard-peserta.php<br/>Riwayat Tiket"]
         P_PROF["peserta/profile.php<br/>Profil Saya"]
+        P_PAY["peserta/pembayaran.php<br/>Pembayaran"]
     end
 
     INDEX --> LOGIN
@@ -468,10 +470,12 @@ graph TD
     A_DASH --> A_EDIT
     A_DASH --> A_PST
     A_DASH --> A_TREG
+    A_DASH --> A_TPAY
     A_DASH --> LOGOUT
 
     P_DASH --> P_PROF
     P_DASH --> P_HIST
+    P_DASH --> P_PAY
     P_DASH --> INDEX
     P_DASH --> LOGOUT
 ```

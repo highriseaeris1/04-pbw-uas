@@ -269,12 +269,14 @@ peserta (1) ──────< registrasi >────── (1) event
 │   ├── tambah_peserta.php     # Tambah peserta manual
 │   ├── edit_peserta.php       # Edit data peserta
 │   ├── hapus_peserta.php      # Hapus peserta
-│   └── kelola_registrasi.php  # Kelola pendaftaran (approve/reject/delete)
+│   ├── kelola_registrasi.php  # Kelola pendaftaran (approve/reject/delete)
+│   └── kelola_pembayaran.php  # Kelola dan validasi pembayaran (approve/reject/delete)
 │
 ├── peserta/
 │   ├── dashboard.php          # Dashboard peserta (welcome page)
 │   ├── dashboard-peserta.php  # Riwayat tiket & event peserta
-│   └── profile.php            # Profil peserta (lihat data)
+│   ├── profile.php            # Profil peserta (lihat data)
+│   └── pembayaran.php         # Pembayaran event (upload bukti)
 │
 ├── uploads/                   # Direktori penyimpanan media (gambar)
 │   ├── events/                # [Target] Folder khusus gambar poster event (Tugas Ratu)
@@ -306,14 +308,14 @@ Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh 
     -   **Modul Terkait:** CRUD Event.
     -   **Aktor:** Admin (Upload & Hapus), Peserta (View).
     -   **Penanggung Jawab (Tugas):** **Ratu**.
-    -   **Perbaikan yang diperlukan:** Kode yang ada saat ini (`admin/tambah_event.php`, `admin/edit_event.php`, `index.php`, `detail_event.php`) masih menggunakan path `/uploads/` secara langsung. Ini harus diubah agar masuk ke dalam subfolder `/uploads/events/`. Gambar *default* juga harus dipindahkan.
+    -   **Status:** ✅ Sudah diimplementasikan (Path upload sudah diubah dan gambar lama dipindahkan).
 
 2.  **`uploads/payments/` (Manajemen Bukti Transfer)**
     -   **Fungsi:** Menyimpan gambar tangkapan layar (screenshot) atau struk bukti pembayaran dari peserta.
     -   **Modul Terkait:** CRUD Pembayaran.
     -   **Aktor:** Peserta (Upload), Admin (View / Review).
     -   **Penanggung Jawab (Tugas):** **Kira/Novellea**.
-    -   **Implementasi Baru:** Saat pembuatan modul pembayaran oleh Kira/Novellea, sistem harus menggunakan `move_uploaded_file()` ke folder `uploads/payments/`. Format nama file disarankan menggunakan *prefix* yang jelas seperti `bukti_{id_registrasi}_{timestamp}.jpg` agar unik dan mudah dilacak.
+    -   **Status:** ✅ Sudah diimplementasikan dengan `move_uploaded_file()` dan auto-naming menggunakan format unik.
 
 ---
 

@@ -178,7 +178,7 @@
 - `[x]` Fix `login.php`: Hapus bypass password `'123456'` sebelum deploy
 - `[x]` Fix `detail_event.php`: Sinkronkan nama tabel `pendaftaran` → `registrasi`
 - `[x]` **Penting (Perbaikan Logika):** Di `detail_event.php`, ubah insert registrasi untuk event berbayar dari status "Pending" menjadi "Menunggu Pembayaran" (sesuai UML terbaru).
-- `[ ]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
+- `[x]` Tambahkan link navigasi admin ke halaman peserta, registrasi, pembayaran
 - `[x]` **Penting (Manajemen Media):** Ubah semua path upload gambar di `tambah_event.php`, `edit_event.php`, `index.php`, dan `detail_event.php` dari folder `uploads/` menjadi `uploads/events/` agar tidak tercampur dengan bukti pembayaran. Pindahkan juga gambar *default* jika ada.
 
 ### Tambahan & Polish
@@ -266,11 +266,11 @@
 
 ### Testing
 
-- `[ ]` Test upload bukti pembayaran
-- `[ ]` Test validasi pembayaran dari admin
-- `[ ]` Test penolakan pembayaran
-- `[ ]` Test generate tiket otomatis
-- `[ ]` Test tampilan tiket di peserta
+- `[x]` Test upload bukti pembayaran
+- `[x]` Test validasi pembayaran dari admin
+- `[x]` Test penolakan pembayaran
+- `[x]` Test generate tiket otomatis
+- `[x]` Test tampilan tiket di peserta
 
 ---
 
@@ -289,13 +289,13 @@
 
 ### Navigasi Admin Panel
 
-- `[ ]` Tambahkan sidebar/menu navigasi di panel admin:
-  - Dashboard (Kelola Event)
-  - Data Peserta
-  - Data Admin
-  - Kelola Registrasi
-  - Kelola Pembayaran
-  - Logout
+- `[x]` Tambahkan sidebar/menu navigasi di panel admin:
+  - `[x]` Dashboard (Kelola Event)
+  - `[x]` Data Peserta
+  - `[x]` Data Admin
+  - `[x]` Kelola Registrasi
+  - `[x]` Kelola Pembayaran
+  - `[x]` Logout
 
 ### Deploy
 
@@ -328,7 +328,7 @@
 | 🔴 P0 | Tiket Masuk selesai | ✅ Selesai |
 | 🟡 P1 | Navigasi admin panel lengkap | Ratu |
 | 🟡 P1 | Dashboard rekapitulasi | Ratu |
-| 🟡 P1 | Halaman pembayaran ditolak | Kira/Novellea + Dean |
+| 🟡 P1 | Halaman pembayaran ditolak | ✅ Selesai |
 | 🟡 P1 | Deploy ke public | Semua |
 | 🟢 P2 | Export PDF/Excel | Opsional |
 | 🟢 P2 | Filter & pencarian event | Opsional |

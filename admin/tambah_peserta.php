@@ -3,11 +3,13 @@ session_start();
 
 // Proteksi session admin
 if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
-    header("Location: ../login.php");
-    exit();
+    if (!isset($_SESSION['username_admin'])) {
+        header("Location: ../login.php");
+        exit();
+    }
 }
 
-include '../koneksi.php'; // 1. file koneksi sudah pakai $conn
+include __DIR__ . '/../koneksi.php'; // 1. file koneksi sudah pakai $conn
 
 if (isset($_POST['simpan'])) {
 
@@ -135,3 +137,4 @@ if (isset($_POST['simpan'])) {
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

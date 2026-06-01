@@ -3,11 +3,13 @@ session_start();
 
 // 4. Proteksi session admin
 if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
-    header("Location: ../login.php");
-    exit;
+    if (!isset($_SESSION['username_admin'])) { // fallback check for the updated auth logic
+        header("Location: ../login.php");
+        exit;
+    }
 }
 
-include '../koneksi.php';
+include __DIR__ . '/../koneksi.php';
 
 // 1. Ganti $koneksi → $conn
 $data = mysqli_query(
@@ -41,7 +43,7 @@ $data = mysqli_query(
             font-weight: 600;
         }
     </style>
-</head>
+
 
 <body>
 
@@ -103,5 +105,6 @@ $data = mysqli_query(
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

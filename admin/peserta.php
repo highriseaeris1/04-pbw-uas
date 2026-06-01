@@ -50,13 +50,12 @@ $data = mysqli_query(
         </a>
     </div>
 
-    <div class="card main-card">
-        <div class="card-body p-0">
+    <div class="card main-card p-2">
             <div class="table-responsive">
                 <table class="table table-hover mb-0 align-middle">
                     <thead>
                         <tr>
-                            <th>ID</th>
+                            <th class="ps-3 py-3">ID</th>
                             <th>Nama</th>
                             <th>NPM</th>
                             <th>Jurusan</th>
@@ -69,7 +68,7 @@ $data = mysqli_query(
             <?php while ($d = mysqli_fetch_array($data)) { ?>
             <tr>
                 <!-- 2. Ganti $d['id'] → $d['id_peserta'] -->
-                <td><?= $d['id_peserta'] ?></td>
+                <td class="fw-bold text-dark ps-3"><?= $d['id_peserta'] ?></td>
                 <td><?= $d['nama'] ?></td>
                 <td><?= $d['npm'] ?></td>
                 <td><?= $d['jurusan'] ?></td><!-- 3. Data jurusan -->
@@ -90,10 +89,6 @@ $data = mysqli_query(
             </div>
         </div>
     </div>
-
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+<?php include_once '../footer.php'; ?>

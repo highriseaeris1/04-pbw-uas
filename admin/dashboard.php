@@ -91,5 +91,4 @@ $query = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal DESC");
     </div>
 </div>
 
-</body>
-</html>
+<?php include_once '../footer.php'; ?>

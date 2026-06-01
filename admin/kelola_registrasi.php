@@ -62,7 +62,7 @@ $query = mysqli_query($conn, "
 <div class="container my-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
-            <h3 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Registrasi Event</h3>
+            <h2 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Registrasi Event</h2>
             <p class="text-muted small m-0">Validasi pendaftaran peserta secara manual.</p>
             <div class="mt-3 gap-2 d-flex flex-wrap">
                 <a href="dashboard.php" class="btn btn-outline-secondary btn-sm fw-semibold" style="border-radius: 8px;">Kelola Event</a>
@@ -78,18 +78,17 @@ $query = mysqli_query($conn, "
         </div>
     </div>
 
-    <div class="card main-card">
-        <div class="card-body p-0">
-            <div class="table-responsive">
+    <div class="card main-card p-2">
+        <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead>
                         <tr>
-                            <th class="p-3 text-center">No</th>
-                            <th class="p-3">Nama Peserta</th>
-                            <th class="p-3">Event</th>
-                            <th class="p-3">Waktu Daftar</th>
-                            <th class="p-3 text-center">Status</th>
-                            <th class="p-3 text-center">Aksi</th>
+                            <th class="ps-3 py-3 text-center">No</th>
+                            <th  >Nama Peserta</th>
+                            <th  >Event</th>
+                            <th  >Waktu Daftar</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
                 <tbody>
@@ -99,14 +98,14 @@ $query = mysqli_query($conn, "
                         while($row = mysqli_fetch_assoc($query)): 
                     ?>
                     <tr>
-                        <td class="p-3 text-center"><?= $no++; ?></td>
-                        <td class="p-3 fw-semibold"><?= htmlspecialchars($row['nama']); ?></td>
-                        <td class="p-3">
+                        <td class="fw-bold text-dark ps-3 text-center"><?= $no++; ?></td>
+                        <td class="fw-semibold"><?= htmlspecialchars($row['nama']); ?></td>
+                        <td  >
                             <span class="fw-bold"><?= htmlspecialchars($row['nama_event']); ?></span><br>
                             <small class="text-muted"><?= $row['jenis_event']; ?></small>
                         </td>
-                        <td class="p-3 small text-muted"><?= date('d M Y, H:i', strtotime($row['tanggal_daftar'])); ?></td>
-                        <td class="p-3 text-center">
+                        <td class="small text-muted"><?= date('d M Y, H:i', strtotime($row['tanggal_daftar'])); ?></td>
+                        <td class="text-center">
                             <?php if($row['status_registrasi'] == 'Disetujui'): ?>
                                 <span class="badge badge-status badge-status-success">Disetujui</span>
                             <?php elseif($row['status_registrasi'] == 'Menunggu Validasi'): ?>
@@ -117,7 +116,7 @@ $query = mysqli_query($conn, "
                                 <span class="badge badge-status badge-status-danger">Ditolak</span>
                             <?php endif; ?>
                         </td>
-                        <td class="p-3 text-center">
+                        <td class="text-center">
                             <?php if($row['status_registrasi'] == 'Menunggu Pembayaran' || $row['status_registrasi'] == 'Menunggu Validasi'): ?>
                                 <a href="?approve=<?= $row['id_registrasi']; ?>" class="btn btn-action-edit btn-sm me-1 text-decoration-none" onclick="return confirm('Apakah kamu yakin ingin menyetujui pendaftaran ini?');">Setujui</a>
                             <?php endif; ?>
@@ -138,5 +137,5 @@ $query = mysqli_query($conn, "
         </div>
     </div>
 </div>
-</body>
-</html>
+
+<?php include_once '../footer.php'; ?>

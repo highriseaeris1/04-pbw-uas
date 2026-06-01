@@ -100,6 +100,4 @@ if (isset($_POST['simpan'])) {
         </div>
     </div>
 </div>
-
-</body>
-</html>
+<?php include_once '../footer.php'; ?>

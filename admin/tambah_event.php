@@ -29,6 +29,9 @@ if (isset($_POST['simpan_event'])) {
         if (!is_dir('../uploads/events')) {
             mkdir('../uploads/events', 0777, true);
         }
+        // Atur permission folder secara dinamis untuk mengatasi isu hak akses di deployment publik
+        @chmod('../uploads', 0777);
+        @chmod('../uploads/events', 0777);
         
         $ekstensi_diperbolehkan = array('png', 'jpg', 'jpeg');
         $x = explode('.', $gambar);
@@ -39,7 +42,10 @@ if (isset($_POST['simpan_event'])) {
         $nama_gambar_baru = rand(1, 99999999) . '_' . str_replace(' ', '_', strtolower($nama_event)) . '.' . $ekstensi;
         
         if (in_array($ekstensi, $ekstensi_diperbolehkan) === true) {
-            move_uploaded_file($file_tmp, '../uploads/events/' . $nama_gambar_baru);
+            if (!move_uploaded_file($file_tmp, '../uploads/events/' . $nama_gambar_baru)) {
+                echo "<script>alert('Gagal mengunggah gambar ke server! Periksa izin tulis (write permission) pada folder uploads/events.'); window.history.back();</script>";
+                exit();
+            }
         } else {
             echo "<script>alert('Ekstensi gambar wajib PNG, JPG, atau JPEG.'); window.location='tambah_event.php';</script>";
             exit();

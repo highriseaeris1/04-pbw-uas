@@ -36,6 +36,9 @@ if (isset($_POST['upload_bukti'])) {
         if (!is_dir('../uploads/payments')) {
             mkdir('../uploads/payments', 0777, true);
         }
+        // Atur permission folder secara dinamis untuk mengatasi isu hak akses di deployment publik
+        @chmod('../uploads', 0777);
+        @chmod('../uploads/payments', 0777);
         
         $nama_file = time() . '_' . basename($file['name']);
         $target = '../uploads/payments/' . $nama_file;
@@ -49,6 +52,9 @@ if (isset($_POST['upload_bukti'])) {
             ");
             
             echo "<script>alert('Bukti pembayaran berhasil diunggah! Tunggu verifikasi admin.'); window.location='dashboard.php';</script>";
+            exit();
+        } else {
+            echo "<script>alert('Gagal mengunggah bukti pembayaran! Periksa izin tulis (write permission) pada folder uploads/payments.'); window.history.back();</script>";
             exit();
         }
     }

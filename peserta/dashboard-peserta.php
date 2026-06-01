@@ -31,11 +31,12 @@ if (isset($_GET['batalkan'])) {
 
 // READ: Ambil Riwayat Pendaftaran
 $query_riwayat = mysqli_query($conn, "
-    SELECT r.id_registrasi, r.tanggal_daftar, r.status_registrasi, e.nama_event, e.tanggal, e.waktu, e.lokasi, e.jenis_event 
-    FROM registrasi r
-    JOIN event e ON r.id_event = e.id_event
-    WHERE r.id_peserta = '$id_peserta_aktif'
-    ORDER BY r.tanggal_daftar DESC
+    SELECT p.id_registrasi, p.tanggal_daftar, p.status_registrasi, e.nama_event, e.tanggal, e.waktu, e.lokasi, e.jenis_event, t.kode_tiket, t.id_tiket 
+    FROM registrasi p
+    JOIN event e ON p.id_event = e.id_event
+    LEFT JOIN tiket_masuk t ON p.id_registrasi = t.id_registrasi
+    WHERE p.id_peserta = '$id_peserta_aktif'
+    ORDER BY p.tanggal_daftar DESC
 ");
 ?>
 <!DOCTYPE html>
@@ -107,6 +108,18 @@ $query_riwayat = mysqli_query($conn, "
                         
                         <hr class="text-muted opacity-25">
                         
+                        <?php 
+                        // novellea: explicitly show the ticket code if it exists.
+                        if (!empty($row['kode_tiket'])) { 
+                        ?>
+                            <div class="mb-3 p-2 text-center" style="background-color: #f1f8e9; border: 1px dashed #7cb342; border-radius: 8px;">
+                                <span class="small text-muted d-block mb-1">KODE TIKET MASUK:</span>
+                                <strong class="fs-5 text-success" style="letter-spacing: 2px;"><?= htmlspecialchars($row['kode_tiket']); ?></strong>
+                                <div class="mt-2">
+                                    <a href="cetak_tiket.php?id_tiket=<?= $row['id_tiket']; ?>" class="btn btn-sm btn-success px-3" style="border-radius: 6px;" target="_blank">Download PDF</a>
+                                </div>
+                            </div>
+                        <?php } ?>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="text-muted" style="font-size: 11px;">Didaftarkan: <?= date('d M Y, H:i', strtotime($row['tanggal_daftar'])); ?></span>
                             

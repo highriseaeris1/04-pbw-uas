@@ -21,6 +21,7 @@
 | **v0.10-alpha**| **2026-06-01** | Kira/Novellea: Sinkronisasi akhir penandaan modul di dokumen dan perbaikan status task list |
 | **v0.11-alpha**| **2026-06-01** | Kira/Novellea: Implementasi cetak tiket PDF dan pemisahan FPDF ke `libs/` |
 | **v0.12-alpha**| **2026-06-01** | Kira/Novellea: Pemindahan FPDF ke `libs/pdf/` dan pembaruan dokumen referensi |
+| **v0.13-alpha**| **2026-06-01** | Dean: Perbaikan fitur registrasi (dashboard, index, kelola registrasi, header) |
 
 ---
 
@@ -188,7 +189,7 @@
 ### Tambahan & Polish
 
 - `[ ]` Dashboard rekapitulasi admin (FR-A8): total peserta, total event, pendapatan
-- `[ ]` Konfirmasi hapus event dengan dialog JavaScript (FR-A7) — sudah ada `onclick confirm`
+- `[x]` Konfirmasi hapus event dengan dialog JavaScript (FR-A7) — sudah ada `onclick confirm`
 - `[ ]` Responsive mobile check semua halaman
 
 ### Dokumentasi
@@ -196,7 +197,7 @@
 - `[x]` Skema database final (ERD via dbdiagram.io)
 - `[x]` Use Case Diagram
 - `[x]` Activity Diagram
-- `[ ]` Perbaiki diagram sesuai catatan dosen
+
 
 ---
 
@@ -219,15 +220,15 @@
 - `[x]` Pastikan query JOIN menggunakan nama kolom yang benar
 - `[x]` **Penting (Perbaikan Logika di Admin):** Modifikasi `kelola_registrasi.php`. Fungsi Approve/Reject sebaiknya dihapus atau dibatasi HANYA untuk event Gratis. Validasi event berbayar WAJIB melalui menu `kelola_pembayaran` oleh admin.
 - `[x]` **Penting (Perbaikan Logika di Peserta):** Modifikasi `peserta/dashboard-peserta.php`. Sesuaikan logic pengecekan status ("Menunggu Pembayaran", "Menunggu Validasi", "Disetujui"). Tombol "Batalkan" hanya boleh muncul saat status "Menunggu Pembayaran".
-- `[ ]` Tambah link navigasi di sidebar/navbar admin
+- `[x]` Tambah link navigasi di sidebar/navbar admin
 
 ### Testing
 
-- `[ ]` Test daftar event gratis → status langsung "Disetujui"
-- `[ ]` Test daftar event berbayar → status "Pending"
-- `[ ]` Test approve/reject dari admin
-- `[ ]` Test hapus registrasi dari admin
-- `[ ]` Test batalkan dari peserta (hanya status Pending)
+- `[x]` Test daftar event gratis → status langsung "Disetujui"
+- `[x]` Test daftar event berbayar → status "Pending"
+- `[x]` Test approve/reject dari admin
+- `[x]` Test hapus registrasi dari admin
+- `[x]` Test batalkan dari peserta (hanya status Pending)
 
 ---
 
@@ -339,4 +340,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.13-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.14-alpha.md`).*

@@ -25,140 +25,75 @@ if (isset($_GET['delete'])) {
 
 $query = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal DESC");
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Admin - Dhikara Nirmala</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-    <style>
-        :root {
-            --primary-red: #E53935;
-            --bg-light: #F8F9FA;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-light);
-            color: #333;
-        }
-        /* Mengubah bar hitam jomplang menjadi putih bersih premium */
-        .admin-navbar {
-            background: #ffffff !important;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
-            border-bottom: 1px solid #efeef0;
-        }
-        .navbar-brand {
-            font-weight: 700;
-            color: var(--primary-red) !important;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-        }
-        .logo-dot {
-            background: var(--primary-red);
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 10px;
-        }
-        /* Styling Kartu Tabel */
-        .main-card {
-            background: #ffffff;
-            border-radius: 16px;
-            border: none;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.02);
-            overflow: hidden;
-        }
-        .table thead {
-            background-color: #FFF5F5;
-        }
-        .table th {
-            color: var(--primary-red);
-            font-weight: 600;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: none;
-        }
-        .table td {
-            font-size: 15px;
-            color: #495057;
-            padding: 16px 12px;
-        }
-        /* Badge Jenis Event Custom */
-        .badge-gratis {
-            background-color: #E8F5E9;
-            color: #2E7D32;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 8px;
-        }
-        .badge-berbayar {
-            background-color: #EFEBE9;
-            color: #4E342E;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 8px;
-        }
-        /* Tombol Aksi */
-        .btn-action-edit {
-            background-color: #FFB300;
-            color: white;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            padding: 6px 14px;
-            transition: all 0.2s;
-        }
-        .btn-action-edit:hover {
-            background-color: #FF9800;
-            color: white;
-        }
-        .btn-action-delete {
-            background-color: var(--primary-red);
-            color: white;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            padding: 6px 14px;
-            transition: all 0.2s;
-        }
-        .btn-action-delete:hover {
-            background-color: #C62828;
-            color: white;
-        }
-    </style>
-</head>
-<body>
-
-<nav class="navbar navbar-expand-lg admin-navbar py-3 mb-5">
-    <div class="container">
-        <a class="navbar-brand text-decoration-none" href="../index.php">
-            <span class="logo-dot"></span>Panel Admin Dhikara
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar" aria-controls="adminNavbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="adminNavbar">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-4">
-                <li class="nav-item"><a class="nav-link text-dark fw-medium" href="dashboard.php">Kelola Event</a></li>
-                <li class="nav-item"><a class="nav-link text-dark fw-medium" href="peserta.php">Data Peserta</a></li>
-                <li class="nav-item"><a class="nav-link text-dark fw-medium" href="kelola_registrasi.php">Registrasi</a></li>
-                <li class="nav-item"><a class="nav-link text-dark fw-medium" href="kelola_pembayaran.php">Pembayaran</a></li>
-            </ul>
-            <div class="d-flex align-items-center mt-3 mt-lg-0">
-                <a class="btn btn-outline-secondary btn-sm me-3 px-3 fw-semibold" href="../index.php" target="_blank" style="border-radius: 8px; font-size: 13px;">
-                    👁️ Pratinjau Beranda
-                </a>
-                <span class="me-3 small text-secondary fw-medium">Login sebagai: <strong class="text-dark"><?= htmlspecialchars($_SESSION['nama_admin']); ?></strong></span>
-                <a class="btn btn-outline-danger btn-sm px-3 fw-semibold" href="../logout.php" style="border-radius: 8px; font-size: 13px;">Logout</a>
-            </div>
-        </div>
-    </div>
-</nav>
+<?php include_once '../header.php'; ?>
+<style>
+    /* Styling Kartu Tabel */
+    .main-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+        overflow: hidden;
+    }
+    .table thead {
+        background-color: #FFF5F5;
+    }
+    .table th {
+        color: var(--primary-red);
+        font-weight: 600;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: none;
+    }
+    .table td {
+        font-size: 15px;
+        color: #495057;
+        padding: 16px 12px;
+    }
+    /* Badge Jenis Event Custom */
+    .badge-gratis {
+        background-color: #E8F5E9;
+        color: #2E7D32;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+    }
+    .badge-berbayar {
+        background-color: #EFEBE9;
+        color: #4E342E;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+    }
+    /* Tombol Aksi */
+    .btn-action-edit {
+        background-color: #FFB300;
+        color: white;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        transition: all 0.2s;
+    }
+    .btn-action-edit:hover {
+        background-color: #FF9800;
+        color: white;
+    }
+    .btn-action-delete {
+        background-color: var(--primary-red);
+        color: white;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        transition: all 0.2s;
+    }
+    .btn-action-delete:hover {
+        background-color: #C62828;
+        color: white;
+    }
+</style>
 
 <div class="container mb-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">

@@ -27,6 +27,7 @@
 | **v0.16-alpha**| **2026-06-01** | Kira/Novellea: Implementasi Export Laporan PDF/Excel dan otomatisasi tiket event |
 | **v0.17-alpha**| **2026-06-01** | Bersama: Bugfix halaman login yang ter-overwrite, penghapusan bypass 123456, dan perbaikan struktur session |
 | **v0.18-alpha**| **2026-06-01** | Kira/Novellea: Pemulihan akses menu navigasi admin ke CRUD Peserta pada dashboard |
+| **v0.20-alpha**| **2026-06-01** | Kira/Novellea: Pemusatan desain Admin Navbar tanpa membuat file baru, cukup modifikasi header.php secara dinamis |
 
 ---
 
@@ -344,4 +345,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.19-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.21-alpha.md`).*

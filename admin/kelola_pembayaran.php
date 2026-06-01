@@ -100,21 +100,14 @@ $query = mysqli_query($conn, "
     ORDER BY p.tanggal_bayar DESC
 ");
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Kelola Pembayaran - Admin</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <style>
-        /* novellea: simple clear styles for the admin table view using defined variables implicitly */
-        body { 
-            background-color: #f8f9fa; 
-            font-family: 'Poppins', sans-serif; 
-        }
-    </style>
-</head>
-<body>
+<?php include_once '../header.php'; ?>
+<style>
+    /* novellea: simple clear styles for the admin table view using defined variables implicitly */
+    body { 
+        background-color: #f8f9fa; 
+        font-family: 'Poppins', sans-serif; 
+    }
+</style>
 <div class="container my-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold text-dark">Kelola Pembayaran Peserta</h3>

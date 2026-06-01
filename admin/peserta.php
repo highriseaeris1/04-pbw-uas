@@ -54,7 +54,9 @@ $data = mysqli_query(
         <div class="navbar-nav ms-auto">
             <a class="nav-link" href="../admin/dashboard.php">Dashboard</a>
             <a class="nav-link active" href="peserta.php">Data Peserta</a>
-            <a class="nav-link" href="../logout.php">Logout</a>
+            <a class="nav-link" href="kelola_registrasi.php">Registrasi</a>
+            <a class="nav-link" href="kelola_pembayaran.php">Pembayaran</a>
+            <a class="nav-link text-danger" href="../logout.php">Logout</a>
         </div>
     </div>
 </nav>

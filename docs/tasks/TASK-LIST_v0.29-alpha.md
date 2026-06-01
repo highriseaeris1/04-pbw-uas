@@ -36,6 +36,7 @@
 | **v0.26-alpha**| **2026-06-01** | Kira/Novellea: Bugfix inkonsistensi warna dan dimensi (padding `py-2.5` diubah ke `py-2`) pada seluruh tombol aksi utama (Tambah & Export) agar mengacu penuh pada warna branding merah (`#E53935`). |
 | **v0.27-alpha**| **2026-06-01** | Kira/Novellea: Standarisasi ukuran dan layout komponen tabel Admin (Kelola Registrasi & Pembayaran) agar dimensinya setara dengan Kelola Event, dan injeksi *footer* global ke seluruh halaman Admin. |
 | **v0.28-alpha**| **2026-06-01** | Kira/Novellea: Pengembalian koneksi.php ke semula, perbaikan konfigurasi .htaccess agar aman dan kompatibel (mengamankan folder docs & memblokir eksekusi skrip di uploads), serta pemecahan masalah upload di deployment publik dengan pembuatan folder dinamis. |
+| **v0.29-alpha**| **2026-06-01** | Kira/Novellea: Bugfix path absolut untuk direktori upload menggunakan `__DIR__` pada proses `move_uploaded_file` serta penambahan deteksi kode error pada variabel `$_FILES` untuk mencegah kegagalan unggah (upload) di lingkungan produksi. |
 
 ---
 

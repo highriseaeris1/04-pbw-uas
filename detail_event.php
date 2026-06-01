@@ -60,6 +60,16 @@ if (isset($_POST['daftar_event'])) {
         // PERBAIKAN: Menggunakan tabel registrasi dan kolom baru
         $insert = mysqli_query($conn, "INSERT INTO registrasi (id_event, id_peserta, tanggal_daftar, status_registrasi) VALUES ('$id_event', '$id_peserta', NOW(), '$status')");
         if ($insert) {
+            // novellea: automatically generate a unique ticket for free events since no payment is required
+            // we use the last inserted id from the registration table
+            if ($event['jenis_event'] == 'Gratis') {
+                $id_registrasi = mysqli_insert_id($conn);
+                $random_string = strtoupper(substr(md5(uniqid(rand(), true)), 0, 5));
+                $kode_tiket = "TKT-{$id_event}-{$id_peserta}-{$random_string}";
+                
+                mysqli_query($conn, "INSERT INTO tiket_masuk (id_registrasi, kode_tiket, status_tiket) VALUES ('$id_registrasi', '$kode_tiket', 'Aktif')");
+            }
+
             echo "<script>alert('Pendaftaran Berhasil!'); window.location='detail_event.php?id=$id_event';</script>";
             exit();
         } else {

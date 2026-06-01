@@ -43,6 +43,9 @@ if (isset($_POST['update_event'])) {
         if (!is_dir('../uploads/events')) {
             mkdir('../uploads/events', 0777, true);
         }
+        // Atur permission folder secara dinamis untuk mengatasi isu hak akses di deployment publik
+        @chmod('../uploads', 0777);
+        @chmod('../uploads/events', 0777);
         
         $ekstensi_diperbolehkan = array('png', 'jpg', 'jpeg');
         $x = explode('.', $gambar);
@@ -59,7 +62,10 @@ if (isset($_POST['update_event'])) {
             }
             
             // Upload gambar baru ke folder uploads/events/
-            move_uploaded_file($file_tmp, '../uploads/events/' . $nama_gambar_baru);
+            if (!move_uploaded_file($file_tmp, '../uploads/events/' . $nama_gambar_baru)) {
+                echo "<script>alert('Gagal mengunggah gambar ke server! Periksa izin tulis (write permission) pada folder uploads/events.'); window.history.back();</script>";
+                exit();
+            }
             
             // Query update data beserta gambar baru
             $query_update = "UPDATE event SET 

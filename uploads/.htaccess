@@ -12,8 +12,8 @@ Options -Indexes
     </IfModule>
 </FilesMatch>
 
-# Hanya izinkan akses web ke file-file media yang aman
-<FilesMatch "\.(?i:jpe?g|png|gif|pdf|webp)$">
+# Hanya izinkan akses web ke file-file media yang aman (case-insensitive compatible)
+<FilesMatch "\.(jpe?g|jpeg|png|gif|pdf|webp|JPE?G|JPEG|PNG|GIF|PDF|WEBP)$">
     <IfModule mod_authz_core.c>
         Require all granted
     </IfModule>

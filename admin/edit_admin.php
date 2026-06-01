@@ -26,8 +26,8 @@ $error_msg = "";
 $success_msg = "";
 
 if (isset($_POST['update'])) {
-    $username = sanitize($_POST['username']);
-    $nama_admin = sanitize($_POST['nama_admin']);
+    $username = mysqli_real_escape_string($conn, trim($_POST['username']));
+    $nama_admin = mysqli_real_escape_string($conn, trim($_POST['nama_admin']));
     $password = $_POST['password'];
     $password_confirm = $_POST['password_confirm'];
 

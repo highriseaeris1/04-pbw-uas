@@ -24,6 +24,7 @@
 | **v0.13-alpha**| **2026-06-01** | Dean: Perbaikan fitur registrasi (dashboard, index, kelola registrasi, header) |
 | **v0.14-alpha**| **2026-06-01** | Atika: Implementasi CRUD Peserta (profil, edit profil, dashboard, kelola peserta admin) |
 | **v0.15-alpha**| **2026-06-01** | Kira/Novellea: Resolusi konflik penggabungan branch atika dan perbaikan navbar dinamis |
+| **v0.16-alpha**| **2026-06-01** | Kira/Novellea: Implementasi Export Laporan PDF/Excel dan otomatisasi tiket event |
 
 ---
 
@@ -68,7 +69,6 @@
 | CRUD Admin (Ibnu) | 🔴 TINGGI |
 
 | Filter & Pencarian Event | 🟢 RENDAH |
-| Export Laporan PDF/Excel | 🟢 RENDAH |
 | Dashboard Rekapitulasi Admin | 🟡 SEDANG |
 | Deploy ke Public | 🔴 TINGGI |
 
@@ -336,10 +336,10 @@
 | 🟡 P1 | Navigasi admin panel lengkap | Ratu |
 | 🟡 P1 | Dashboard rekapitulasi | Ratu |
 | 🟡 P1 | Halaman pembayaran ditolak | ✅ Selesai |
+| 🟢 P2 | Export PDF/Excel | ✅ Selesai |
 | 🟡 P1 | Deploy ke public | Semua |
-| 🟢 P2 | Export PDF/Excel | Opsional |
 | 🟢 P2 | Filter & pencarian event | Opsional |
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.16-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.17-alpha.md`).*

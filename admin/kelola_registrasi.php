@@ -19,6 +19,19 @@ if (isset($_GET['approve'])) {
     // Mengubah status peserta menjadi 'Disetujui'
     $update = mysqli_query($conn, "UPDATE registrasi SET status_registrasi = 'Disetujui' WHERE id_registrasi = '$id'");
     if ($update) {
+        // novellea: also generate a ticket when admin manually approves a registration
+        // check if a ticket already exists to prevent duplicates
+        $check_ticket = mysqli_query($conn, "SELECT id_tiket FROM tiket_masuk WHERE id_registrasi = '$id'");
+        if (mysqli_num_rows($check_ticket) === 0) {
+            // fetch event and participant ids to form the ticket code
+            $query_reg = mysqli_query($conn, "SELECT id_event, id_peserta FROM registrasi WHERE id_registrasi = '$id'");
+            if ($row_reg = mysqli_fetch_assoc($query_reg)) {
+                $random_string = strtoupper(substr(md5(uniqid(rand(), true)), 0, 5));
+                $kode_tiket = "TKT-{$row_reg['id_event']}-{$row_reg['id_peserta']}-{$random_string}";
+                mysqli_query($conn, "INSERT INTO tiket_masuk (id_registrasi, kode_tiket, status_tiket) VALUES ('$id', '$kode_tiket', 'Aktif')");
+            }
+        }
+
         echo "<script>alert('Pendaftaran berhasil disetujui! Tiket peserta sekarang aktif.'); window.location='kelola_registrasi.php';</script>";
         exit();
     }
@@ -60,7 +73,11 @@ $query = mysqli_query($conn, "
 <div class="container my-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold text-dark" style="letter-spacing: -0.5px;">Kelola Registrasi Event</h3>
-        <a href="dashboard.php" class="btn btn-outline-secondary">Kembali ke Dashboard</a>
+        <div>
+            <a href="export_pdf.php" class="btn btn-outline-danger me-2" target="_blank">📄 Export PDF</a>
+            <a href="export_excel.php" class="btn btn-outline-success me-2" target="_blank">📊 Export Excel</a>
+            <a href="dashboard.php" class="btn btn-outline-secondary">Kembali ke Dashboard</a>
+        </div>
     </div>
 
     <div class="card border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">

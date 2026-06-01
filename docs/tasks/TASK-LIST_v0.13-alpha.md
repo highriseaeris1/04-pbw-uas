@@ -197,7 +197,7 @@
 - `[x]` Skema database final (ERD via dbdiagram.io)
 - `[x]` Use Case Diagram
 - `[x]` Activity Diagram
-- `[ ]` Perbaiki diagram sesuai catatan dosen
+
 
 ---
 

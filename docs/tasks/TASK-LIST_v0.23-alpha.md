@@ -30,6 +30,7 @@
 | **v0.20-alpha**| **2026-06-01** | Kira/Novellea: Pemusatan desain Admin Navbar tanpa membuat file baru, cukup modifikasi header.php secara dinamis |
 | **v0.21-alpha**| **2026-06-01** | Kira/Novellea: Penyeragaman *style* UI tabel admin (premium layout) secara global melalui header.php |
 | **v0.22-alpha**| **2026-06-01** | Bersama: Merge fitur CRUD Admin oleh Ibnu ke struktur v0.21 dengan resolusi anomali *history* |
+| **v0.23-alpha**| **2026-06-01** | Bersama: Bugfix *undefined function sanitize* pada CRUD Admin (edit & tambah admin) |
 
 ---
 
@@ -347,4 +348,4 @@
 
 ---
 
-*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.23-alpha.md`).*
+*Task list ini harus di-update secara berkala. Saat update, buat file baru dengan versi baru (misal `TASK-LIST_v0.24-alpha.md`).*

@@ -15,10 +15,10 @@ $error_msg = "";
 $success_msg = "";
 
 if (isset($_POST['simpan'])) {
-    $username = sanitize($_POST['username']);
+    $username = mysqli_real_escape_string($conn, trim($_POST['username']));
     $password = $_POST['password'];
     $password_confirm = $_POST['password_confirm'];
-    $nama_admin = sanitize($_POST['nama_admin']);
+    $nama_admin = mysqli_real_escape_string($conn, trim($_POST['nama_admin']));
 
     if ($password !== $password_confirm) {
         $error_msg = "Password dan konfirmasi password tidak sesuai!";

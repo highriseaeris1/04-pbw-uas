@@ -55,7 +55,7 @@ if (isset($_POST['simpan'])) {
         box-shadow: 0 4px 24px rgba(0,0,0,0.02);
     }
 </style>
-<div class="container mb-5">
+<div class="container my-5">
     <div class="row">
         <div class="col-md-8 offset-md-2">
             <div class="card form-card p-5">

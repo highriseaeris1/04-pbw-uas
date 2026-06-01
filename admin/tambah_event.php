@@ -55,93 +55,83 @@ if (isset($_POST['simpan_event'])) {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Event Baru - Panel Admin</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-    <style>
-        body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; }
-        .form-card { background: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: none; }
-        .btn-dhikara { background-color: #E53935; border: none; color: white; font-weight: 600; border-radius: 8px; }
-        .btn-dhikara:hover { background-color: #b71c1c; color: white; }
-    </style>
-</head>
-<body class="py-5">
 
-<div class="container" style="max-width: 750px;">
-    <div class="mb-3">
-        <a href="dashboard.php" class="text-decoration-none text-secondary small fw-bold">← Kembali ke Dashboard</a>
-    </div>
+<?php include_once '../header.php'; ?>
+<style>
+    .form-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+    }
+</style>
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card form-card p-5">
+                <h2 class="fw-bold mb-2" style="color: #E53935; letter-spacing: -0.5px;">Tambah Event Baru</h2>
+                <p class="text-muted small mb-4">Lengkapi formulir di bawah untuk mempublikasikan event baru ke sistem</p>
 
-    <div class="card form-card p-4 p-md-5">
-        <div class="mb-4">
-            <h3 class="fw-bold text-dark mb-1">Tambah Event Baru</h3>
-            <p class="text-muted small">Lengkapi formulir di bawah untuk mempublikasikan event baru ke sistem</p>
-            <hr class="text-muted">
+                <form action="" method="POST" enctype="multipart/form-data">
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary mb-2">NAMA EVENT <span style="color: #E53935;">*</span></label>
+                        <input type="text" name="nama_event" class="form-control py-2" placeholder="Contoh: FitFest / Seminar Nasional" required style="border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">TANGGAL PELAKSANAAN <span style="color: #E53935;">*</span></label>
+                            <input type="date" name="tanggal" class="form-control py-2" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">WAKTU / JAM MULAI <span style="color: #E53935;">*</span></label>
+                            <input type="time" name="waktu" class="form-control py-2" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold text-secondary mb-2">LOKASI / TEMPAT KEGIATAN <span style="color: #E53935;">*</span></label>
+                            <input type="text" name="lokasi" class="form-control py-2" placeholder="Contoh: Aula Gedung UNSIKA" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold text-secondary mb-2">KUOTA PESERTA <span style="color: #E53935;">*</span></label>
+                            <input type="number" name="kuota" class="form-control py-2" placeholder="Contoh: 100" min="1" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">JENIS TIKET EVENT <span style="color: #E53935;">*</span></label>
+                            <select name="jenis_event" class="form-select py-2" required style="border-radius: 8px; border: 1px solid #ddd;">
+                                <option value="Gratis">Gratis</option>
+                                <option value="Berbayar">Berbayar</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">HARGA TIKET (ISI 0 JIKA GRATIS) <span style="color: #E53935;">*</span></label>
+                            <input type="number" name="harga" class="form-control py-2" value="0" min="0" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary mb-2">DESKRIPSI LENGKAP EVENT <span style="color: #E53935;">*</span></label>
+                        <textarea name="deskripsi" class="form-control py-2" rows="4" placeholder="Tuliskan detail mengenai rangkaian acara di sini..." required style="border-radius: 8px; border: 1px solid #ddd;"></textarea>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label fw-semibold text-secondary mb-2">UPLOAD BANNER / GAMBAR EVENT <span style="color: #E53935;">*</span></label>
+                        <input type="file" name="gambar_event" class="form-control py-2" required style="border-radius: 8px; border: 1px solid #ddd;">
+                        <div class="form-text text-muted small mt-1">Format disarankan: JPG, JPEG, atau PNG.</div>
+                    </div>
+
+                    <div class="d-flex gap-3 pt-3">
+                        <button type="submit" name="simpan_event" class="btn btn-danger px-5 fw-bold" style="background-color: #E53935; border: none; border-radius: 8px;">Simpan & Publikasikan Event</button>
+                        <a href="dashboard.php" class="btn btn-outline-secondary px-5 fw-bold" style="border-radius: 8px;">Batal</a>
+                    </div>
+                </form>
+            </div>
         </div>
-
-        <form action="" method="POST" enctype="multipart/form-data">
-            
-            <div class="mb-3">
-                <label class="form-label fw-semibold text-secondary small">NAMA EVENT</label>
-                <input type="text" name="nama_event" class="form-control py-2" placeholder="Contoh: FitFest / Seminar Nasional" required style="border-radius: 8px;">
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold text-secondary small">TANGGAL PELAKSANAAN</label>
-                    <input type="date" name="tanggal" class="form-control py-2" required style="border-radius: 8px;">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold text-secondary small">WAKTU / JAM MULAI</label>
-                    <input type="time" name="waktu" class="form-control py-2" required style="border-radius: 8px;">
-                </div>
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-md-8">
-                    <label class="form-label fw-semibold text-secondary small">LOKASI / TEMPAT KEGIATAN</label>
-                    <input type="text" name="lokasi" class="form-control py-2" placeholder="Contoh: Aula Gedung UNSIKA" required style="border-radius: 8px;">
-                </div>
-                <div class="col-md-4">
-                    <label class="form-label fw-semibold text-secondary small">KUOTA PESERTA (KURSI)</label>
-                    <input type="number" name="kuota" class="form-control py-2" placeholder="Contoh: 100" min="1" required style="border-radius: 8px;">
-                </div>
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold text-secondary small">JENIS TIKET EVENT</label>
-                    <select name="jenis_event" class="form-select py-2" required style="border-radius: 8px;">
-                        <option value="Gratis">Gratis</option>
-                        <option value="Berbayar">Berbayar</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold text-secondary small">HARGA TIKET (ISI 0 JIKA GRATIS)</label>
-                    <input type="number" name="harga" class="form-control py-2" value="0" min="0" required style="border-radius: 8px;">
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label fw-semibold text-secondary small">DESKRIPSI LENGKAP EVENT</label>
-                <textarea name="deskripsi" class="form-control" rows="4" placeholder="Tuliskan detail mengenai rangkaian acara di sini..." required style="border-radius: 8px;"></textarea>
-            </div>
-
-            <div class="mb-4">
-                <label class="form-label fw-semibold text-secondary small">UPLOAD BANNER / GAMBAR EVENT</label>
-                <input type="file" name="gambar_event" class="form-control py-2" required style="border-radius: 8px;">
-                <div class="form-text text-muted small">Format disarankan: JPG, JPEG, atau PNG.</div>
-            </div>
-
-            <button type="submit" name="simpan_event" class="btn btn-dhikara w-100 py-3 text-uppercase tracking-wider">Simpan & Publikasikan Event</button>
-        </form>
     </div>
 </div>
-
-</body>
-</html>

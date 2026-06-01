@@ -108,7 +108,7 @@ $query = mysqli_query($conn, "
         font-family: 'Poppins', sans-serif; 
     }
 </style>
-<div class="container mb-5">
+<div class="container my-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
             <h3 class="fw-bold m-0" style="letter-spacing: -0.5px;">Kelola Pembayaran Peserta</h3>
@@ -171,10 +171,10 @@ $query = mysqli_query($conn, "
                         </td>
                         <td class="p-3 text-center">
                             <?php if ($row['status_pembayaran'] === 'Pending') { ?>
-                                <a href="?approve=<?= $row['id_pembayaran']; ?>" class="btn-action-edit me-1" onclick="return confirm('Validasi dan terbitkan tiket untuk peserta ini?');">Setujui</a>
-                                <a href="?reject=<?= $row['id_pembayaran']; ?>" class="btn-action-delete me-1" onclick="return confirm('Tolak bukti pembayaran ini?');">Tolak</a>
+                                <a href="?approve=<?= $row['id_pembayaran']; ?>" class="btn btn-action-edit btn-sm me-1 text-decoration-none" onclick="return confirm('Validasi dan terbitkan tiket untuk peserta ini?');">Setujui</a>
+                                <a href="?reject=<?= $row['id_pembayaran']; ?>" class="btn btn-action-delete btn-sm me-1 text-decoration-none" onclick="return confirm('Tolak bukti pembayaran ini?');">Tolak</a>
                             <?php } ?>
-                            <a href="?delete=<?= $row['id_pembayaran']; ?>" class="btn-action-delete" onclick="return confirm('Yakin mau hapus data pembayaran ini?');">Hapus</a>
+                            <a href="?delete=<?= $row['id_pembayaran']; ?>" class="btn btn-action-delete btn-sm text-decoration-none" onclick="return confirm('Yakin mau hapus data pembayaran ini?');">Hapus</a>
                         </td>
                     </tr>
                     <?php 

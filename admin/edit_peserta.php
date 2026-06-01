@@ -53,117 +53,62 @@ if (isset($_POST['update'])) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Peserta</title>
+<?php include_once '../header.php'; ?>
+<style>
+    .form-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+    }
+</style>
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card form-card p-5">
+                <h2 class="fw-bold mb-2" style="color: #E53935; letter-spacing: -0.5px;">Edit Peserta</h2>
+                <p class="text-muted small mb-4">Perbarui informasi data peserta secara manual</p>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f5f7fa;
-        }
-        .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        .container {
-            margin-top: 50px;
-        }
-        .btn {
-            border-radius: 10px;
-        }
-        .card-header {
-            border-radius: 15px 15px 0 0 !important;
-            font-weight: 600;
-        }
-        .password-note {
-            font-size: 0.8rem;
-            color: #6c757d;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-7">
-
-            <div class="card">
-
-                <div class="card-header bg-warning text-dark py-3 d-flex justify-content-between align-items-center">
-                    <span>Edit Peserta</span>
-                    <a href="dashboard.php" class="btn btn-light btn-sm">← Dashboard</a>
-                </div>
-
-                <div class="card-body p-4">
-                    <form method="POST">
-
-                        <div class="mb-3">
-                            <label class="form-label">Nama</label>
-                            <input type="text" name="nama" class="form-control"
-                                   value="<?= htmlspecialchars($data['nama']) ?>" required>
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary mb-2">Nama <span style="color: #E53935;">*</span></label>
+                        <input type="text" name="nama" class="form-control py-2" value="<?= htmlspecialchars($data['nama']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">NPM <span style="color: #E53935;">*</span></label>
+                            <input type="text" name="npm" class="form-control py-2" value="<?= htmlspecialchars($data['npm']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
                         </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">NPM</label>
-                            <input type="text" name="npm" class="form-control"
-                                   value="<?= htmlspecialchars($data['npm']) ?>" required>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">Jurusan <span style="color: #E53935;">*</span></label>
+                            <input type="text" name="jurusan" class="form-control py-2" value="<?= htmlspecialchars($data['jurusan']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
                         </div>
+                    </div>
 
-                        <!-- 3. Field jurusan -->
-                        <div class="mb-3">
-                            <label class="form-label">Jurusan</label>
-                            <input type="text" name="jurusan" class="form-control"
-                                   value="<?= htmlspecialchars($data['jurusan']) ?>" required>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">Email <span style="color: #E53935;">*</span></label>
+                            <input type="email" name="email" class="form-control py-2" value="<?= htmlspecialchars($data['email']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
                         </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Email</label>
-                            <input type="email" name="email" class="form-control"
-                                   value="<?= htmlspecialchars($data['email']) ?>" required>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-secondary mb-2">No HP <span style="color: #E53935;">*</span></label>
+                            <input type="text" name="no_hp" class="form-control py-2" value="<?= htmlspecialchars($data['no_hp']) ?>" required style="border-radius: 8px; border: 1px solid #ddd;">
                         </div>
+                    </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">No HP</label>
-                            <input type="text" name="no_hp" class="form-control"
-                                   value="<?= htmlspecialchars($data['no_hp']) ?>" required>
-                        </div>
-
-                        <!-- 4. Ganti password (opsional) -->
-                        <div class="mb-4">
-                            <label class="form-label">Password Baru <span class="password-note">(kosongkan jika tidak ingin diganti)</span></label>
-                            <input type="password" name="password" class="form-control"
-                                   placeholder="Isi hanya jika ingin mengganti password">
-                        </div>
-
-                        <div class="d-flex gap-2">
-                            <button type="submit" name="update" class="btn btn-warning px-4">
-                                Update Data
-                            </button>
-                            <a href="peserta.php" class="btn btn-outline-secondary px-4">
-                                Batal
-                            </a>
-                        </div>
-
-                    </form>
-                </div>
+                    <div class="mb-5">
+                        <label class="form-label fw-semibold text-secondary mb-2">Password (Opsional)</label>
+                        <input type="password" name="password" class="form-control py-2" placeholder="Isi hanya jika ingin mengubah password peserta" style="border-radius: 8px; border: 1px solid #ddd;">
+                        <small class="text-muted d-block mt-1">Biarkan kosong jika tidak ingin mengubah password lama.</small>
+                    </div>
+                    
+                    <div class="d-flex gap-3 pt-3">
+                        <button type="submit" name="update" class="btn px-5 fw-bold" style="background-color: #FFB300; color: white; border: none; border-radius: 8px;">Simpan Perubahan</button>
+                        <a href="peserta.php" class="btn btn-outline-secondary px-5 fw-bold" style="border-radius: 8px;">Batal</a>
+                    </div>
+                </form>
             </div>
-
         </div>
     </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
-

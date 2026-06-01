@@ -189,7 +189,7 @@
 ### Tambahan & Polish
 
 - `[ ]` Dashboard rekapitulasi admin (FR-A8): total peserta, total event, pendapatan
-- `[ ]` Konfirmasi hapus event dengan dialog JavaScript (FR-A7) — sudah ada `onclick confirm`
+- `[x]` Konfirmasi hapus event dengan dialog JavaScript (FR-A7) — sudah ada `onclick confirm`
 - `[ ]` Responsive mobile check semua halaman
 
 ### Dokumentasi

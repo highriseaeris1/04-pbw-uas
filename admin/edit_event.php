@@ -48,12 +48,12 @@ if (isset($_POST['update_event'])) {
         
         if (in_array($ekstensi, $ekstensi_diperbolehkan) === true) {
             // Hapus file gambar fisik lama dari folder uploads (jika bukan gambar default)
-            if ($data['gambar_event'] != 'default-event.jpg' && file_exists('../uploads/events/' . $data['gambar_event'])) {
-                unlink('../uploads/events/' . $data['gambar_event']);
+            if ($data['gambar_event'] != 'default-event.jpg' && file_exists('../uploads/' . $data['gambar_event'])) {
+                unlink('../uploads/' . $data['gambar_event']);
             }
             
             // Upload gambar baru ke folder uploads
-            move_uploaded_file($file_tmp, '../uploads/events/' . $nama_gambar_baru);
+            move_uploaded_file($file_tmp, '../uploads/' . $nama_gambar_baru);
             
             // Query update data beserta gambar baru
             $query_update = "UPDATE event SET 

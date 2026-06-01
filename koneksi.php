@@ -5,8 +5,8 @@ if (session_status() == PHP_SESSION_NONE) {
 }
 
 $host = "localhost";
-$user = "root";
-$pass = "";
+$user = "Red";
+$pass = "red";
 $db   = "db_event_kampus";
 
 $conn = mysqli_connect($host, $user, $pass, $db);

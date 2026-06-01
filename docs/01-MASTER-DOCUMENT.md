@@ -69,15 +69,17 @@ Selain membantu peserta, sistem ini juga membantu admin dalam mengelola event, m
 
 ### Fitur Utama
 
-| Fitur | Deskripsi |
-|---|---|
-| Kelola Event Kampus | Admin CRUD event (tambah, edit, hapus, lihat) |
-| Informasi Event Terpusat | Semua event tersedia dalam satu website |
-| Registrasi Peserta | Peserta mengisi data diri dan mendaftar event |
-| Pembayaran Event | Peserta melakukan pembayaran event berbayar |
-| Validasi Pembayaran | Admin memvalidasi pembayaran (Pending/Lunas/Ditolak) |
-| Tiket Masuk | Peserta mendapat tiket setelah pembayaran valid |
-| Download & Cetak Tiket PDF | Tiket dapat diunduh dan dicetak |
+| Fitur | Deskripsi | Modul Utama | Penanggung Jawab |
+|---|---|---|---|
+| Kelola Event Kampus | Admin CRUD event (tambah, edit, hapus, lihat) | **Modul Event** | Ratu |
+| Informasi Event Terpusat | Semua event tersedia dalam satu website | **Modul Event** | Ratu |
+| Registrasi Peserta | Peserta mendaftar event dan kelola pendaftarannya | **Modul Registrasi** | Dean |
+| Validasi Registrasi | Admin setujui/tolak registrasi (khusus gratis) | **Modul Registrasi** | Dean |
+| Pembayaran Event | Peserta upload bukti bayar event berbayar | **Modul Pembayaran** | Kira/Novellea |
+| Validasi Pembayaran | Admin setujui/tolak pembayaran (generate tiket) | **Modul Pembayaran** | Kira/Novellea |
+| Kelola Data Peserta | Admin melihat, menambah, mengubah data peserta | **Modul Peserta** | Atika |
+| Profil Peserta | Peserta dapat melihat/mengubah data dirinya | **Modul Peserta** | Atika |
+| Kelola Data Admin | Pengelolaan data hak akses admin sistem | **Modul Admin** | Ibnu |
 
 ### Batasan Sistem
 
@@ -252,33 +254,36 @@ peserta (1) ──────< registrasi >────── (1) event
 
 ```
 04-pbw-uas/
-├── index.php                  # Halaman utama (daftar event publik)
-├── login.php                  # Halaman login (admin & peserta)
-├── signup.php                 # Halaman registrasi akun peserta
-├── logout.php                 # Proses logout & destroy session
-├── koneksi.php                # Koneksi database + sanitize helper
-├── header.php                 # Navbar global (responsive session-aware)
-├── footer.php                 # Footer + Bootstrap JS
-├── detail_event.php           # Detail event + pendaftaran peserta
+├── index.php                  # Halaman utama [Modul: Event | PIC: Ratu]
+├── login.php                  # Halaman login [Modul: Auth | PIC: Bersama]
+├── signup.php                 # Halaman registrasi akun peserta [Modul: Auth | PIC: Ratu]
+├── logout.php                 # Proses logout [Modul: Auth | PIC: Bersama]
+├── koneksi.php                # Koneksi DB [Modul: Shared | PIC: Bersama]
+├── header.php                 # Navbar global [Modul: UI | PIC: Ratu]
+├── footer.php                 # Footer web [Modul: UI | PIC: Ratu]
+├── detail_event.php           # Detail + daftar event [Modul: Event/Registrasi | PIC: Ratu/Dean]
 │
 ├── admin/
-│   ├── dashboard.php          # Panel admin: daftar event + CRUD
-│   ├── tambah_event.php       # Form tambah event baru
-│   ├── edit_event.php         # Form edit event existing
-│   ├── peserta.php            # Lihat daftar peserta (CRUD Atika)
-│   ├── tambah_peserta.php     # Tambah peserta manual
-│   ├── edit_peserta.php       # Edit data peserta
-│   ├── hapus_peserta.php      # Hapus peserta
-│   └── kelola_registrasi.php  # Kelola pendaftaran (approve/reject/delete)
+│   ├── dashboard.php          # Panel admin CRUD Event [Modul: Event | PIC: Ratu]
+│   ├── tambah_event.php       # Form tambah event baru [Modul: Event | PIC: Ratu]
+│   ├── edit_event.php         # Form edit event [Modul: Event | PIC: Ratu]
+│   ├── peserta.php            # Daftar peserta admin [Modul: Peserta | PIC: Atika]
+│   ├── tambah_peserta.php     # Form peserta admin [Modul: Peserta | PIC: Atika]
+│   ├── edit_peserta.php       # Edit peserta admin [Modul: Peserta | PIC: Atika]
+│   ├── hapus_peserta.php      # Hapus peserta [Modul: Peserta | PIC: Atika]
+│   ├── kelola_registrasi.php  # Validasi registrasi [Modul: Registrasi | PIC: Dean]
+│   └── kelola_pembayaran.php  # Validasi pembayaran & tiket [Modul: Pembayaran | PIC: Kira/Novellea]
 │
 ├── peserta/
-│   ├── dashboard.php          # Dashboard peserta (welcome page)
-│   ├── dashboard-peserta.php  # Riwayat tiket & event peserta
-│   └── profile.php            # Profil peserta (lihat data)
+│   ├── dashboard.php          # Dashboard user (menu) [Modul: UI | PIC: Bersama]
+│   ├── dashboard-peserta.php  # Riwayat pendaftaran & tiket [Modul: Registrasi | PIC: Dean]
+│   ├── profile.php            # Profil peserta [Modul: Peserta | PIC: Atika]
+│   ├── pembayaran.php         # Halaman upload pembayaran [Modul: Pembayaran | PIC: Kira/Novellea]
+│   └── cetak_tiket.php        # Script generate PDF Tiket [Modul: Tiket | PIC: Kira/Novellea]
 │
-├── uploads/                   # Direktori penyimpanan media (gambar)
-│   ├── events/                # [Target] Folder khusus gambar poster event (Tugas Ratu)
-│   └── payments/              # [Target] Folder khusus bukti pembayaran (Tugas Kira/Novellea)
+├── uploads/                   # Media penyimpanan
+│   ├── events/                # Poster event [Modul: Event | PIC: Ratu]
+│   └── payments/              # Bukti transfer [Modul: Pembayaran | PIC: Kira/Novellea]
 │
 └── references/                # Dokumentasi & referensi
     ├── docs/                  # Dokumen-dokumen master
@@ -306,14 +311,14 @@ Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh 
     -   **Modul Terkait:** CRUD Event.
     -   **Aktor:** Admin (Upload & Hapus), Peserta (View).
     -   **Penanggung Jawab (Tugas):** **Ratu**.
-    -   **Perbaikan yang diperlukan:** Kode yang ada saat ini (`admin/tambah_event.php`, `admin/edit_event.php`, `index.php`, `detail_event.php`) masih menggunakan path `/uploads/` secara langsung. Ini harus diubah agar masuk ke dalam subfolder `/uploads/events/`. Gambar *default* juga harus dipindahkan.
+    -   **Status:** ✅ Sudah diimplementasikan (Path upload sudah diubah dan gambar lama dipindahkan).
 
 2.  **`uploads/payments/` (Manajemen Bukti Transfer)**
     -   **Fungsi:** Menyimpan gambar tangkapan layar (screenshot) atau struk bukti pembayaran dari peserta.
     -   **Modul Terkait:** CRUD Pembayaran.
     -   **Aktor:** Peserta (Upload), Admin (View / Review).
     -   **Penanggung Jawab (Tugas):** **Kira/Novellea**.
-    -   **Implementasi Baru:** Saat pembuatan modul pembayaran oleh Kira/Novellea, sistem harus menggunakan `move_uploaded_file()` ke folder `uploads/payments/`. Format nama file disarankan menggunakan *prefix* yang jelas seperti `bukti_{id_registrasi}_{timestamp}.jpg` agar unik dan mudah dilacak.
+    -   **Status:** ✅ Sudah diimplementasikan dengan `move_uploaded_file()` dan auto-naming menggunakan format unik.
 
 ---
 
@@ -359,7 +364,7 @@ Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh 
 
 > 📎 **Status implementasi, masalah teknis, dan task list detail per anggota telah dipindahkan ke dokumen terpisah yang di-versioning:**
 >
-> **→ [`references/docs/tasks/TASK-LIST_v0.8-alpha.md`](tasks/TASK-LIST_v0.8-alpha.md)**
+> **→ [`references/docs/tasks/TASK-LIST_v0.12-alpha.md`](tasks/TASK-LIST_v0.12-alpha.md)**
 >
 > Dokumen tersebut berisi: status fitur (selesai/belum/perlu perbaikan), daftar masalah teknis, checklist per anggota, dan prioritas deadline.
 

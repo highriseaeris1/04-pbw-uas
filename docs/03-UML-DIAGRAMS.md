@@ -5,7 +5,22 @@
 
 ---
 
-## 1. Use Case Diagram
+## 1. Pemetaan Modul & Penanggung Jawab
+
+Tabel berikut memperjelas penanggung jawab (PIC) untuk setiap modul atau entitas (Use Case) pada sistem:
+
+| Modul / Domain | Penanggung Jawab (PIC) | Branch | Use Case Utama |
+|---|---|---|---|
+| **Auth & UI Global** | Ratu & Bersama | `feat/ratu` dkk. | Login, Register, Template Frontend |
+| **Event** | Ratu Bilqis Febriyani | `feat/ratu` | Kelola Event (CRUD), Daftar Event Publik |
+| **Registrasi** | Deandra Putra Y. (Dean) | `feat/dean` | Pendaftaran, Kelola & Validasi Registrasi |
+| **Pembayaran & Tiket** | Kira / Novellea | `feat/novellea` | Upload Bukti, Validasi Lunas, Auto-Generate Tiket |
+| **Peserta** | Atika Sari Ramadhani | `feat/atika` | Profil Peserta, Kelola Data Peserta oleh Admin |
+| **Admin** | Ibnu Rahman M. | `feat/ibnu` | Kelola Data Akun Admin |
+
+---
+
+## 2. Use Case Diagram
 
 ```mermaid
 graph LR
@@ -48,7 +63,7 @@ graph LR
 
 ---
 
-## 2. Use Case Scenario Tables
+## 3. Use Case Scenario Tables
 
 ### UC-A2: Kelola Event (CRUD)
 
@@ -86,11 +101,11 @@ graph LR
 | **Main Flow** | 1. Peserta upload bukti bayar → 2. INSERT ke tabel pembayaran (Pending) → 3. UPDATE status registrasi menjadi "Menunggu Validasi" → 4. Admin validasi → 5. Status Lunas |
 | **Post-Condition** | Data pembayaran tersimpan, menunggu validasi admin |
 | **Tabel DB** | `pembayaran` |
-| **File** | `peserta/pembayaran.php` (belum ada) |
+| **File** | `peserta/pembayaran.php`, `admin/kelola_pembayaran.php` |
 
 ---
 
-## 3. Activity Diagram — Peserta
+## 4. Activity Diagram — Peserta
 
 ```mermaid
 flowchart TD
@@ -120,7 +135,7 @@ flowchart TD
 
 ---
 
-## 4. Activity Diagram — Admin
+## 5. Activity Diagram — Admin
 
 ```mermaid
 flowchart TD
@@ -145,7 +160,7 @@ flowchart TD
 
 ---
 
-## 5. Entity Relationship Diagram (ERD) — Mermaid
+## 6. Entity Relationship Diagram (ERD) — Mermaid
 
 ```mermaid
 erDiagram
@@ -213,7 +228,7 @@ erDiagram
 
 ---
 
-## 6. Class Diagram (Konseptual)
+## 7. Class Diagram (Konseptual)
 
 ```mermaid
 classDiagram
@@ -308,7 +323,7 @@ classDiagram
 
 ---
 
-## 7. Sequence Diagram — Pendaftaran Event (Gratis)
+## 8. Sequence Diagram — Pendaftaran Event (Gratis)
 
 ```mermaid
 sequenceDiagram
@@ -332,7 +347,7 @@ sequenceDiagram
 
 ---
 
-## 8. Sequence Diagram — Pendaftaran Event (Berbayar)
+## 9. Sequence Diagram — Pendaftaran Event (Berbayar)
 
 ```mermaid
 sequenceDiagram
@@ -371,7 +386,7 @@ sequenceDiagram
 
 ---
 
-## 9. Sequence Diagram — Login System
+## 10. Sequence Diagram — Login System
 
 ```mermaid
 sequenceDiagram
@@ -403,7 +418,7 @@ sequenceDiagram
 
 ---
 
-## 10. Deployment Diagram
+## 11. Deployment Diagram
 
 ```mermaid
 graph LR
@@ -433,7 +448,7 @@ graph LR
 
 ---
 
-## 11. Sitemap / Navigation Map
+## 12. Sitemap / Navigation Map
 
 ```mermaid
 graph TD
@@ -449,12 +464,15 @@ graph TD
         A_EDIT["admin/edit_event.php<br/>Edit Event"]
         A_PST["admin/peserta.php<br/>Daftar Peserta"]
         A_TREG["admin/kelola_registrasi.php<br/>Kelola Registrasi"]
+        A_TPAY["admin/kelola_pembayaran.php<br/>Kelola Pembayaran"]
     end
 
     subgraph PESERTA["Panel Peserta"]
         P_DASH["peserta/dashboard.php<br/>Welcome + Menu"]
         P_HIST["peserta/dashboard-peserta.php<br/>Riwayat Tiket"]
         P_PROF["peserta/profile.php<br/>Profil Saya"]
+        P_PAY["peserta/pembayaran.php<br/>Pembayaran"]
+        P_PRINT["peserta/cetak_tiket.php<br/>Cetak PDF Tiket"]
     end
 
     INDEX --> LOGIN
@@ -468,10 +486,13 @@ graph TD
     A_DASH --> A_EDIT
     A_DASH --> A_PST
     A_DASH --> A_TREG
+    A_DASH --> A_TPAY
     A_DASH --> LOGOUT
 
     P_DASH --> P_PROF
     P_DASH --> P_HIST
+    P_DASH --> P_PAY
+    P_DASH --> P_PRINT
     P_DASH --> INDEX
     P_DASH --> LOGOUT
 ```

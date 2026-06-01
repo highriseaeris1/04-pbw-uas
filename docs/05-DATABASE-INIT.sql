@@ -94,6 +94,6 @@ CREATE TABLE IF NOT EXISTS tiket_masuk (
 
 -- Admin default (password: admin123 — hashed)
 INSERT INTO admin (username, password, nama_admin) VALUES
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator');
--- NOTE: password hash di atas adalah contoh. Generate ulang dengan:
--- password_hash('admin123', PASSWORD_DEFAULT)
+('admin', '$2y$10$xJxP6VcRw14GGTS8E95eyetKqyoMYyfakNKjg4ACipWR.1LmKO.vW', 'Administrator'),
+('kira-novellea', '$2y$10$gStsjST7jSY6EXl1XCZfAetZM24qvPYUpO1uWD/Mubl4SfKoktZ0u', 'Kira Novellea');
+-- NOTE: password di atas digenerate dengan password_hash() PHP

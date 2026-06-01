@@ -47,31 +47,40 @@ if (isset($_POST['update_event'])) {
         $target_dir = __DIR__ . '/../uploads/events/';
         // Memastikan folder uploads/events ada secara dinamis
         if (!is_dir($target_dir)) {
-            mkdir($target_dir, 0777, true);
+            @mkdir($target_dir, 0777, true);
         }
         // Atur permission folder secara dinamis untuk mengatasi isu hak akses di deployment publik
         @chmod(__DIR__ . '/../uploads', 0777);
         @chmod($target_dir, 0777);
+        
+        // Cek apakah folder benar-benar bisa ditulis oleh PHP
+        if (!is_writable($target_dir)) {
+            $real_path = realpath(__DIR__ . '/../uploads');
+            $path_str = $real_path ? $real_path : __DIR__ . '/../uploads';
+            echo "<script>alert('ERROR PERMISSION: Folder uploads/events tidak dapat ditulis oleh web server!\\n\\nSilakan jalankan perintah berikut di terminal server Anda:\\nsudo chmod -R 777 " . addslashes($path_str) . "'); window.history.back();</script>";
+            exit();
+        }
         
         $ekstensi_diperbolehkan = array('png', 'jpg', 'jpeg');
         $x = explode('.', $gambar);
         $ekstensi = strtolower(end($x));
         $file_tmp = $_FILES['gambar_event']['tmp_name'];
         
-        // Mengubah nama file baru secara acak
-        $nama_gambar_baru = rand(1, 99999999) . '_' . str_replace(' ', '_', strtolower($nama_event)) . '.' . $ekstensi;
+        // Mengubah nama file baru secara acak dan membersihkan karakter khusus
+        $clean_nama_event = preg_replace('/[^a-zA-Z0-9_-]/', '', str_replace(' ', '_', strtolower($nama_event)));
+        $nama_gambar_baru = rand(1, 99999999) . '_' . $clean_nama_event . '.' . $ekstensi;
         $target_file = $target_dir . $nama_gambar_baru;
         
         if (in_array($ekstensi, $ekstensi_diperbolehkan) === true) {
             // Hapus file gambar fisik lama dari folder uploads/events/ (jika bukan gambar default)
             $old_file = $target_dir . $data['gambar_event'];
             if ($data['gambar_event'] != 'default-event.jpg' && file_exists($old_file)) {
-                unlink($old_file);
+                @unlink($old_file);
             }
             
             // Upload gambar baru ke folder uploads/events/
             if (!move_uploaded_file($file_tmp, $target_file)) {
-                echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Path: " . addslashes($target_file) . "'); window.history.back();</script>";
+                echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Kemungkinan diblokir oleh konfigurasi server (misal: open_basedir atau SELinux). Path: " . addslashes($target_file) . "'); window.history.back();</script>";
                 exit();
             }
             

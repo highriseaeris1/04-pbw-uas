@@ -133,9 +133,6 @@
 | `admin/kelola_registrasi.php` | Admin: Setujui, Tolak, Hapus pendaftaran (JOIN 3 tabel) |
 | `peserta/dashboard-peserta.php` | Peserta: Lihat riwayat event + batalkan pendaftaran |
 
-### Catatan Penting
-
-> ⚠️ Kode menggunakan tabel `pendaftaran` dengan kolom `id`, `tgl_daftar`, `status`. Ini **berbeda** dari skema DB resmi yang menggunakan tabel `registrasi` dengan kolom `id_registrasi`, `tanggal_daftar`, `status_registrasi`. **Harus disinkronkan.**
 
 ---
 

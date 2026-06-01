@@ -9,8 +9,8 @@
 
 | No | Anggota | Modul CRUD | Branch Git | Status |
 |----|---|---|---|---|
-| 1 | **Ibnu Rahman Mulmuflihun** | CRUD Data Admin | `feat/ibnu` | ❌ Belum ada kode |
-| 2 | **Atika Sari Ramadhani** | CRUD Data Peserta | `feat/atika` | ⚠️ Ada tapi butuh perbaikan |
+| 1 | **Ibnu Rahman Mulmuflihun** | CRUD Data Admin | `feat/ibnu` | ✅ Selesai |
+| 2 | **Atika Sari Ramadhani** | CRUD Data Peserta | `feat/atika` | ✅ Selesai |
 | 3 | **Ratu Bilqis Febriyani** | CRUD Data Event | `feat/ratu` | ✅ Selesai |
 | 4 | **Deandra Putra Yuriansyah** | CRUD Data Registrasi | `feat/dean` | ✅ Selesai |
 | 5 | **Kira/Novellea** | CRUD Data Pembayaran | `feat/novellea` | ✅ Selesai |
@@ -23,10 +23,10 @@
 
 | Operasi | Deskripsi | Status |
 |---|---|---|
-| **C**reate | Menambahkan data admin baru | ❌ Belum |
-| **R**ead | Melihat daftar admin | ❌ Belum |
-| **U**pdate | Mengubah informasi admin | ❌ Belum |
-| **D**elete | Menghapus data admin | ❌ Belum |
+| **C**reate | Menambahkan data admin baru | ✅ Selesai |
+| **R**ead | Melihat daftar admin | ✅ Selesai |
+| **U**pdate | Mengubah informasi admin | ✅ Selesai |
+| **D**elete | Menghapus data admin | ✅ Selesai |
 
 ### File yang Harus Dibuat
 
@@ -46,7 +46,7 @@
 
 ### Catatan
 
-> ⚠️ Branch `feat/ibnu` masih di commit awal (`initial commit`). Belum ada kode CRUD admin sama sekali.
+> ✅ Branch `feat/ibnu` sudah digabungkan dan diperbaiki. CRUD admin sudah berfungsi penuh.
 
 ---
 

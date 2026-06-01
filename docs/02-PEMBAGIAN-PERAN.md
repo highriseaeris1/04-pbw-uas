@@ -17,7 +17,7 @@
 
 ---
 
-## 1. Ibnu Rahman Mulmuflihun — CRUD Admin
+## 1. Ibnu Rahman Mulmuflihun — CRUD Admin [Modul: Admin]
 
 ### Tanggung Jawab
 
@@ -50,7 +50,7 @@
 
 ---
 
-## 2. Atika Sari Ramadhani — CRUD Peserta
+## 2. Atika Sari Ramadhani — CRUD Peserta [Modul: Peserta]
 
 ### Tanggung Jawab
 
@@ -82,7 +82,7 @@
 
 ---
 
-## 3. Ratu Bilqis Febriyani — CRUD Event
+## 3. Ratu Bilqis Febriyani — CRUD Event [Modul: Event & UI/Auth Global]
 
 ### Tanggung Jawab
 
@@ -114,7 +114,7 @@
 
 ---
 
-## 4. Deandra Putra Yuriansyah (Dean) — CRUD Registrasi
+## 4. Deandra Putra Yuriansyah (Dean) — CRUD Registrasi [Modul: Registrasi]
 
 ### Tanggung Jawab
 
@@ -139,7 +139,7 @@
 
 ---
 
-## 5. Kira/Novellea — CRUD Pembayaran
+## 5. Kira/Novellea — CRUD Pembayaran [Modul: Pembayaran & Tiket]
 
 ### Tanggung Jawab
 
@@ -173,7 +173,7 @@
 
 ---
 
-## Tanggung Jawab Bersama / Shared
+## Tanggung Jawab Bersama / Shared [Modul: Shared & Infrastruktur]
 
 | Tugas | Penanggung Jawab |
 |---|---|

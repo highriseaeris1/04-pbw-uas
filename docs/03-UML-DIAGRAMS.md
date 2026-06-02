@@ -465,8 +465,15 @@ graph TD
         A_ADD["admin/tambah_event.php<br/>Tambah Event"]
         A_EDIT["admin/edit_event.php<br/>Edit Event"]
         A_PST["admin/peserta.php<br/>Daftar Peserta"]
+        A_TADD["admin/tambah_peserta.php<br/>Tambah Peserta"]
+        A_TEDIT["admin/edit_peserta.php<br/>Edit Peserta"]
         A_TREG["admin/kelola_registrasi.php<br/>Kelola Registrasi"]
         A_TPAY["admin/kelola_pembayaran.php<br/>Kelola Pembayaran"]
+        A_ADM["admin/kelola_admin.php<br/>Kelola Admin"]
+        A_AADD["admin/tambah_admin.php<br/>Tambah Admin"]
+        A_AEDIT["admin/edit_admin.php<br/>Edit Admin"]
+        A_EPDF["admin/export_pdf.php<br/>Export PDF"]
+        A_EEXL["admin/export_excel.php<br/>Export Excel"]
     end
 
     subgraph PESERTA["Panel Peserta"]
@@ -488,7 +495,19 @@ graph TD
     A_DASH --> A_PST
     A_DASH --> A_TREG
     A_DASH --> A_TPAY
+    A_DASH --> A_ADM
     A_DASH --> LOGOUT
+
+    A_PST --> A_TADD
+    A_PST --> A_TEDIT
+
+    A_ADM --> A_AADD
+    A_ADM --> A_AEDIT
+
+    A_TREG --> A_EPDF
+    A_TREG --> A_EEXL
+    A_TPAY --> A_EPDF
+    A_TPAY --> A_EEXL
 
     P_DASH --> P_PROF
     P_DASH --> P_PAY

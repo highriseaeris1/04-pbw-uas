@@ -3,11 +3,10 @@
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
-// Panggil koneksi dan header (navbar)
+// Jalur diperbaiki langsung ke root sesuai posisi file terbarumu
 include_once __DIR__ . '/koneksi.php';
 include_once __DIR__ . '/header.php';
 
-// Mengambil data event untuk ditampilkan di beranda
 $query_event = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal ASC");
 ?>
 
@@ -27,13 +26,19 @@ $query_event = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal ASC");
             <?php while($row = mysqli_fetch_assoc($query_event)): ?>
                 <div class="col-md-4">
                     <div class="card h-100 shadow-sm border-0" style="border-radius: 16px; overflow: hidden; background: #ffffff;">
-                        <img src="uploads/<?= $row['gambar_event'] ? $row['gambar_event'] : 'default-event.jpg'; ?>" class="card-img-top" style="height: 220px; object-fit: cover;">
+                        <?php
+                        $gambar = $row['gambar_event'] ? basename($row['gambar_event']) : 'default-event.jpg';
+                        $gambar_path = 'uploads/events/' . $gambar;
+                        // Fallback ke root folder uploads jika file belum dipindahkan ke subfolder
+                        if ($row['gambar_event'] && !file_exists(__DIR__ . '/' . $gambar_path) && file_exists(__DIR__ . '/uploads/' . $gambar)) {
+                            $gambar_path = 'uploads/' . $gambar;
+                        }
+                        ?>
+                        <img src="<?= htmlspecialchars($gambar_path); ?>" class="card-img-top" style="height: 220px; object-fit: cover;">
                         <div class="card-body p-4">
-                            <h5 class="fw-bold mb-2 text-dark" style="letter-spacing: -0.3px;"><?= htmlspecialchars($row['nama_event']); ?></h5>
-                            <p class="text-muted small mb-3"><?= htmlspecialchars(substr($row['deskripsi'], 0, 100)); ?>...</p>
-                            <span class="fw-bold " style="color: #E53935; font-size: 16px;">
-                                <?= $row['jenis_event'] == 'Gratis' ? 'Gratis' : 'Rp '.number_format($row['harga'], 0, ',', '.'); ?>
-                            </span>
+                            <h5 class="fw-bold mb-2 text-dark" style="letter-spacing: -0.3px;"><?= $row['nama_event']; ?></h5>
+                            <p class="text-muted small mb-3"><?= substr($row['deskripsi'], 0, 100); ?>...</p>
+                            <span class="fw-bold " style="color: #E53935; font-size: 16px;"><?= $row['jenis_event'] == 'Gratis' ? 'Gratis' : 'Rp '.number_format($row['harga'], 0, ',', '.'); ?></span>
                         </div>
                         <div class="card-footer bg-white border-0 p-4 pt-0">
                             <a href="detail_event.php?id=<?= $row['id_event']; ?>" class="btn btn-outline-danger btn-sm w-100 py-2 fw-semibold" style="border-radius: 8px; border-color: #E53935; color: #E53935;">Lihat Detail &amp; Daftar</a>
@@ -42,14 +47,14 @@ $query_event = mysqli_query($conn, "SELECT * FROM event ORDER BY tanggal ASC");
                 </div>
             <?php endwhile; ?>
         <?php else: ?>
-            <div class="col-12 text-center text-muted">
-                <p>Belum ada event yang tersedia.</p>
+            <div class="col-12 text-center text-muted py-5">
+                <p>Belum ada event tersedia saat ini.</p>
             </div>
         <?php endif; ?>
     </div>
 </div>
 
-<?php 
-// Panggil footer di bagian paling bawah
-include_once __DIR__ . '/footer.php'; 
+<?php
+// Jalur footer diperbaiki langsung ke root
+include_once __DIR__ . '/footer.php';
 ?>

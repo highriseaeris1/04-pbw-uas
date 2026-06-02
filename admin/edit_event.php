@@ -25,6 +25,12 @@ if (mysqli_num_rows($query) == 0) {
 }
 $data = mysqli_fetch_assoc($query);
 
+// Cek jika ukuran request melebihi post_max_size
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && empty($_FILES)) {
+    echo "<script>alert('Ukuran berkas yang diunggah melebihi batas maksimal server. Silakan kompres berkas Anda terlebih dahulu.'); window.history.back();</script>";
+    exit();
+}
+
 // Proses Update Event
 if (isset($_POST['update_event'])) {
     $nama_event  = mysqli_real_escape_string($conn, $_POST['nama_event']);
@@ -40,7 +46,12 @@ if (isset($_POST['update_event'])) {
     $gambar = $_FILES['gambar_event']['name'];
     if ($gambar != "") {
         if ($_FILES['gambar_event']['error'] !== UPLOAD_ERR_OK) {
-            echo "<script>alert('Gagal mengunggah file. Error kode: " . $_FILES['gambar_event']['error'] . "'); window.history.back();</script>";
+            $error_code = $_FILES['gambar_event']['error'];
+            $msg = "Gagal mengunggah gambar (Error: $error_code).";
+            if ($error_code === UPLOAD_ERR_INI_SIZE || $error_code === UPLOAD_ERR_FORM_SIZE) {
+                $msg = "Ukuran file gambar terlalu besar! Silakan pilih file yang lebih kecil atau kompres terlebih dahulu.";
+            }
+            echo "<script>alert('" . addslashes($msg) . "'); window.history.back();</script>";
             exit();
         }
 
@@ -55,9 +66,7 @@ if (isset($_POST['update_event'])) {
         
         // Cek apakah folder benar-benar bisa ditulis oleh PHP
         if (!is_writable($target_dir)) {
-            $real_path = realpath(__DIR__ . '/../uploads/events');
-            $path_str = $real_path ? $real_path : __DIR__ . '/../uploads/events';
-            echo "<script>alert('ERROR PERMISSION: Folder uploads/events tidak dapat ditulis oleh web server!\\n\\nSilakan jalankan perintah berikut di terminal server Anda:\\nsudo chmod -R 777 " . addslashes($path_str) . "'); window.history.back();</script>";
+            echo "<script>alert('Gagal mengunggah gambar. Folder penyimpanan tidak dapat ditulis. Silakan hubungi administrator.'); window.history.back();</script>";
             exit();
         }
         
@@ -80,7 +89,7 @@ if (isset($_POST['update_event'])) {
             
             // Upload gambar baru ke folder uploads/events/
             if (!move_uploaded_file($file_tmp, $target_file)) {
-                echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Kemungkinan diblokir oleh konfigurasi server (misal: open_basedir atau SELinux). Path: " . addslashes($target_file) . "'); window.history.back();</script>";
+                echo "<script>alert('Gagal menyimpan berkas ke server. Silakan coba lagi atau hubungi administrator.'); window.history.back();</script>";
                 exit();
             }
             

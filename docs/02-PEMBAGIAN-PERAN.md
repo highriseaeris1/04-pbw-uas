@@ -120,7 +120,7 @@
 
 | File | Fitur |
 |---|---|
-| `detail_event.php` | Peserta menekan tombol "Daftar Event" → INSERT ke tabel `pendaftaran` |
+| `detail_event.php` | Peserta menekan tombol "Daftar Event" → INSERT ke tabel `registrasi` |
 | `admin/kelola_registrasi.php` | Admin: Setujui, Tolak, Hapus pendaftaran (JOIN 3 tabel) |
 | `peserta/dashboard-peserta.php` | Peserta: Lihat riwayat event + batalkan pendaftaran |
 
@@ -189,11 +189,11 @@ Ibnu Rahman (CRUD Admin):
 └── admin/hapus_admin.php      [SELESAI ✅]
 
 Atika (CRUD Peserta):
-├── admin/peserta.php          [ADA - PERLU PERBAIKAN]
-├── admin/tambah_peserta.php   [ADA - PERLU PERBAIKAN]
-├── admin/edit_peserta.php     [ADA - PERLU PERBAIKAN]
-├── admin/hapus_peserta.php    [ADA - PERLU PERBAIKAN]
-└── peserta/profile.php        [ADA - PERLU PERBAIKAN]
+├── admin/peserta.php          [SELESAI ✅]
+├── admin/tambah_peserta.php   [SELESAI ✅]
+├── admin/edit_peserta.php     [SELESAI ✅]
+├── admin/hapus_peserta.php    [SELESAI ✅]
+└── peserta/profile.php        [SELESAI ✅]
 
 Ratu (CRUD Event):
 ├── admin/dashboard.php        [SELESAI ✅]

@@ -470,8 +470,7 @@ graph TD
     end
 
     subgraph PESERTA["Panel Peserta"]
-        P_DASH["peserta/dashboard.php<br/>Welcome + Menu"]
-        P_HIST["peserta/dashboard-peserta.php<br/>Riwayat Tiket"]
+        P_DASH["peserta/dashboard-peserta.php<br/>Dashboard Peserta"]
         P_PROF["peserta/profile.php<br/>Profil Saya"]
         P_PAY["peserta/pembayaran.php<br/>Pembayaran"]
         P_PRINT["peserta/cetak_tiket.php<br/>Cetak PDF Tiket"]
@@ -492,7 +491,6 @@ graph TD
     A_DASH --> LOGOUT
 
     P_DASH --> P_PROF
-    P_DASH --> P_HIST
     P_DASH --> P_PAY
     P_DASH --> P_PRINT
     P_DASH --> INDEX

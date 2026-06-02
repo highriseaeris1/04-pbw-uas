@@ -1,18 +1,20 @@
 <?php
-// peserta/pembayaran.php
+// path to the participant payment page
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 include_once __DIR__ . '/../koneksi.php';
 
+// redirect to login page if participant is not authenticated
 if (!isset($_SESSION['id_peserta'])) {
     header("Location: ../login.php");
     exit();
 }
 
+// retrieve registration id from the query parameter
 $id_registrasi = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
-// Ambil data registrasi dan event
+// fetch registration and associated event details for the logged in participant
 $query = mysqli_query($conn, "
     SELECT r.*, e.nama_event, e.harga, e.jenis_event
     FROM registrasi r
@@ -22,56 +24,74 @@ $query = mysqli_query($conn, "
 
 $registrasi = mysqli_fetch_assoc($query);
 
+// redirect to dashboard if the registration record does not exist
 if (!$registrasi) {
-    echo "<script>alert('Data tidak ditemukan!'); window.location='dashboard.php';</script>";
+    echo "<script>alert('Data tidak ditemukan!'); window.location='dashboard-peserta.php';</script>";
     exit();
 }
 
-// Proses upload bukti pembayaran
+// handle proof of payment upload form submission
 if (isset($_POST['upload_bukti'])) {
     $file = $_FILES['bukti_pembayaran'];
     
-        if ($file['error'] !== UPLOAD_ERR_OK) {
-            echo "<script>alert('Gagal mengunggah file. Error kode: " . $file['error'] . "'); window.history.back();</script>";
-            exit();
-        }
+    // check if the file upload encountered any errors
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        echo "<script>alert('Gagal mengunggah file. Error kode: " . $file['error'] . "'); window.history.back();</script>";
+        exit();
+    }
 
-        $target_dir = __DIR__ . '/../uploads/payments/';
-        // Memastikan folder uploads/payments ada secara dinamis
-        if (!is_dir($target_dir)) {
-            @mkdir($target_dir, 0777, true);
-        }
-        // Atur permission folder secara dinamis untuk mengatasi isu hak akses di deployment publik
-        @chmod(__DIR__ . '/../uploads', 0777);
-        @chmod($target_dir, 0777);
+    // define the upload directory path
+    $target_dir = __DIR__ . '/../uploads/payments/';
+    
+    // create the upload directory if it does not exist
+    if (!is_dir($target_dir)) {
+        @mkdir($target_dir, 0777, true);
+    }
+    
+    // adjust directory permissions to prevent server access issues
+    @chmod(__DIR__ . '/../uploads', 0777);
+    @chmod($target_dir, 0777);
+    
+    // verify if the target directory is writable by the web server
+    if (!is_writable($target_dir)) {
+        $real_path = realpath(__DIR__ . '/../uploads');
+        $path_str = $real_path ? $real_path : __DIR__ . '/../uploads';
+        echo "<script>alert('ERROR PERMISSION: Folder uploads/payments tidak dapat ditulis oleh web server!\\n\\nSilakan jalankan perintah berikut di terminal server Anda:\\nsudo chmod -R 777 " . addslashes($path_str) . "'); window.history.back();</script>";
+        exit();
+    }
+    
+    // clean the uploaded filename from special characters to avoid url issues
+    $clean_nama_file = preg_replace('/[^a-zA-Z0-9_.-]/', '', str_replace(' ', '_', strtolower(basename($file['name']))));
+    
+    // append timestamp to make the filename unique
+    $nama_file = time() . '_' . $clean_nama_file;
+    
+    // combine directory and filename to get the target file path
+    $target_file = $target_dir . $nama_file;
+    
+    // attempt to move the uploaded file to the target destination
+    if (move_uploaded_file($file['tmp_name'], $target_file)) {
+        $jumlah = $registrasi['harga'];
         
-        // Cek apakah folder benar-benar bisa ditulis oleh PHP
-        if (!is_writable($target_dir)) {
-            $real_path = realpath(__DIR__ . '/../uploads');
-            $path_str = $real_path ? $real_path : __DIR__ . '/../uploads';
-            echo "<script>alert('ERROR PERMISSION: Folder uploads/payments tidak dapat ditulis oleh web server!\\n\\nSilakan jalankan perintah berikut di terminal server Anda:\\nsudo chmod -R 777 " . addslashes($path_str) . "'); window.history.back();</script>";
-            exit();
-        }
+        // insert the payment record into the database with pending status
+        mysqli_query($conn, "
+            INSERT INTO pembayaran (id_registrasi, jumlah_bayar, bukti_pembayaran, status_pembayaran, tanggal_bayar)
+            VALUES ('$id_registrasi', '$jumlah', '$nama_file', 'Pending', NOW())
+        ");
         
-        // Membersihkan nama file dari karakter khusus
-        $clean_nama_file = preg_replace('/[^a-zA-Z0-9_.-]/', '', str_replace(' ', '_', strtolower(basename($file['name']))));
-        $nama_file = time() . '_' . $clean_nama_file;
-        $target_file = $target_dir . $nama_file;
+        // update the registration status to waiting validation
+        mysqli_query($conn, "
+            UPDATE registrasi
+            SET status_registrasi = 'Menunggu Validasi'
+            WHERE id_registrasi = '$id_registrasi'
+        ");
         
-        if (move_uploaded_file($file['tmp_name'], $target_file)) {
-            // Simpan record pembayaran
-            $jumlah = $registrasi['harga'];
-            mysqli_query($conn, "
-                INSERT INTO pembayaran (id_registrasi, jumlah_bayar, bukti_pembayaran, status_pembayaran, tanggal_bayar)
-                VALUES ('$id_registrasi', '$jumlah', '$nama_file', 'Pending', NOW())
-            ");
-            
-            echo "<script>alert('Bukti pembayaran berhasil diunggah! Tunggu verifikasi admin.'); window.location='dashboard.php';</script>";
-            exit();
-        } else {
-            echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Kemungkinan diblokir oleh konfigurasi server (misal: open_basedir atau SELinux). Path: " . addslashes($target_file) . "'); window.history.back();</script>";
-            exit();
-        }
+        echo "<script>alert('Bukti pembayaran berhasil diunggah! Tunggu verifikasi admin.'); window.location='dashboard-peserta.php';</script>";
+        exit();
+    } else {
+        echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Kemungkinan diblokir oleh konfigurasi server (misal: open_basedir atau SELinux). Path: " . addslashes($target_file) . "'); window.history.back();</script>";
+        exit();
+    }
 }
 ?>
 
@@ -93,7 +113,7 @@ if (isset($_POST['upload_bukti'])) {
     <div class="container">
         <span class="navbar-brand" style="color: #E53935; font-weight: 700;">💳 Pembayaran</span>
         <div class="ms-auto">
-            <a href="dashboard.php" class="btn btn-outline-secondary btn-sm">← Kembali</a>
+            <a href="dashboard-peserta.php" class="btn btn-outline-secondary btn-sm">← Kembali</a>
         </div>
     </div>
 </nav>
@@ -137,7 +157,7 @@ if (isset($_POST['upload_bukti'])) {
 
                     <hr class="my-4">
 
-                    <a href="dashboard.php" class="btn btn-outline-secondary w-100">Kembali ke Dashboard</a>
+                    <a href="dashboard-peserta.php" class="btn btn-outline-secondary w-100">Kembali ke Dashboard</a>
                 </div>
             </div>
         </div>

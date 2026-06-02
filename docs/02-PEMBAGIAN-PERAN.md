@@ -217,8 +217,7 @@ Kira/Novellea (CRUD Pembayaran, Tiket, & Export Laporan):
 ├── admin/export_pdf.php             [SELESAI ✅]
 ├── admin/export_excel.php           [SELESAI ✅]
 ├── koneksi.php                      [SELESAI ✅]
-├── logout.php                       [SELESAI ✅]
-└── peserta/dashboard.php            [SELESAI ✅]
+└── logout.php                       [SELESAI ✅]
 ```
 
 ---

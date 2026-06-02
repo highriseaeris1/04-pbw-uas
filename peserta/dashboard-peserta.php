@@ -92,12 +92,16 @@ $query_riwayat = mysqli_query($conn, "
                             <!-- Label Status Pendaftaran -->
                             <?php if($row['status_registrasi'] == 'Disetujui'): ?>
                                 <span class="badge bg-success px-3 py-2" style="border-radius: 6px;">Disetujui</span>
+                            <?php elseif($row['status_registrasi'] == 'Lunas'): ?>
+                                <span class="badge bg-primary px-3 py-2" style="border-radius: 6px;">Lunas</span>
                             <?php elseif($row['status_registrasi'] == 'Menunggu Validasi'): ?>
                                 <span class="badge bg-info text-dark px-3 py-2" style="border-radius: 6px;">Menunggu Validasi</span>
                             <?php elseif($row['status_registrasi'] == 'Menunggu Pembayaran'): ?>
                                 <span class="badge bg-warning text-dark px-3 py-2" style="border-radius: 6px;">Menunggu Pembayaran</span>
+                            <?php elseif($row['status_registrasi'] == 'Pembayaran Ditolak'): ?>
+                                <span class="badge bg-danger px-3 py-2" style="border-radius: 6px;">Pembayaran Ditolak</span>
                             <?php else: ?>
-                                <span class="badge bg-secondary px-3 py-2" style="border-radius: 6px;">Ditolak / Dibatalkan</span>
+                                <span class="badge bg-secondary px-3 py-2" style="border-radius: 6px;"><?= htmlspecialchars($row['status_registrasi']); ?></span>
                             <?php endif; ?>
                         </div>
                         
@@ -109,7 +113,7 @@ $query_riwayat = mysqli_query($conn, "
                         <hr class="text-muted opacity-25">
                         
                         <?php 
-                        // novellea: explicitly show the ticket code if it exists.
+                        // Tampilkan tiket jika sudah dibuat
                         if (!empty($row['kode_tiket'])) { 
                         ?>
                             <div class="mb-3 p-2 text-center" style="background-color: #f1f8e9; border: 1px dashed #7cb342; border-radius: 8px;">
@@ -118,6 +122,20 @@ $query_riwayat = mysqli_query($conn, "
                                 <div class="mt-2">
                                     <a href="cetak_tiket.php?id_tiket=<?= $row['id_tiket']; ?>" class="btn btn-sm btn-success px-3" style="border-radius: 6px;" target="_blank">Download PDF</a>
                                 </div>
+                            </div>
+                        <?php 
+                        } elseif ($row['jenis_event'] == 'Berbayar' && ($row['status_registrasi'] == 'Menunggu Pembayaran' || $row['status_registrasi'] == 'Pembayaran Ditolak')) { 
+                        ?>
+                            <div class="mb-3 p-3 text-center" style="background-color: #fff3cd; border: 1px dashed #ffc107; border-radius: 8px;">
+                                <span class="small text-dark d-block mb-2"><strong>Pembayaran Diperlukan:</strong> Silakan kirim bukti pembayaran transfer Anda</span>
+                                <a href="pembayaran.php?id=<?= $row['id_registrasi']; ?>" class="btn btn-sm btn-warning text-dark px-3 fw-bold" style="border-radius: 6px;">Kirim Bukti Pembayaran</a>
+                            </div>
+                        <?php 
+                        } elseif ($row['jenis_event'] == 'Berbayar' && $row['status_registrasi'] == 'Menunggu Validasi') { 
+                        ?>
+                            <div class="mb-3 p-3 text-center" style="background-color: #e0f7fa; border: 1px dashed #00acc1; border-radius: 8px;">
+                                <span class="small text-dark d-block mb-1">Bukti pembayaran telah dikirim</span>
+                                <span class="small text-muted">Sedang diverifikasi oleh admin</span>
                             </div>
                         <?php } ?>
                         <div class="d-flex justify-content-between align-items-center">

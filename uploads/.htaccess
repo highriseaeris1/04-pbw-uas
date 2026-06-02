@@ -1,7 +1,16 @@
-# Matikan penjelajahan direktori (directory listing)
+# disable directory listing
 Options -Indexes
 
-# Blokir eksekusi script PHP dan bahasa pemrograman lainnya untuk keamanan
+# allow all files in this directory to be served by default
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+</IfModule>
+
+# prevent execution of php and other dangerous scripts in the uploads folder
 <FilesMatch "\.(php|php3|php4|php5|php7|php8|phtml|pl|py|cgi|sh|bash)$">
     <IfModule mod_authz_core.c>
         Require all denied
@@ -9,16 +18,5 @@ Options -Indexes
     <IfModule !mod_authz_core.c>
         Order allow,deny
         Deny from all
-    </IfModule>
-</FilesMatch>
-
-# Hanya izinkan akses web ke file-file media yang aman (case-insensitive compatible)
-<FilesMatch "\.(jpe?g|jpeg|png|gif|pdf|webp|JPE?G|JPEG|PNG|GIF|PDF|WEBP)$">
-    <IfModule mod_authz_core.c>
-        Require all granted
-    </IfModule>
-    <IfModule !mod_authz_core.c>
-        Order deny,allow
-        Allow from all
     </IfModule>
 </FilesMatch>

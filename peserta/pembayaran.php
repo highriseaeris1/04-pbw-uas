@@ -49,13 +49,13 @@ if (isset($_POST['upload_bukti'])) {
     }
     
     // adjust directory permissions to prevent server access issues
-    @chmod(__DIR__ . '/../uploads', 0777);
+    @chmod(__DIR__ . '/../uploads/payments', 0777);
     @chmod($target_dir, 0777);
     
     // verify if the target directory is writable by the web server
     if (!is_writable($target_dir)) {
-        $real_path = realpath(__DIR__ . '/../uploads');
-        $path_str = $real_path ? $real_path : __DIR__ . '/../uploads';
+        $real_path = realpath(__DIR__ . '/../uploads/payments');
+        $path_str = $real_path ? $real_path : __DIR__ . '/../uploads/payments';
         echo "<script>alert('ERROR PERMISSION: Folder uploads/payments tidak dapat ditulis oleh web server!\\n\\nSilakan jalankan perintah berikut di terminal server Anda:\\nsudo chmod -R 777 " . addslashes($path_str) . "'); window.history.back();</script>";
         exit();
     }

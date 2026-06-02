@@ -106,18 +106,20 @@ $query = mysqli_query($conn, "
                         </td>
                         <td class="small text-muted"><?= date('d M Y, H:i', strtotime($row['tanggal_daftar'])); ?></td>
                         <td class="text-center">
-                            <?php if($row['status_registrasi'] == 'Disetujui'): ?>
-                                <span class="badge badge-status badge-status-success">Disetujui</span>
+                            <?php if($row['status_registrasi'] == 'Disetujui' || $row['status_registrasi'] == 'Lunas'): ?>
+                                <span class="badge badge-status badge-status-success"><?= $row['status_registrasi'] == 'Lunas' ? 'Lunas' : 'Disetujui'; ?></span>
                             <?php elseif($row['status_registrasi'] == 'Menunggu Validasi'): ?>
                                 <span class="badge badge-status badge-status-info">Menunggu Validasi</span>
                             <?php elseif($row['status_registrasi'] == 'Menunggu Pembayaran'): ?>
                                 <span class="badge badge-status badge-status-warning">Menunggu Pembayaran</span>
+                            <?php elseif($row['status_registrasi'] == 'Pembayaran Ditolak'): ?>
+                                <span class="badge badge-status badge-status-danger">Pembayaran Ditolak</span>
                             <?php else: ?>
                                 <span class="badge badge-status badge-status-danger">Ditolak</span>
                             <?php endif; ?>
                         </td>
                         <td class="text-center">
-                            <?php if($row['status_registrasi'] == 'Menunggu Pembayaran' || $row['status_registrasi'] == 'Menunggu Validasi'): ?>
+                            <?php if($row['status_registrasi'] == 'Menunggu Pembayaran' || $row['status_registrasi'] == 'Menunggu Validasi' || $row['status_registrasi'] == 'Pembayaran Ditolak'): ?>
                                 <a href="?approve=<?= $row['id_registrasi']; ?>" class="btn btn-action-edit btn-sm me-1 text-decoration-none" onclick="return confirm('Apakah kamu yakin ingin menyetujui pendaftaran ini?');">Setujui</a>
                             <?php endif; ?>
                             

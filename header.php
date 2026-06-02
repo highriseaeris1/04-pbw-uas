@@ -19,6 +19,7 @@ $base_url = $protocol . "://" . $_SERVER['HTTP_HOST'] . str_replace($doc_root, '
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dhikara Nirmala</title>
+    <link rel="shortcut icon" href="<?= $base_url; ?>favicon.png" type="image/x-icon">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
     <style>

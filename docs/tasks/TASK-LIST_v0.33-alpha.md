@@ -40,6 +40,7 @@
 | **v0.30-alpha**| **2026-06-01** | Kira/Novellea: Pembersihan karakter khusus (sanitasi nama file) untuk menghindari malfungsi penyimpanan di server OS, serta menambahkan proteksi pengecekan hak tulis (is_writable) direktori unggah dengan notifikasi GUI interaktif perintah terminal jika terjadi kegagalan. |
 | **v0.31-alpha**| **2026-06-02** | Kira/Novellea: Penyatuan dashboard ganda peserta (menghapus dashboard.php dan menyatukannya ke dashboard-peserta.php) agar terdapat satu tempat terpadu untuk kirim bukti pembayaran, cek status, dan cetak tiket. |
 | **v0.32-alpha**| **2026-06-02** | Kira/Novellea: Perbaikan konfigurasi .htaccess uploads agar kompatibel dengan server Apache 2.4, serta perbaikan path gambar banner di edit_event.php agar merujuk uploads/events/. |
+| **v0.33-alpha**| **2026-06-02** | Kira/Novellea: Restrukturisasi target chmod, realpath, dan pesan kesalahan perizinan folder uploads ke subfolder tujuan dinamis masing-masing (uploads/events dan uploads/payments). |
 
 ---
 

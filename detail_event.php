@@ -82,7 +82,15 @@ if (isset($_POST['daftar_event'])) {
     <div class="card p-4 border-0 shadow-sm" style="border-radius: 16px; background: #ffffff;">
         <div class="row g-4">
             <div class="col-md-6">
-                <img src="uploads/events/<?= $event['gambar_event'] ? $event['gambar_event'] : 'default-event.jpg'; ?>" class="img-fluid rounded shadow-sm w-100" style="border-radius: 12px; object-fit: cover; max-height: 450px; min-height: 350px;">
+                <?php
+                $gambar = $event['gambar_event'] ? basename($event['gambar_event']) : 'default-event.jpg';
+                $gambar_path = 'uploads/events/' . $gambar;
+                // Fallback ke root folder uploads jika file belum dipindahkan ke subfolder
+                if ($event['gambar_event'] && !file_exists(__DIR__ . '/' . $gambar_path) && file_exists(__DIR__ . '/uploads/' . $gambar)) {
+                    $gambar_path = 'uploads/' . $gambar;
+                }
+                ?>
+                <img src="<?= htmlspecialchars($gambar_path); ?>" class="img-fluid rounded shadow-sm w-100" style="border-radius: 12px; object-fit: cover; max-height: 450px; min-height: 350px;">
             </div>
             
             <div class="col-md-6 d-flex flex-column justify-content-between">

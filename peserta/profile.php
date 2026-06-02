@@ -35,7 +35,7 @@ $peserta = mysqli_fetch_assoc($query);
     <div class="container">
         <span class="navbar-brand" style="color: #E53935; font-weight: 700;">👤 Profil</span>
         <div class="ms-auto">
-            <a href="dashboard.php" class="btn btn-outline-secondary btn-sm me-2">← Dashboard</a>
+            <a href="dashboard-peserta.php" class="btn btn-outline-secondary btn-sm me-2">← Dashboard</a>
             <a href="../logout.php" class="btn btn-danger btn-sm">Logout</a>
         </div>
     </div>
@@ -83,7 +83,7 @@ $peserta = mysqli_fetch_assoc($query);
                         </div>
                     </div>
 
-                    <a href="dashboard.php" class="btn btn-outline-secondary w-100">Kembali</a>
+                    <a href="dashboard-peserta.php" class="btn btn-outline-secondary w-100">Kembali</a>
                 </div>
             </div>
         </div>

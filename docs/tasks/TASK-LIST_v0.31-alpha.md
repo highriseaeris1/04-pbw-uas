@@ -38,6 +38,7 @@
 | **v0.28-alpha**| **2026-06-01** | Kira/Novellea: Pengembalian koneksi.php ke semula, perbaikan konfigurasi .htaccess agar aman dan kompatibel (mengamankan folder docs & memblokir eksekusi skrip di uploads), serta pemecahan masalah upload di deployment publik dengan pembuatan folder dinamis. |
 | **v0.29-alpha**| **2026-06-01** | Kira/Novellea: Bugfix path absolut untuk direktori upload menggunakan `__DIR__` pada proses `move_uploaded_file` serta penambahan deteksi kode error pada variabel `$_FILES` untuk mencegah kegagalan unggah (upload) di lingkungan produksi. |
 | **v0.30-alpha**| **2026-06-01** | Kira/Novellea: Pembersihan karakter khusus (sanitasi nama file) untuk menghindari malfungsi penyimpanan di server OS, serta menambahkan proteksi pengecekan hak tulis (is_writable) direktori unggah dengan notifikasi GUI interaktif perintah terminal jika terjadi kegagalan. |
+| **v0.31-alpha**| **2026-06-02** | Kira/Novellea: Penyatuan dashboard ganda peserta (menghapus dashboard.php dan menyatukannya ke dashboard-peserta.php) agar terdapat satu tempat terpadu untuk kirim bukti pembayaran, cek status, dan cetak tiket. |
 
 ---
 
@@ -68,8 +69,7 @@
 | Hapus Event | `admin/dashboard.php` (inline) | ✅ Berfungsi |
 | CRUD Peserta (Admin) | `admin/peserta.php` + terkait | ✅ Berfungsi |
 | Kelola Registrasi | `admin/kelola_registrasi.php` | ✅ Berfungsi |
-| Dashboard Peserta | `peserta/dashboard.php` | ✅ Berfungsi |
-| Riwayat Tiket Peserta | `peserta/dashboard-peserta.php` | ✅ Berfungsi |
+| Dashboard Peserta | `peserta/dashboard-peserta.php` (Dua dashboard disatukan) | ✅ Berfungsi |
 | Profil Peserta | `peserta/profile.php` | ✅ Berfungsi |
 | CRUD Pembayaran | `peserta/pembayaran.php`, `admin/kelola_pembayaran.php` | ✅ Berfungsi |
 | Halaman Pembayaran Ditolak | `peserta/pembayaran.php` | ✅ Berfungsi |
@@ -277,7 +277,7 @@
 
 - `[x]` `koneksi.php` — Koneksi database + sanitize
 - `[x]` `logout.php` — Destroy session
-- `[x]` `peserta/dashboard.php` — Welcome page peserta
+- `[x]` `peserta/dashboard.php` — Welcome page peserta (disatukan ke dashboard-peserta.php)
 
 ### Testing
 

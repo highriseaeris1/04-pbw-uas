@@ -30,13 +30,24 @@ if (!$registrasi) {
     exit();
 }
 
+// Cek jika ukuran request melebihi post_max_size
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && empty($_FILES)) {
+    echo "<script>alert('Ukuran berkas yang diunggah melebihi batas maksimal server. Silakan kompres berkas Anda terlebih dahulu.'); window.history.back();</script>";
+    exit();
+}
+
 // handle proof of payment upload form submission
 if (isset($_POST['upload_bukti'])) {
     $file = $_FILES['bukti_pembayaran'];
     
     // check if the file upload encountered any errors
     if ($file['error'] !== UPLOAD_ERR_OK) {
-        echo "<script>alert('Gagal mengunggah file. Error kode: " . $file['error'] . "'); window.history.back();</script>";
+        $error_code = $file['error'];
+        $msg = "Gagal mengunggah file (Error: $error_code).";
+        if ($error_code === UPLOAD_ERR_INI_SIZE || $error_code === UPLOAD_ERR_FORM_SIZE) {
+            $msg = "Ukuran file bukti pembayaran terlalu besar! Silakan pilih file yang lebih kecil atau kompres terlebih dahulu.";
+        }
+        echo "<script>alert('" . addslashes($msg) . "'); window.history.back();</script>";
         exit();
     }
 
@@ -54,9 +65,7 @@ if (isset($_POST['upload_bukti'])) {
     
     // verify if the target directory is writable by the web server
     if (!is_writable($target_dir)) {
-        $real_path = realpath(__DIR__ . '/../uploads/payments');
-        $path_str = $real_path ? $real_path : __DIR__ . '/../uploads/payments';
-        echo "<script>alert('ERROR PERMISSION: Folder uploads/payments tidak dapat ditulis oleh web server!\\n\\nSilakan jalankan perintah berikut di terminal server Anda:\\nsudo chmod -R 777 " . addslashes($path_str) . "'); window.history.back();</script>";
+        echo "<script>alert('Gagal mengunggah bukti pembayaran. Folder penyimpanan tidak dapat ditulis. Silakan hubungi administrator.'); window.history.back();</script>";
         exit();
     }
     
@@ -89,7 +98,7 @@ if (isset($_POST['upload_bukti'])) {
         echo "<script>alert('Bukti pembayaran berhasil diunggah! Tunggu verifikasi admin.'); window.location='dashboard-peserta.php';</script>";
         exit();
     } else {
-        echo "<script>alert('Gagal memindahkan gambar ke folder tujuan! Kemungkinan diblokir oleh konfigurasi server (misal: open_basedir atau SELinux). Path: " . addslashes($target_file) . "'); window.history.back();</script>";
+        echo "<script>alert('Gagal menyimpan berkas ke server. Silakan coba lagi atau hubungi administrator.'); window.history.back();</script>";
         exit();
     }
 }

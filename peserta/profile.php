@@ -106,7 +106,7 @@ $mode = isset($_GET['edit']) ? 'edit' : 'view';
 
                 <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
                     <span><?= $mode === 'edit' ? 'Edit Profil' : 'Profil Saya' ?></span>
-                    <a href="dashboard.php" class="btn btn-light btn-sm">← Dashboard</a>
+                    <a href="dashboard-peserta.php" class="btn btn-light btn-sm">← Dashboard</a>
                 </div>
 
                 <div class="card-body p-4">

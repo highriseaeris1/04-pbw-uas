@@ -189,7 +189,15 @@ if (isset($_POST['update_event'])) {
                     <div class="mb-4">
                         <label class="form-label fw-semibold text-secondary mb-2">GAMBAR SAAT INI</label>
                         <div class="mb-2">
-                            <img src="../uploads/events/<?= htmlspecialchars($data['gambar_event']); ?>" alt="Banner Saat Ini" style="max-height: 150px; border-radius: 8px; object-fit: cover;">
+                            <?php
+                            $gambar = $data['gambar_event'] ? basename($data['gambar_event']) : 'default-event.jpg';
+                            $gambar_path = '../uploads/events/' . $gambar;
+                            // Fallback ke root folder uploads jika file belum dipindahkan ke subfolder
+                            if ($data['gambar_event'] && !file_exists(__DIR__ . '/' . $gambar_path) && file_exists(__DIR__ . '/../uploads/' . $gambar)) {
+                                $gambar_path = '../uploads/' . $gambar;
+                            }
+                            ?>
+                            <img src="<?= htmlspecialchars($gambar_path); ?>" alt="Banner Saat Ini" style="max-height: 150px; border-radius: 8px; object-fit: cover;">
                         </div>
                     </div>
 

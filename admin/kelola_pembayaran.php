@@ -77,9 +77,13 @@ if (isset($_GET['delete'])) {
     $query_file = mysqli_query($conn, "SELECT bukti_pembayaran FROM pembayaran WHERE id_pembayaran = '$id_pembayaran'");
     if (mysqli_num_rows($query_file) > 0) {
         $data_file = mysqli_fetch_assoc($query_file);
-        $file_path = __DIR__ . "/../uploads/payments/" . $data_file['bukti_pembayaran'];
+        $bukti_filename = basename($data_file['bukti_pembayaran']);
+        $file_path = __DIR__ . "/../uploads/payments/" . $bukti_filename;
+        if (!file_exists($file_path) && file_exists(__DIR__ . "/../uploads/" . $bukti_filename)) {
+            $file_path = __DIR__ . "/../uploads/" . $bukti_filename;
+        }
         if (file_exists($file_path) && is_file($file_path)) {
-            unlink($file_path);
+            @unlink($file_path);
         }
     }
     
@@ -152,7 +156,15 @@ $query = mysqli_query($conn, "
                         </td>
                         <td class="small text-muted"><?= date('d M Y, H:i', strtotime($row['tanggal_bayar'])); ?></td>
                         <td class="text-center">
-                            <a href="../uploads/payments/<?= htmlspecialchars($row['bukti_pembayaran']); ?>" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <?php
+                            $bukti = $row['bukti_pembayaran'] ? basename($row['bukti_pembayaran']) : '';
+                            $bukti_path = '../uploads/payments/' . $bukti;
+                            // Fallback ke root folder uploads jika file belum dipindahkan ke subfolder
+                            if ($bukti && !file_exists(__DIR__ . '/' . $bukti_path) && file_exists(__DIR__ . '/../uploads/' . $bukti)) {
+                                $bukti_path = '../uploads/' . $bukti;
+                            }
+                            ?>
+                            <a href="<?= htmlspecialchars($bukti_path); ?>" target="_blank" class="btn btn-sm btn-outline-primary">
                                 Lihat Bukti
                             </a>
                         </td>

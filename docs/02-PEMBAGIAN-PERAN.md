@@ -214,8 +214,7 @@ Kira/Novellea (CRUD Pembayaran):
 ├── peserta/cetak_tiket.php          [SELESAI ✅]
 ├── admin/kelola_pembayaran.php      [SELESAI ✅]
 ├── koneksi.php                      [SELESAI ✅]
-├── logout.php                       [SELESAI ✅]
-└── peserta/dashboard.php            [SELESAI ✅]
+└── logout.php                       [SELESAI ✅]
 ```
 
 ---

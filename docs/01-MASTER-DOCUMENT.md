@@ -275,8 +275,7 @@ peserta (1) ──────< registrasi >────── (1) event
 │   └── kelola_pembayaran.php  # Validasi pembayaran & tiket [Modul: Pembayaran | PIC: Kira/Novellea]
 │
 ├── peserta/
-│   ├── dashboard.php          # Dashboard user (menu) [Modul: UI | PIC: Bersama]
-│   ├── dashboard-peserta.php  # Riwayat pendaftaran & tiket [Modul: Registrasi | PIC: Dean]
+│   ├── dashboard-peserta.php  # Halaman Dashboard Peserta Terpadu (Menu, Riwayat, Pembayaran & Tiket) [Modul: Registrasi/Pembayaran | PIC: Dean/Novellea]
 │   ├── profile.php            # Profil peserta [Modul: Peserta | PIC: Atika]
 │   ├── pembayaran.php         # Halaman upload pembayaran [Modul: Pembayaran | PIC: Kira/Novellea]
 │   └── cetak_tiket.php        # Script generate PDF Tiket [Modul: Tiket | PIC: Kira/Novellea]
@@ -364,7 +363,7 @@ Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh 
 
 > 📎 **Status implementasi, masalah teknis, dan task list detail per anggota telah dipindahkan ke dokumen terpisah yang di-versioning:**
 >
-> **→ [`references/docs/tasks/TASK-LIST_v0.30-alpha.md`](tasks/TASK-LIST_v0.30-alpha.md)**
+> **→ [`references/docs/tasks/TASK-LIST_v0.31-alpha.md`](tasks/TASK-LIST_v0.31-alpha.md)**
 >
 > Dokumen tersebut berisi: status fitur (selesai/belum/perlu perbaikan), daftar masalah teknis, checklist per anggota, dan prioritas deadline.
 

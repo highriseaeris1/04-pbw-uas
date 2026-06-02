@@ -77,11 +77,11 @@ $font_family_primary = 'Arial';
 // create a new fpdf instance for portrait orientation in millimeters and a4 size
 $pdf = new FPDF('P', 'mm', 'A4');
 
+// set the margins for the page layout (with 5mm padding inside the 15mm border)
+$pdf->SetMargins($page_margin + 5, $page_margin + 5, $page_margin + 5);
+
 // add a new page to the pdf document
 $pdf->AddPage();
-
-// set the margins for the page layout
-$pdf->SetMargins($page_margin, $page_margin, $page_margin);
 
 // draw an outer border for the ticket to make it look like a physical card
 $ticket_width = 180;

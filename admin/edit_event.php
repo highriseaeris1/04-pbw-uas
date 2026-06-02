@@ -189,7 +189,7 @@ if (isset($_POST['update_event'])) {
                     <div class="mb-4">
                         <label class="form-label fw-semibold text-secondary mb-2">GAMBAR SAAT INI</label>
                         <div class="mb-2">
-                            <img src="../uploads/<?= htmlspecialchars($data['gambar_event']); ?>" alt="Banner Saat Ini" style="max-height: 150px; border-radius: 8px; object-fit: cover;">
+                            <img src="../uploads/events/<?= htmlspecialchars($data['gambar_event']); ?>" alt="Banner Saat Ini" style="max-height: 150px; border-radius: 8px; object-fit: cover;">
                         </div>
                     </div>
 

@@ -36,13 +36,13 @@ if (isset($_POST['simpan_event'])) {
             @mkdir($target_dir, 0777, true);
         }
         // Atur permission folder secara dinamis untuk mengatasi isu hak akses di deployment publik
-        @chmod(__DIR__ . '/../uploads', 0777);
+        @chmod(__DIR__ . '/../uploads/events', 0777);
         @chmod($target_dir, 0777);
         
         // Cek apakah folder benar-benar bisa ditulis oleh PHP
         if (!is_writable($target_dir)) {
-            $real_path = realpath(__DIR__ . '/../uploads');
-            $path_str = $real_path ? $real_path : __DIR__ . '/../uploads';
+            $real_path = realpath(__DIR__ . '/../uploads/events');
+            $path_str = $real_path ? $real_path : __DIR__ . '/../uploads/events';
             echo "<script>alert('ERROR PERMISSION: Folder uploads/events tidak dapat ditulis oleh web server!\\n\\nSilakan jalankan perintah berikut di terminal server Anda:\\nsudo chmod -R 777 " . addslashes($path_str) . "'); window.history.back();</script>";
             exit();
         }

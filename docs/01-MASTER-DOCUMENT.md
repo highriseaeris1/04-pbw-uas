@@ -272,7 +272,13 @@ peserta (1) ──────< registrasi >────── (1) event
 │   ├── edit_peserta.php       # Edit peserta admin [Modul: Peserta | PIC: Atika]
 │   ├── hapus_peserta.php      # Hapus peserta [Modul: Peserta | PIC: Atika]
 │   ├── kelola_registrasi.php  # Validasi registrasi [Modul: Registrasi | PIC: Dean]
-│   └── kelola_pembayaran.php  # Validasi pembayaran & tiket [Modul: Pembayaran | PIC: Kira/Novellea]
+│   ├── kelola_pembayaran.php  # Validasi pembayaran & tiket [Modul: Pembayaran | PIC: Kira/Novellea]
+│   ├── kelola_admin.php       # Daftar admin [Modul: Admin | PIC: Ibnu]
+│   ├── tambah_admin.php       # Form tambah admin baru [Modul: Admin | PIC: Ibnu]
+│   ├── edit_admin.php         # Form edit data admin [Modul: Admin | PIC: Ibnu]
+│   ├── hapus_admin.php        # Hapus data admin [Modul: Admin | PIC: Ibnu]
+│   ├── export_pdf.php         # Export laporan PDF [Modul: Laporan | PIC: Kira/Novellea]
+│   └── export_excel.php       # Export laporan Excel [Modul: Laporan | PIC: Kira/Novellea]
 │
 ├── peserta/
 │   ├── dashboard-peserta.php  # Halaman Dashboard Peserta Terpadu (Menu, Riwayat, Pembayaran & Tiket) [Modul: Registrasi/Pembayaran | PIC: Dean/Novellea]
@@ -361,11 +367,9 @@ Folder `uploads/` adalah direktori pusat yang digunakan untuk menyimpan seluruh 
 
 ## 9. Status Implementasi & Task List
 
-> 📎 **Status implementasi, masalah teknis, dan task list detail per anggota telah dipindahkan ke dokumen terpisah yang di-versioning:**
+> **→ [`docs/tasks.tar.gz`](tasks.tar.gz) (diarsipkan)**
 >
-> **→ [`references/docs/tasks/TASK-LIST_v0.31-alpha.md`](tasks/TASK-LIST_v0.31-alpha.md)**
->
-> Dokumen tersebut berisi: status fitur (selesai/belum/perlu perbaikan), daftar masalah teknis, checklist per anggota, dan prioritas deadline.
+> File arsip tersebut berisi data history status fitur (selesai/belum/perlu perbaikan), daftar masalah teknis, checklist per anggota, dan prioritas deadline.
 
 ---
 
